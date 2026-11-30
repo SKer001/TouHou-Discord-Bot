@@ -151,9 +151,19 @@
 - 文件寫給「之後任何人或任何 AI 助手」看：不要寫暫存路徑、對話代號、某個助手專屬的工具名稱；稱呼用角色 (統整 / 卡面 / 名片 / 玩法)。
 - **不要建 `GLOSSARY.md`、`docs/adr/`、`CONTEXT.md`** (跟文件樹衝突)。
 
-## 9. 🧩 附錄：外掛 skill 的規則 (Claude Code 專用，2026-11-19)
+## 9. 🧩 附錄：Claude Code 專用的規則 (模型分工、外掛 skill)
 
 > 這一節只跟用 Claude Code 工作時有關；用別的工具可以跳過 (第 2.1 節的「先問」規則不靠外掛，一樣要做)。全部 skill 的對照表在 `docs/handbook/skills.md`。
+
+### 9.1 模型分工、Workflow、子 session (使用者 2026-11-30)
+- **主 session 用 Opus** (統整這邊是 Opus)：設計、寫遊戲程式、判斷、跟使用者溝通、推送前的最後檢查。
+- **找資料用 Sonnet** (比較省 token)：查程式碼在哪、讀文件、查萌娘百科、看雲端 log、比對資料、整理清單。開子代理時指定 Sonnet (Agent 工具 `model: "sonnet"`；Workflow 的 `agent(..., {model: "sonnet"})`)。
+- **不重要的雜事也給 Sonnet**：文件排版、錯字、搬檔案、跑測試回報結果、簡單的檢查。
+- **重要的留給 Opus**：遊戲程式、玩法 / 數值設計、審查、會影響玩家資料的操作 (交接、上線)。拿不準算不算重要就當重要。
+- **Workflow 和開子 session 完全開放**：不用先問使用者，覺得並行比較快就開。紅線照樣要守 (數值先問、設計先一輪一輪問、`online` 規則、機器人只在一台跑、玩家資料不進 git)。
+- 子代理 / 子 session 做出來的東西，**主 session 看過才推送**；子 session 一樣要用繁體中文、照 `CLAUDE.md`。
+
+### 9.2 外掛 skill (2026-11-19)
 
 - 外掛 `mattpocock-skills@claude-plugins-official` (Matt Pocock skill 包) 在專案 `.claude/settings.json` 啟用 (**還沒確認真的會載入**，確認方式見 `docs/handbook/skills.md`)，名字是 `mattpocock-skills:<skill>`；**27 個都不需要 MCP**。
 - **🚫 這個專案不要用** (`.claude/settings.json` 的 `skillOverrides` 設成 `user-invocable-only`，助手不會自己觸發；萬一沒擋住也不要主動用，除非使用者自己打指令)：

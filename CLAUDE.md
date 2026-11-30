@@ -31,7 +31,7 @@
 | 新增一代角色 | `docs/dev/new-characters.md` |
 | 活動檔格式 | `Events/README.md` |
 | 雲端部署、本機 ⇄ 雲端交接 | `docs/dev/deploy.md` |
-| 外掛 skill：哪些能用、哪些不要用 | `docs/handbook/workflow.md` 第 9 節、`docs/handbook/skills.md` |
+| AI 模型分工 (Sonnet 查資料、雜事)、Workflow / 子 session、外掛 skill | `docs/handbook/workflow.md` 第 9 節、`docs/handbook/skills.md` |
 | 待做、目前進度 | `TODO.md` |
 | 每個版本做了什麼、踩過的坑 | `CHANGELOG.md` (最上面幾筆就好；0.38 以前在 `docs/changelog/`) |
 
