@@ -1,0 +1,62 @@
+{
+    "id": "kaguya",
+    "name": "蓬萊山輝夜",
+    "emoji": "🎋",
+    "category": "th08",
+    "profile": {
+        "title": "永遠和須臾的罪人",
+        "species": "月人 → 蓬萊人",
+        "ability": "操縱永遠和須臾程度的能力",
+        "description": "吃了蓬萊之藥而被放逐到地上的月之公主，也就是《竹取物語》的輝夜姬。天真、好奇心旺盛，和妹紅是相愛相殺的宿敵。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th08-885e3ebe-c3fe-5d9a",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "永遠和須臾的罪人",
+            "UR": "永遠的公主",
+            "LR": "永夜歸返的月之公主"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 88,
+        "atk": 30,
+        "def": 8
+    },
+    "special_powers": {
+        "id": "kaguya_SP",
+        "name": "「永夜歸返」",
+        "levels": {
+            "SSR": {
+                "id": "kaguya_SP_I",
+                "name": "Easy・初陣・「永夜歸返」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.1 的傷害；⏳ 我方的好狀態、敵人的壞狀態，回合數各 +1（只算有回合數的；凍住、睡著這類跳過行動的、無敵不延長）"
+            },
+            "UR": {
+                "id": "kaguya_SP_II",
+                "name": "Lunatic・瘋狂・「永夜歸返」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.4 的傷害；⏳ 我方的好狀態、敵人的壞狀態，回合數各 +1（只算有回合數的；凍住、睡著這類跳過行動的、無敵不延長）"
+            },
+            "LR": {
+                "id": "kaguya_SP_III",
+                "name": "Phantasm・幻象・「永夜歸返」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.7 的傷害；⏳ 我方的好狀態、敵人的壞狀態，回合數各 +1（只算有回合數的；凍住、睡著這類跳過行動的、無敵不延長）"
+            }
+        }
+    }
+}

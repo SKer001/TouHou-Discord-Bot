@@ -1,0 +1,62 @@
+{
+    "id": "tewi",
+    "name": "因幡帝",
+    "emoji": "🍀",
+    "category": "th08",
+    "profile": {
+        "title": "地上兔",
+        "species": "妖怪兔",
+        "ability": "賦予人類幸運程度的能力",
+        "description": "迷途竹林的妖怪兔領袖，活了一千多年。愛惡作劇、愛騙人，但在竹林裡遇到她的人一定走得出去，運氣也會變好。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th08-a406afc5-cf53-59ca",
+        "rarities": [
+            "N",
+            "R",
+            "SR"
+        ],
+        "titles": {
+            "N": "地上兔",
+            "R": "幸運的白兔",
+            "SR": "遠古的騙術師"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 92,
+        "atk": 16.5,
+        "def": 12.6
+    },
+    "special_powers": {
+        "id": "tewi_SP",
+        "name": "兔符「因幡的白兔」",
+        "levels": {
+            "N": {
+                "id": "tewi_SP_I",
+                "name": "Easy・初陣・兔符「因幡的白兔」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +20；獲得 🍀 四葉草 1 次（每個事件用掉一次，那個事件一定是好事件）"
+            },
+            "R": {
+                "id": "tewi_SP_II",
+                "name": "Lunatic・瘋狂・兔符「因幡的白兔」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +30；獲得 🍀 四葉草 2 次（每個事件用掉一次，那個事件一定是好事件）"
+            },
+            "SR": {
+                "id": "tewi_SP_III",
+                "name": "Phantasm・幻象・兔符「因幡的白兔」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +40；獲得 🍀 四葉草 3 次（每個事件用掉一次，那個事件一定是好事件）"
+            }
+        }
+    }
+}

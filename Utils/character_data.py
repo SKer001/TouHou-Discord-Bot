@@ -24,6 +24,7 @@ CATEGORY_INFO = {
     "TH05": ("📜 東方怪綺談 (TH05)", "Mystic Square"),
     "TH06": ("🔴 東方紅魔鄉 (TH06)", "the Embodiment of Scarlet Devil"),
     "TH07": ("🌸 東方妖妖夢 (TH07)", "Perfect Cherry Blossom"),
+    "TH08": ("🌕 東方永夜抄 (TH08)", "Imperishable Night"),
 }
 
 REQUIRED_KEYS = ("id", "name", "emoji", "category", "profile", "gacha", "base_stats", "special_powers")

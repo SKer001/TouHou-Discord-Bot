@@ -34,8 +34,16 @@ STATUS_PHRASE = {
     "doll_guard": "受到的傷害 −{v}",
     "spring_blessing": "ATK +{v}",
     "death_butterfly": "回合結束扣 5% 最大 HP，BOSS 扣一半",
+    "burn": "回合結束扣 5% 最大 HP",
+    "night_blind": "普攻、單體招有 {v} 機率打空，全體招照樣打中",
+    "wave_confusion": "下一次行動改成普攻自己的同伴，沒有同伴就照常行動",
+    "hourai_elixir": "這場戰鬥倒下時以 1 HP 撐住一次；一位角色一場戰鬥只能被救一次",
+    "phoenix": "這場戰鬥倒下時以最大 HP 的 {v} 復活一次；一位角色一場戰鬥只能被救一次",
+    "clover": "每個事件用掉一次，那個事件一定是好事件",
 }
-WHO = {"self": "自己", "allies": "全隊", "enemies": "讓敵人全體", "target": "讓一隻敵人"}
+WHO = {"self": "自己", "allies": "全隊", "enemies": "讓敵人全體", "target": "讓一隻敵人", "lowest": "血最少的隊友", "team": "獲得"}
+# ⏳ 延長狀態不延長的 (rules.EXTEND_SKIP_FLAGS) 怎麼說
+EXTEND_SKIP_TEXT = {"skip_turn": "凍住、睡著這類跳過行動的", "invuln": "無敵"}
 DAMAGE_DOS = ("damage", "damage_all", "multi_hit")
 
 
@@ -128,9 +136,16 @@ def _apply_text(sp: dict, e: dict, tier, rarities, caster, after_damage: bool) -
         else:
             coin = ""
     else:
-        turns = [e.get("turns", st.get("default", 1))]
-        t_txt, coin = f"{num(turns[0])} 回合", ""
-    length = f" {t_txt}" if st.get("duration") == "rounds" else ""
+        unit = "次" if st.get("duration") == "count" else "回合"
+        if isinstance(e.get("turns"), str) and e["turns"].startswith("$"):   # 每檔不同 (例：因幡帝的四葉草〔1・2・3〕次)
+            turns = _tier_values(sp, e["turns"], tier)
+            t_txt = show(sp, e["turns"], tier=tier, rarities=rarities) + f" {unit}"
+        else:
+            turns = [e.get("turns", st.get("default", 1))]
+            t_txt = f"{num(turns[0])} {unit}"
+        coin = ""
+    # 次數型的只有符卡寫了次數才標 (護盾這類固定 1 次的不寫)
+    length = f" {t_txt}" if st.get("duration") == "rounds" or (st.get("duration") == "count" and "turns" in e) else ""
     value_txt = show(sp, e["value"], pct, tier, rarities) if e.get("value") is not None else ""
     phrase = _status_phrase(sid, value_txt, caster)
     if coin:
@@ -138,15 +153,21 @@ def _apply_text(sp: dict, e: dict, tier, rarities, caster, after_damage: bool) -
     to = e.get("to")
     if to in ("enemies", "target", "hit"):
         note = _boss_note(sid, turns)
+        bc = e.get("boss_chance")
+        if bc is not None and bc != 1:
+            note = (f"{note}；" if note else "") + ("BOSS 機率減半" if bc == 0.5 else f"BOSS 機率 × {num(bc)}")
         if note:
             phrase = f"{phrase}；{note}" if phrase else note
+    chance = show(sp, e["chance"], pct, tier, rarities) if e.get("chance") is not None else None
     if to == "hit":
-        lead = f"打中的每一隻各有 {pct(e['chance'])} 機率" if e.get("chance") is not None else "打中的敵人"
+        lead = f"打中的每一隻各有 {chance} 機率" if chance is not None else "打中的敵人"
         text = f"{lead} {status_name(sid)}{length}"
+    elif to == "enemies" and chance is not None:
+        text = f"敵人全體各有 {chance} 機率 {status_name(sid)}{length}"
     else:
         text = f"{WHO.get(to, to or '')} {status_name(sid)}{length}"
-        if e.get("chance") is not None:
-            text = f"{pct(e['chance'])} 機率{text}"
+        if chance is not None:
+            text = f"{chance} 機率{text}"
     if to == "self" and after_damage:
         text = "之後" + text
     return text + (f"（{phrase}）" if phrase else "")
@@ -221,7 +242,29 @@ def _effect_text(sp, e, tier, rarities, caster, after_damage) -> str:
         return "選門時：重抽這一關的門"
     if do == "skip_battle":
         return "戰鬥中：跳過一場一般戰鬥（沒有獎勵；精英 / BOSS 戰不能用）"
+    if do == "extend":
+        from Database.ura import rules
+        skip = "、".join(EXTEND_SKIP_TEXT.get(f, f) for f in rules.EXTEND_SKIP_FLAGS)
+        return (f"⏳ 我方的好狀態、敵人的壞狀態，回合數各 +{num(e.get('turns', 1))}"
+                f"（只算有回合數的{'；' + skip + '不延長' if skip else ''}）")
+    if do == "cleanse_all":
+        return _cleanse_text(sp, e.get("if", 1), tier, rarities)
     return do
+
+
+def _cleanse_text(sp: dict, cond, tier, rarities) -> str:
+    """淨化全隊；cond 是 $ 參數的話只有那幾檔有 (TH08 慧音：最高階白澤才有)，沒有的檔回傳空字串"""
+    what = "淨化全隊可以清除的壞狀態"
+    if not (isinstance(cond, str) and cond.startswith("$")):
+        return what if cond else ""
+    if tier is not None:
+        return what if _tier_values(sp, cond, tier)[0] else ""
+    full = tier_vals(sp, cond)
+    n = len(rarities) if rarities else len(full)
+    on = [rarities[i] if rarities else f"第 {i + 1} 檔" for i in range(n) if full[min(i, len(full) - 1)]]
+    if len(on) == n:
+        return what
+    return f"{'・'.join(on)} 再{what}" if on else ""
 
 
 def spell_text(cid: str, tier: int | None = None) -> str:
@@ -230,7 +273,9 @@ def spell_text(cid: str, tier: int | None = None) -> str:
     ch = data.characters().get(cid, {})
     out, after = [], False
     for e in sp["effects"]:
-        out.append(effect_text(sp, e, tier, ch.get("rarities"), ch.get("name"), after))
+        t = effect_text(sp, e, tier, ch.get("rarities"), ch.get("name"), after)
+        if t:   # 只有某幾檔才有的效果 (慧音的淨化)，沒有的檔是空的
+            out.append(t)
         after = after or e["do"] in DAMAGE_DOS
     ens = ensemble_text(sp)
     return "；".join(out) + (f"；{ens}" if ens else "")

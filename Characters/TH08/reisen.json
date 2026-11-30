@@ -1,0 +1,62 @@
+{
+    "id": "reisen",
+    "name": "鈴仙·優曇華院·因幡",
+    "emoji": "🐇",
+    "category": "th08",
+    "profile": {
+        "title": "狂氣的月兔",
+        "species": "月兔",
+        "ability": "操縱波長程度的能力",
+        "description": "從月之都逃到幻想鄉的月兔，現在是永琳的徒弟。看了她的紅眼睛會發狂，還能操縱波長讓人看到幻覺。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th08-22d515b5-7206-58cd",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "狂氣的月兔",
+            "SSR": "狂氣的赤瞳",
+            "UR": "幻朧月睨的月兔"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 90,
+        "atk": 24,
+        "def": 9.8
+    },
+    "special_powers": {
+        "id": "reisen_SP",
+        "name": "「幻朧月睨 (Lunatic Red Eyes)」",
+        "levels": {
+            "SR": {
+                "id": "reisen_SP_I",
+                "name": "Easy・初陣・「幻朧月睨 (Lunatic Red Eyes)」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "敵人全體各有 30% 機率 🌀 波長錯亂 1 回合（下一次行動改成普攻自己的同伴，沒有同伴就照常行動；BOSS 機率減半）"
+            },
+            "SSR": {
+                "id": "reisen_SP_II",
+                "name": "Lunatic・瘋狂・「幻朧月睨 (Lunatic Red Eyes)」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "敵人全體各有 40% 機率 🌀 波長錯亂 1 回合（下一次行動改成普攻自己的同伴，沒有同伴就照常行動；BOSS 機率減半）"
+            },
+            "UR": {
+                "id": "reisen_SP_III",
+                "name": "Phantasm・幻象・「幻朧月睨 (Lunatic Red Eyes)」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "敵人全體各有 50% 機率 🌀 波長錯亂 1 回合（下一次行動改成普攻自己的同伴，沒有同伴就照常行動；BOSS 機率減半）"
+            }
+        }
+    }
+}

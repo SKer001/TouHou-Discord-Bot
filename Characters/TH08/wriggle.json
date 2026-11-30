@@ -1,0 +1,62 @@
+{
+    "id": "wriggle",
+    "name": "莉格露·奈特巴格",
+    "emoji": "🐛",
+    "category": "th08",
+    "profile": {
+        "title": "暗中蠢動的光蟲",
+        "species": "妖怪蟲",
+        "ability": "操縱蟲子程度的能力",
+        "description": "螢火蟲的妖怪，身邊總是圍著一群蟲子和螢光。個性自大，愛拿早已沒落的「蟲王」名號嚇人，最怕寒冷和殺蟲劑。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th08-3b2d9642-0655-5e5f",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "暗中蠢動的光蟲",
+            "SR": "發光的蟲群",
+            "SSR": "地上流星的螢火"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 86,
+        "atk": 22,
+        "def": 9.2
+    },
+    "special_powers": {
+        "id": "wriggle_SP",
+        "name": "蠢符「Night Bug Storm」",
+        "levels": {
+            "R": {
+                "id": "wriggle_SP_I",
+                "name": "Easy・初陣・蠢符「Night Bug Storm」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "連打 5 下，每下對隨機一隻敵人造成 ATK × 0.4 的傷害；打中的敵人 💔 弱化・DEF 3 回合（DEF −10%）"
+            },
+            "SR": {
+                "id": "wriggle_SP_II",
+                "name": "Lunatic・瘋狂・蠢符「Night Bug Storm」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "連打 5 下，每下對隨機一隻敵人造成 ATK × 0.5 的傷害；打中的敵人 💔 弱化・DEF 3 回合（DEF −15%）"
+            },
+            "SSR": {
+                "id": "wriggle_SP_III",
+                "name": "Phantasm・幻象・蠢符「Night Bug Storm」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "連打 5 下，每下對隨機一隻敵人造成 ATK × 0.6 的傷害；打中的敵人 💔 弱化・DEF 3 回合（DEF −20%）"
+            }
+        }
+    }
+}

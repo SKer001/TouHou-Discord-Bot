@@ -1,0 +1,62 @@
+{
+    "id": "mystia",
+    "name": "米斯蒂婭·蘿蕾拉",
+    "emoji": "🐦",
+    "category": "th08",
+    "profile": {
+        "title": "夜雀妖怪",
+        "species": "妖怪 (夜雀)",
+        "ability": "以歌唱使人發狂程度的能力",
+        "description": "愛唱歌的夜雀妖怪，歌聲會讓人判斷力下降而迷路，還能讓人變成夜盲。喜歡熱鬧、有點健忘，也是小吃攤的老闆娘。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th08-ee8af263-9ff9-5066",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "夜雀妖怪",
+            "SR": "歌唱的夜雀",
+            "SSR": "午夜的合唱指揮"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 98,
+        "atk": 18.5,
+        "def": 11
+    },
+    "special_powers": {
+        "id": "mystia_SP",
+        "name": "夜盲「夜雀之歌」",
+        "levels": {
+            "R": {
+                "id": "mystia_SP_I",
+                "name": "Easy・初陣・夜盲「夜雀之歌」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "常識度 +30；讓敵人全體 🦉 夜盲 2 回合（普攻、單體招有 20% 機率打空，全體招照樣打中）"
+            },
+            "SR": {
+                "id": "mystia_SP_II",
+                "name": "Lunatic・瘋狂・夜盲「夜雀之歌」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "常識度 +40；讓敵人全體 🦉 夜盲 2 回合（普攻、單體招有 25% 機率打空，全體招照樣打中）"
+            },
+            "SSR": {
+                "id": "mystia_SP_III",
+                "name": "Phantasm・幻象・夜盲「夜雀之歌」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "常識度 +50；讓敵人全體 🦉 夜盲 2 回合（普攻、單體招有 30% 機率打空，全體招照樣打中）"
+            }
+        }
+    }
+}

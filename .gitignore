@@ -21,3 +21,4 @@ __pycache__/
 /images/Original/Namecards/
 # TH07 模擬腳本的輸出 (每次重跑都會變)
 /tools/ura_sim/th07/out/
+/tools/ura_sim/th08/out/

@@ -1,0 +1,62 @@
+{
+    "id": "keine",
+    "name": "上白澤慧音",
+    "emoji": "📚",
+    "category": "th08",
+    "profile": {
+        "title": "知識與歷史的半獸",
+        "species": "半獸 (白澤)",
+        "ability": "吞噬歷史程度的能力",
+        "description": "住在人類村落、開寺子屋教書的半獸，非常喜歡人類。平時能把歷史藏起來；看到滿月就會變成長角的白澤，改寫歷史。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th08-39a9ecbd-6d4c-52d3",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "知識與歷史的半獸",
+            "SSR": "一本正經的歷史家",
+            "UR": "創造歷史的白澤"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 144,
+        "atk": 15.5,
+        "def": 20
+    },
+    "special_powers": {
+        "id": "keine_SP",
+        "name": "國符「三種神器 劍」",
+        "levels": {
+            "SR": {
+                "id": "keine_SP_I",
+                "name": "Easy・初陣・國符「三種神器 劍」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🛡️ 強化・DEF 3 回合（DEF +20%）"
+            },
+            "SSR": {
+                "id": "keine_SP_II",
+                "name": "Lunatic・瘋狂・國符「三種神器 劍」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🛡️ 強化・DEF 3 回合（DEF +25%）"
+            },
+            "UR": {
+                "id": "keine_SP_III",
+                "name": "Phantasm・幻象・國符「三種神器 劍」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🛡️ 強化・DEF 3 回合（DEF +30%）；淨化全隊可以清除的壞狀態"
+            }
+        }
+    }
+}

@@ -210,7 +210,10 @@ async def main():
     check("all_cards needs th07 too", "pool_all" not in unlocked and "pool_th07_chars" not in unlocked)   # 🌸 2026-11-24 加妖妖夢
     add("th07", True, "d")
     unlocked = (await udm.get_title_state(C))["unlocked"]
-    check("all pools LR", {"pool_th06_cards", "pool_classic_chars", "pool_classic_cards", "pool_th07_chars", "pool_th07_cards",
+    check("all_cards needs th08 too", "pool_all" not in unlocked and "pool_th08_chars" not in unlocked)   # 🌕 2026-11-30 加永夜抄
+    add("th08", True, "e")
+    unlocked = (await udm.get_title_state(C))["unlocked"]
+    check("all pools LR", {"pool_th06_cards", "pool_classic_chars", "pool_classic_cards", "pool_th07_chars", "pool_th07_cards", "pool_th08_chars", "pool_th08_cards",
                            "pool_all"} <= set(unlocked))
     sql("DELETE FROM gacha_cards WHERE user_id = ? AND character_key = 'remilia' AND rarity = 'LR'", (C,))
     unlocked = (await udm.get_title_state(C))["unlocked"]
@@ -219,6 +222,10 @@ async def main():
     check("th07 pool titles", td.TITLES["pool_th07_chars"]["name"] == "幽明結界的越境者" and td.TITLES["pool_th07_cards"]["rarity"] == "UR"
           and td.TITLES["luck_th07_lr"]["name"] == "機率境界的操縱者" and "八雲紫" in td.TITLES["luck_th07_lr"]["desc"]
           and td.condition_text("pool_th07_cards") == "妖妖夢卡池的卡全部收集 (每個階級)")
+    check("th08 pool titles", td.TITLES["pool_th08_chars"]["name"] == "永夜的試膽者" and td.TITLES["pool_th08_cards"]["name"] == "永遠亭賞月會的上賓"
+          and td.TITLES["luck_th08_ssr"]["name"] == "永遠亭的幸運兒" and td.TITLES["luck_th08_ur"]["name"] == "滿月下的閃光"
+          and td.TITLES["luck_th08_lr"]["name"] == "地上兔也羨慕的手氣" and "因幡帝" in td.TITLES["luck_th08_lr"]["desc"]
+          and td.condition_text("pool_th08_chars") == "永夜抄卡池的角色全部到齊")   # 🌕 2026-11-30 使用者「都好」
     check("pool condition text", td.condition_text("pool_th06_chars") == "紅魔鄉卡池的角色全部到齊"
           and td.condition_text("pool_classic_cards") == "舊作卡池的卡全部收集 (每個階級)")
     # 💕 推角：收藏冊裡有那位角色每個階級各一張完美卡 (完整度 1.0000)，名稱「我是XXX的狗!!!」，每位角色自動一個

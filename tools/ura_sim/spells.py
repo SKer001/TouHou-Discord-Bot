@@ -16,7 +16,7 @@ os.environ.setdefault("SHOW_UNRELEASED", "1")   # 🙈 開發工具：預設看�
 from Database.ura import combat, data, rules, run as R   # noqa: E402
 
 # ---------------- 自動玩家 ----------------
-HEAL_KINDS = {"daiyousei": "heal1", "yuki_mai": "healall", "lily_white": "healall"}
+HEAL_KINDS = {"daiyousei": "heal1", "yuki_mai": "healall", "lily_white": "healall", "eirin": "healall"}
 AOE_SOLO = False   # --aoe-solo：只剩一隻精英 / BOSS 時也放全體 / 連打的傷害符卡 (預設照舊：2 隻以上才放)
 DOOR_PRIORITY = {"chest": 0, "event": 1, "battle": 2, "trap": 3, "elite": 4, "merchant": 0, "boss": 0}
 

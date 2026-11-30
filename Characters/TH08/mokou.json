@@ -1,0 +1,62 @@
+{
+    "id": "mokou",
+    "name": "藤原妹紅",
+    "emoji": "🔥",
+    "category": "th08",
+    "profile": {
+        "title": "蓬萊的人之形",
+        "species": "人類 (蓬萊人)",
+        "ability": "不老不死的程度的能力",
+        "description": "吃了蓬萊之藥、不老不死的人類，在迷途竹林當嚮導。彈幕帶著不死鳥的火焰，和輝夜相愛相殺了一千多年。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th08-7dc52a04-8cb7-5f21",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "蓬萊的人之形",
+            "UR": "紅之自警隊",
+            "LR": "鳳翼天翔的不死鳥"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 80,
+        "atk": 32,
+        "def": 7.6
+    },
+    "special_powers": {
+        "id": "mokou_SP",
+        "name": "不死「火鳥 -鳳翼天翔-」",
+        "levels": {
+            "SSR": {
+                "id": "mokou_SP_I",
+                "name": "Easy・初陣・不死「火鳥 -鳳翼天翔-」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.5 的傷害；打中的敵人 🔥 燒傷 3 回合（回合結束扣 5% 最大 HP）；之後自己 🔥 不死鳥（這場戰鬥倒下時以最大 HP 的 20% 復活一次；一位角色一場戰鬥只能被救一次）"
+            },
+            "UR": {
+                "id": "mokou_SP_II",
+                "name": "Lunatic・瘋狂・不死「火鳥 -鳳翼天翔-」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 3 的傷害；打中的敵人 🔥 燒傷 3 回合（回合結束扣 5% 最大 HP）；之後自己 🔥 不死鳥（這場戰鬥倒下時以最大 HP 的 30% 復活一次；一位角色一場戰鬥只能被救一次）"
+            },
+            "LR": {
+                "id": "mokou_SP_III",
+                "name": "Phantasm・幻象・不死「火鳥 -鳳翼天翔-」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 3.5 的傷害；打中的敵人 🔥 燒傷 3 回合（回合結束扣 5% 最大 HP）；之後自己 🔥 不死鳥（這場戰鬥倒下時以最大 HP 的 40% 復活一次；一位角色一場戰鬥只能被救一次）"
+            }
+        }
+    }
+}

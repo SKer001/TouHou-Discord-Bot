@@ -188,6 +188,10 @@ def deal(run: dict, attacker: dict | None, target: dict, mult: float, rng, *, si
     b = run.get("battle")
     if not target["alive"]:
         return 0
+    miss = status.mod(attacker, "miss_pct") if single and attacker is not None else 0
+    if miss > 0 and rng.random() < miss:   # 🦉 夜盲 (TH08 米斯蒂婭)：攻擊方打空；全體招 (single=False) 照樣打中
+        _log(run, f"🦉 {attacker['name']} 看不清楚，打空了！")
+        return 0
     dodge = (target.get("dodge") or 0) + status.mod(target, "dodge_pct")
     if target["side"] == ENEMY and scout_alive(run):   # 🔍 斥候活著 ➔ 敵人的閃避減半 (裏・射命丸文的破解，2026-11-21 使用者定)
         dodge /= 2
@@ -249,9 +253,39 @@ def heal(u: dict, pct: float) -> int:
     return u["hp"] - before
 
 
+def is_revive(sid: str) -> bool:
+    """倒下時撐住 / 復活的狀態 (on_down 有 revive：💊 蓬萊之藥、🔥 不死鳥)"""
+    return any(a.get("do") == "revive" for a in status.info(sid).get("on", {}).get("on_down", []))
+
+
+def saved_this_battle(run: dict, u: dict) -> bool:
+    return u["uid"] in ((run.get("battle") or {}).get("saved") or [])
+
+
+def _revive(run: dict, u: dict) -> bool:
+    """
+    💊 / 🔥 倒下時撐住、復活 (TH08 永琳 1 HP、妹紅照比例；共用一個機制)：
+    一位角色一場戰鬥只能被救一次 (battle["saved"])；身上兩個都有就用 HP 比較多的那個，兩個都拿掉
+    """
+    b = run.get("battle")
+    acts = [(inst, act) for inst, act in status.actions(u, "on_down") if act.get("do") == "revive"]
+    if not acts or b is None or saved_this_battle(run, u):
+        return False
+    inst, act = max(acts, key=lambda x: x[1].get("hp_pct") or 0)
+    u["hp"] = max(1, rules.round_half(max_hp(u) * (act.get("hp_pct") or 0)))
+    for i, _ in acts:
+        status.remove(u, i["id"])
+    b.setdefault("saved", []).append(u["uid"])
+    st = status.info(inst["id"])
+    _log(run, f"{st['emoji']} {st['name']}：{u['name']} " + ("撐住了！" if u["hp"] == 1 else f"復活了！(HP {u['hp']})"))
+    return True
+
+
 def down(run: dict, u: dict):
-    """HP 歸 0：我方有替身人形就留 1；敵人倒下記錄獎勵、B +1"""
+    """HP 歸 0：我方先看 💊 / 🔥 撐住、復活的狀態，再看替身人形 (留 1)；敵人倒下記錄獎勵、B +1"""
     if u["side"] == ALLY:
+        if _revive(run, u):
+            return
         bag = run["bag"]["items"]
         if bag.get("substitute_doll", 0) > 0:
             bag["substitute_doll"] -= 1
@@ -427,6 +461,13 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
                 tgts = living(run["battle"]["foes"]) if in_battle else []
             elif to == "target":
                 tgts = [target] if target else []
+            elif to == "team":   # 隊伍共用的狀態 (🍀 四葉草這類探索用的)
+                tgts = [run["team"]]
+            elif to == "lowest":   # 血最少 (HP 比例) 的隊友；撐住 / 復活的狀態跳過已經有、或這場已經被救過的
+                pool = living(run["party"])
+                if is_revive(e["status"]):
+                    pool = [m for m in pool if not saved_this_battle(run, m) and not any(is_revive(s["id"]) for s in m["statuses"])]
+                tgts = [min(pool, key=lambda m: m["hp"] / max_hp(m))] if pool else []
             else:   # hit：這招打中的敵人 (同一隻只算一次)
                 tgts, seen = [], set()
                 for f in hit:
@@ -434,12 +475,17 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
                         seen.add(f["uid"])
                         tgts.append(f)
             for t in tgts:
-                if e.get("chance") is not None and rng.random() >= e["chance"]:
+                if e.get("chance") is not None:
+                    chance = e["chance"] * (e.get("boss_chance", 1) if t.get("kind") == "boss" else 1)   # 🌀 鈴仙：BOSS 機率減半
+                    if rng.random() >= chance:
+                        continue
+                if is_revive(e["status"]) and t.get("side") == ALLY and saved_this_battle(run, t):
+                    _log(run, f"{t['name']} 這場已經被救過一次了")
                     continue
                 ok = status.apply(t, e["status"], turns=turns, value=e.get("value"), src_atk=src,
                                   is_boss=t.get("kind") == "boss", rng=rng)
                 if ok:
-                    _log(run, f"{status.info(e['status'])['emoji']} {t['name']} {status.info(e['status'])['name']}")
+                    _log(run, f"{status.info(e['status'])['emoji']} {t.get('name', '隊伍')} {status.info(e['status'])['name']}")
         elif do == "time_stop" and in_battle:
             b = run["battle"]
             others = [m for m in living(run["party"]) if m is not u and m["uid"] not in b["acted"]]
@@ -454,6 +500,15 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
         elif do == "skip_battle" and in_battle:
             run["battle"]["over"] = "skipped"
             _log(run, "🚢 可能性移動船：跳過了這場戰鬥")
+        elif do == "extend" and in_battle:   # ⏳ 操縱永遠 (TH08 輝夜)
+            n = int(e.get("turns", 1))
+            cnt = sum(extend_statuses(m, True, n) for m in living(run["party"]))
+            cnt += sum(extend_statuses(f, False, n) for f in living(run["battle"]["foes"]))
+            _log(run, f"⏳ 永遠：{cnt} 個狀態延長 {n} 回合" if cnt else "⏳ 永遠：沒有可以延長的狀態")
+        elif do == "cleanse_all" and e.get("if", 1):   # 淨化全隊 (TH08 慧音的最高階：白澤)
+            n = sum(status.cleanse(m) for m in living(run["party"]))
+            if n:
+                _log(run, f"✨ 淨化：清掉了全隊 {n} 個壞狀態")
     if u["cls"] == "sup":   # 💚 輔助放任何符卡 ➔ 順便淨化全隊可以清除的壞狀態 (裏・神綺的破解，2026-11-21 使用者定)
         n = sum(status.cleanse(m) for m in living(run["party"]))
         if n:
@@ -461,6 +516,18 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
     if in_battle:
         _used(run, u, rng)
     return None
+
+
+def extend_statuses(u: dict, good: bool, n: int) -> int:
+    """⏳ 好狀態 (good=True) / 壞狀態的回合數 +n；只算 duration = rounds、沒有 rules.EXTEND_SKIP_FLAGS 的；回傳延長了幾個"""
+    k = 0
+    for s in u.get("statuses", []):
+        d = status.info(s["id"])
+        if (d.get("duration") == "rounds" and bool(d.get("good")) == good
+                and not any(f in d.get("flags", []) for f in rules.EXTEND_SKIP_FLAGS)):
+            s["left"] += n
+            k += 1
+    return k
 
 
 def _used(run: dict, u: dict, rng):
@@ -608,11 +675,21 @@ def _pick_skill(run: dict, foe: dict, rng) -> dict | None:
 
 def _foe_act(run: dict, foe: dict, rng):
     b = run["battle"]
+    if status.has_flag(foe, "confuse"):   # 🌀 波長錯亂 (TH08 鈴仙)：這次行動改成普攻自己的同伴 (不放招、不輪招式)
+        others = [f for f in living(b["foes"]) if f is not foe]
+        if others:
+            for sid in [s["id"] for s in foe["statuses"] if "confuse" in status.info(s["id"]).get("flags", [])]:
+                status.remove(foe, sid)
+            t = rng.choice(others)
+            d = deal(run, foe, t, 1.0, rng, single=True)
+            _log(run, f"🌀 {foe['name']} 波長錯亂，攻擊了同伴 {t['name']} {d}")
+            return
+        # 沒有同伴：照常行動 (錯亂這回合結束自然消失)
     skill = _pick_skill(run, foe, rng)
     if skill is None:
         t = _choose_target(run, rng)
         if t:
-            d = deal(run, foe, t, 1.0, rng)
+            d = deal(run, foe, t, 1.0, rng, single=True)   # 普攻 = 單體攻擊：💨 閃避、🦉 夜盲都算
             _log(run, f"{foe['emoji']} {foe['name']} 攻擊 {t['name']} {d}")
         return
     if skill.get("cd"):
@@ -626,7 +703,7 @@ def _foe_act(run: dict, foe: dict, rng):
             for _ in range(int(skill.get("hits", 1))):
                 if not t["alive"]:
                     break
-                ds.append(deal(run, foe, t, skill.get("mult", 1.0), rng))
+                ds.append(deal(run, foe, t, skill.get("mult", 1.0), rng, single=True))
             d = sum(ds)
             _log(run, f"{name} ➔ {t['name']} " + " / ".join(str(x) for x in ds))
             if skill.get("status") and d and t["alive"]:

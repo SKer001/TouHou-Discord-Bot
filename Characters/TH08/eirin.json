@@ -1,0 +1,62 @@
+{
+    "id": "eirin",
+    "name": "八意永琳",
+    "emoji": "🏹",
+    "category": "th08",
+    "profile": {
+        "title": "月之頭腦",
+        "species": "月人 → 蓬萊人",
+        "ability": "製作所有藥物程度的能力",
+        "description": "侍奉輝夜的月之賢者，藥學和弓術都很高明，在永遠亭當醫生。讓人不老不死的蓬萊之藥就是她做的。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th08-e0eafbad-c5c4-56b6",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "月之頭腦",
+            "UR": "對症下藥的月之民",
+            "LR": "製作禁藥的月之賢者"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 106,
+        "atk": 19.5,
+        "def": 13.2
+    },
+    "special_powers": {
+        "id": "eirin_SP",
+        "name": "禁藥「蓬萊之藥」",
+        "levels": {
+            "SSR": {
+                "id": "eirin_SP_I",
+                "name": "Easy・初陣・禁藥「蓬萊之藥」",
+                "type": "heal",
+                "spent": 12,
+                "cooldown": 6,
+                "desc": "全隊回最大 HP 的 25%；血最少的隊友 💊 蓬萊之藥（這場戰鬥倒下時以 1 HP 撐住一次；一位角色一場戰鬥只能被救一次）"
+            },
+            "UR": {
+                "id": "eirin_SP_II",
+                "name": "Lunatic・瘋狂・禁藥「蓬萊之藥」",
+                "type": "heal",
+                "spent": 12,
+                "cooldown": 6,
+                "desc": "全隊回最大 HP 的 28%；血最少的隊友 💊 蓬萊之藥（這場戰鬥倒下時以 1 HP 撐住一次；一位角色一場戰鬥只能被救一次）"
+            },
+            "LR": {
+                "id": "eirin_SP_III",
+                "name": "Phantasm・幻象・禁藥「蓬萊之藥」",
+                "type": "heal",
+                "spent": 12,
+                "cooldown": 6,
+                "desc": "全隊回最大 HP 的 30%；血最少的隊友 💊 蓬萊之藥（這場戰鬥倒下時以 1 HP 撐住一次；一位角色一場戰鬥只能被救一次）"
+            }
+        }
+    }
+}

@@ -24,7 +24,7 @@ def new(team=(("marisa", "SR"), ("meiling", "SR"), ("daiyousei", "SR")), bag=Non
     return R.new_run(seed, [card(c, r, i=i) for i, (c, r) in enumerate(team)], bag or {}, 0, rng or random.Random(5))
 
 # ---------------- 資料 ----------------
-check("35 characters", len(chars) == 35 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
+check("43 characters", len(chars) == 43 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
 # 🌸 TH07 妖妖夢 (2026-11-24)：11 位，職業 攻擊 3 / 守護 2 / 輔助 2 / 斥候 2 / 嚮導 2；base_stats 在職業數值 ±10% 內
 CLASS_BASE = {"atk": (80, 30, 8), "guard": (140, 15, 20), "sup": (100, 18, 12), "scout": (90, 22, 10), "guide": (100, 18, 12)}
 th07 = {c: chars[c] for c in {"lily_white", "letty", "chen", "alice_th07", "lunasa", "merlin", "lyrica", "youmu", "yuyuko", "ran", "yukari"}}
@@ -1017,6 +1017,113 @@ for caster, sid, on_foe in (("lily_white", "spring_blessing", False), ("lunasa",
         got += status.has(holder, sid)
         R.battle_action(b, "attack", Rng(), uid="p1", target="e0")
     check(f"{sid} 3 turns ➔ 2 ally actions ({got})", got == 2)
+
+# 🌕 TH08 永夜抄 (2026-11-30)：8 位，職業 攻擊 2 / 守護 1 / 輔助 1 / 斥候 2 / 嚮導 2
+th08 = {c: chars[c] for c in ("wriggle", "mystia", "keine", "tewi", "reisen", "eirin", "kaguya", "mokou")}
+check("eirin heal 25/28/30 (2026-11-30 模擬後只補低階)", [t["h"] for t in data.spells()["eirin"]["tiers"]] == [0.25, 0.28, 0.3])
+check("th08 classes", sorted(c["class"] for c in th08.values()) == sorted(["atk"] * 2 + ["guard"] + ["sup"] + ["scout"] * 2 + ["guide"] * 2))
+def no_skill_foe(b, i=0):
+    f = b["battle"]["foes"][i]; f["skills"] = []
+    return f
+def solo_turn(b):   # 我方這回合可以多動幾次，放符卡後不會馬上進敵方回合 (測狀態用)
+    b["battle"]["acted"], b["battle"]["actions_left"] = [], 9
+    for m in b["party"]:
+        m["cd"] = 0
+    b["b"] = 50
+# 💨 敵人的普攻 / 單體招是「單體攻擊」：疾風 (橙) 閃得掉 (TH07 時沒算到，TH08 夜盲一起修)
+b = battle(team=(("chen", "R"),), foes=("lost_spirit",))
+ch_, foe = b["party"][0], no_skill_foe(b)
+status.apply(ch_, "gale"); status.apply(ch_, "taunt")
+hp0 = ch_["hp"]; combat._foe_act(b, foe, Rng([0.0]))
+check("chen gale dodges enemy attack", ch_["hp"] == hp0 and any("閃開了" in x for x in b["battle"]["log"]))
+# 🦉 夜盲 (米斯蒂婭)：敵人的普攻 / 單體招有機率打空；全體招照樣打中
+b = battle(team=(("mystia", "SSR"), ("marisa", "SR")), foes=("lost_spirit", "lost_spirit"))
+b["sanity"] = 500; solo_turn(b)
+R.battle_action(b, "spell", Rng(), uid="p0")
+foe = no_skill_foe(b)
+check("mystia sanity + night blind", b["sanity"] == 550 and all(abs(status.find(f, "night_blind")["value"] - 0.3) < 1e-9 for f in b["battle"]["foes"]))
+ma = b["party"][1]; status.apply(ma, "taunt")
+hp0 = ma["hp"]; combat._foe_act(b, foe, Rng([0.0]))
+check("night blind miss", ma["hp"] == hp0 and any("打空了" in x for x in b["battle"]["log"]))
+combat._foe_act(b, foe, Rng([0.5]))
+check("night blind 30%: 0.5 hits", ma["hp"] < hp0)
+hp1 = ma["hp"]; combat.deal(b, foe, ma, 1.0, Rng([0.0]))
+check("night blind: aoe always hits", ma["hp"] < hp1)
+# 🌀 波長錯亂 (鈴仙)：中了的敵人這次行動改打同伴；沒有同伴就照常行動；BOSS 機率減半
+b = battle(team=(("reisen", "UR"), ("meiling", "SR")), foes=("lost_spirit", "lost_spirit"))
+hp_party = [m["hp"] for m in b["party"]]
+R.battle_action(b, "spell", Rng([0.0, 0.0]), uid="p0")   # 兩隻都中 (50%) ➔ 敵方回合互打
+check("confused foes hit each other", sum("攻擊了同伴" in x for x in b["battle"]["log"]) >= 1
+      and [m["hp"] for m in b["party"]] == hp_party and not any(status.has(f, "wave_confusion") for f in b["battle"]["foes"]))
+b = battle(team=(("reisen", "UR"),), foes=("lost_spirit",))
+foe = no_skill_foe(b); rs = b["party"][0]
+status.apply(foe, "wave_confusion"); status.apply(rs, "taunt")
+hp0 = rs["hp"]; combat._foe_act(b, foe, Rng())
+check("lone confused foe acts normally", rs["hp"] < hp0 and not any("攻擊了同伴" in x for x in b["battle"]["log"]))
+for roll, want in ((0.3, False), (0.2, True)):   # UR 50% × BOSS 0.5 = 25%
+    b = battle(team=(("reisen", "UR"),), foes=("ura_mokou",), kind="boss", floor=10)
+    solo_turn(b); R.battle_action(b, "spell", Rng([roll]), uid="p0")
+    check(f"boss confusion 25% (roll {roll})", status.has(b["battle"]["foes"][0], "wave_confusion") == want)
+# 💊 / 🔥 倒下時撐住、復活 (永琳 1 HP、妹紅照比例)：一位角色一場戰鬥只能被救一次
+b = battle(team=(("eirin", "SSR"), ("marisa", "SR")), foes=("ura_mokou",), kind="boss", floor=10)
+ma, foe = b["party"][1], b["battle"]["foes"][0]
+ma["hp"] = 5; solo_turn(b)
+R.battle_action(b, "spell", Rng(), uid="p0")
+check("eirin heal + elixir to lowest", ma["hp"] > 5 and status.has(ma, "hourai_elixir") and not status.has(b["party"][0], "hourai_elixir"))
+combat.deal(b, foe, ma, 999, Rng())
+check("elixir: hold at 1 HP once", ma["alive"] and ma["hp"] == 1 and not status.has(ma, "hourai_elixir")
+      and b["battle"]["saved"] == [ma["uid"]] and any("撐住了" in x for x in b["battle"]["log"]))
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("saved ally skipped ➔ elixir to the other", not status.has(ma, "hourai_elixir") and status.has(b["party"][0], "hourai_elixir"))
+combat.deal(b, foe, ma, 999, Rng())
+check("second hit kills", not ma["alive"])
+b = battle(team=(("mokou", "UR"),), foes=("ura_mokou",), kind="boss", floor=10, bag={"substitute_doll": 1})
+mo, foe = b["party"][0], b["battle"]["foes"][0]
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0", target="e0")
+check("mokou burn + phoenix", status.has(foe, "burn") and abs(status.find(mo, "phoenix")["value"] - 0.3) < 1e-9)
+combat.deal(b, foe, mo, 999, Rng())
+check("phoenix revive 30% before the doll", mo["alive"] and mo["hp"] == rules.round_half(combat.max_hp(mo) * 0.3)
+      and b["bag"]["items"].get("substitute_doll") == 1)
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0", target="e0")
+check("phoenix once per battle", not status.has(mo, "phoenix") and any("已經被救過" in x for x in b["battle"]["log"]))
+combat.deal(b, foe, mo, 999, Rng())
+check("then the doll", mo["alive"] and mo["hp"] == 1 and "substitute_doll" not in b["bag"]["items"])
+b = battle(team=(("marisa", "SR"),), foes=("lost_spirit",))
+ma = b["party"][0]
+status.apply(ma, "hourai_elixir"); status.apply(ma, "phoenix", value=0.4)
+combat.deal(b, b["battle"]["foes"][0], ma, 999, Rng())
+check("both ➔ use the bigger, drop both", ma["hp"] == rules.round_half(combat.max_hp(ma) * 0.4)
+      and not status.has(ma, "hourai_elixir") and not status.has(ma, "phoenix"))
+combat.finish(b); combat.start(b, "normal", ["lost_spirit"], Rng())
+check("next battle can save again", not b["battle"].get("saved"))
+# ⏳ 輝夜：我方好狀態、敵人壞狀態 +1 回合 (只算 rounds；跳過行動的、無敵不延長)
+b = battle(team=(("kaguya", "SSR"), ("marisa", "SR")), foes=("ura_mokou",), kind="boss", floor=10)
+ka, ma, foe = b["party"][0], b["party"][1], b["battle"]["foes"][0]
+status.apply(ma, "buff_atk", turns=3, value=0.2); status.apply(ma, "madness", turns=2); status.apply(ma, "invuln", turns=1)
+status.apply(ma, "shield", value=0.3)
+status.apply(foe, "debuff_def", turns=3, value=0.1); status.apply(foe, "freeze", turns=1); status.apply(foe, "gale", turns=2)
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+left = lambda u, s: status.find(u, s)["left"]
+check("kaguya extend", (left(ma, "buff_atk"), left(ma, "madness"), left(ma, "invuln"), left(ma, "shield")) == (4, 2, 1, 1)
+      and (left(foe, "debuff_def"), left(foe, "freeze"), left(foe, "gale")) == (4, 1, 2) and any("⏳" in x for x in b["battle"]["log"]))
+# 📚 慧音：嘲諷 + 全隊 DEF；最高階 (UR 白澤) 再淨化全隊
+for r, cleansed in (("SR", False), ("UR", True)):
+    b = battle(team=(("keine", r), ("marisa", "SR")), foes=("lost_spirit",))
+    ma = b["party"][1]; status.apply(ma, "madness", turns=3)
+    solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+    check(f"keine {r}", status.has(b["party"][0], "taunt") and status.has(ma, "buff_def") and status.has(ma, "madness") != cleansed)
+# 🍀 因幡帝：常識度 + 四葉草 (隊伍) 1・2・3 次；🐛 莉格露：連打 5 下 + 打中的 DEF 弱化
+b = battle(team=(("tewi", "SR"),), foes=("lost_spirit",))
+b["sanity"] = 500; solo_turn(b)
+R.battle_action(b, "spell", Rng(), uid="p0")
+check("tewi sanity + 3 clovers", b["sanity"] == 540 and status.find(b["team"], "clover")["left"] == 3)
+b = battle(team=(("wriggle", "SSR"),), foes=("ura_mokou",), kind="boss", floor=10)
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("wriggle 5 hits + def down", any("打了 5 下" in x for x in b["battle"]["log"])
+      and abs(status.find(b["battle"]["foes"][0], "debuff_def")["value"] - 0.2) < 1e-9)
+check("desc th08", "淨化" not in DS.spell_text("keine", 0) and "淨化全隊" in DS.spell_text("keine", 2) and "UR 再淨化" in DS.spell_text("keine")
+      and "四葉草 3 次" in DS.spell_text("tewi", 2) and "〔SR 30%・SSR 40%・UR 50%〕" in DS.spell_text("reisen")
+      and "BOSS 機率減半" in DS.spell_text("reisen") and "不延長" in DS.spell_text("kaguya"))
 
 # ---------------- 決定性：同一個進度 + 同一個動作 = 同一個結果 ----------------
 a = new(seed="det"); b2 = json.loads(json.dumps(a))
