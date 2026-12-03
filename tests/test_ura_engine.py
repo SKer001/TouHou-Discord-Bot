@@ -24,7 +24,7 @@ def new(team=(("marisa", "SR"), ("meiling", "SR"), ("daiyousei", "SR")), bag=Non
     return R.new_run(seed, [card(c, r, i=i) for i, (c, r) in enumerate(team)], bag or {}, 0, rng or random.Random(5))
 
 # ---------------- 資料 ----------------
-check("43 characters", len(chars) == 43 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
+check("48 characters", len(chars) == 48 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
 # 🌸 TH07 妖妖夢 (2026-11-24)：11 位，職業 攻擊 3 / 守護 2 / 輔助 2 / 斥候 2 / 嚮導 2；base_stats 在職業數值 ±10% 內
 CLASS_BASE = {"atk": (80, 30, 8), "guard": (140, 15, 20), "sup": (100, 18, 12), "scout": (90, 22, 10), "guide": (100, 18, 12)}
 th07 = {c: chars[c] for c in {"lily_white", "letty", "chen", "alice_th07", "lunasa", "merlin", "lyrica", "youmu", "yuyuko", "ran", "yukari"}}
@@ -1124,6 +1124,65 @@ check("wriggle 5 hits + def down", any("打了 5 下" in x for x in b["battle"][
 check("desc th08", "淨化" not in DS.spell_text("keine", 0) and "淨化全隊" in DS.spell_text("keine", 2) and "UR 再淨化" in DS.spell_text("keine")
       and "四葉草 3 次" in DS.spell_text("tewi", 2) and "〔SR 30%・SSR 40%・UR 50%〕" in DS.spell_text("reisen")
       and "BOSS 機率減半" in DS.spell_text("reisen") and "不延長" in DS.spell_text("kaguya"))
+
+# 🌻 TH09 花映塚 (2026-11-30)：5 位，職業 攻擊 2 / 守護 1 / 斥候 1 / 嚮導 1
+th09 = {c: chars[c] for c in ("aya", "medicine", "yuuka", "komachi", "eiki")}
+check("th09 classes", sorted(c["class"] for c in th09.values()) == sorted(["atk"] * 2 + ["guard", "scout", "guide"]))
+# 📷 文：單體 + 📸 取材 (這場戰鬥受到的傷害 +) + 自己疾風
+b = battle(team=(("aya", "SSR"), ("marisa", "SR")), foes=("ura_mokou",), kind="boss", floor=10)
+ay, ma, boss = b["party"][0], b["party"][1], b["battle"]["foes"][0]
+d0 = combat.deal(b, ma, boss, 1.0, Rng())
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0", target="e0")
+check("aya scoop + gale", abs(status.find(boss, "scoop")["value"] - 0.15) < 1e-9 and status.has(ay, "gale"))
+d1 = combat.deal(b, ma, boss, 1.0, Rng())
+check(f"scoop +15% ({d0} ➔ {d1})", abs(d1 - d0 * 1.15) <= 1)
+# 🧪 梅蒂欣：☠️ 鈴蘭之毒 (回合結束扣最大 HP，BOSS 一半) + ATK 弱化
+b = battle(team=(("medicine", "SR"),), foes=("lost_spirit", "lost_spirit"))
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("medicine poison + atk down", all(abs(status.find(f, "lily_poison")["value"] - 0.04) < 1e-9
+                                        and abs(status.find(f, "debuff_atk")["value"] - 0.15) < 1e-9 for f in b["battle"]["foes"]))
+for kind, foe_id, half in (("normal", "bamboo_wraith", 1), ("boss", "ura_mokou", 0.5)):
+    b = battle(foes=(foe_id,), kind=kind, floor=10)
+    f = b["battle"]["foes"][0]
+    status.apply(f, "lily_poison", value=0.04)
+    hp0 = f["hp"]; combat._trigger(b, f, "round_end", Rng())
+    check(f"lily poison {kind}", hp0 - f["hp"] == max(1, rules.round_half(combat.max_hp(f) * 0.04 * half)))
+# 🌻 幽香：嘲諷 + 太陽花田 (受到的傷害 −40%、被打時反擊 ATK × 0.8 = 數字 × 2)
+b = battle(team=(("yuuka", "UR"),), foes=("ura_mokou",), kind="boss", floor=10)
+yu, foe = b["party"][0], b["battle"]["foes"][0]
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("yuuka taunt + field", status.has(yu, "taunt") and abs(status.find(yu, "sunflower_field")["value"] - 0.4) < 1e-9
+      and [a["mult"] for _, a in status.actions(yu, "on_hit")] == [0.8])
+fhp = foe["hp"]
+d = combat.deal(b, foe, yu, 1.0, Rng())
+exp = max(1, rules.round_half(combat.eff_atk(foe, b["battle"]) * (1 - rules.dmg_reduction(combat.eff_def(yu))) * 0.6))
+check(f"field cuts {d} vs {exp} + counter", d == exp and foe["hp"] < fhp and any("反擊" in x for x in b["battle"]["log"]))
+# 🛶 小町：常識度 + 縮短距離〔2・3・4〕關 (每關少扣 25%，跟嚮導的少扣相乘)
+b = battle(team=(("komachi", "SSR"),), foes=("lost_spirit",))
+b["sanity"] = 500; solo_turn(b)
+R.battle_action(b, "spell", Rng(), uid="p0")
+check("komachi sanity + 3 floors", b["sanity"] == 540 and status.find(b["team"], "shorten_distance")["left"] == 3)
+for team, guide in (((("komachi", "SR"),), True), ((("marisa", "SR"),), False)):
+    r = new(team=team)
+    status.apply(r["team"], "shorten_distance", turns=2)
+    drops = []
+    for _ in range(3):
+        s0 = r["sanity"]; R._enter_floor(r, Rng()); drops.append(s0 - r["sanity"])
+    full = rules.sanity_per_floor(1, guide)
+    check(f"shorten distance 2 floors (guide {guide}) {drops}", drops == [rules.round_half(full * 0.75)] * 2 + [full])
+# ⚖️ 映姬：全體；有罪 (身上有壞狀態，狂暴不算) 的再 × 1.5
+b = battle(team=(("eiki", "SSR"),), foes=("bamboo_wraith", "bamboo_wraith"), floor=75)
+ek, (f0, f1) = b["party"][0], b["battle"]["foes"]
+status.apply(f0, "debuff_def", turns=3, value=0.0001); status.apply(f1, "enrage")
+check("guilty: bad status yes, enrage no", combat.is_guilty(f0) and not combat.is_guilty(f1))
+exp = lambda f, m: max(1, rules.round_half(combat.eff_atk(ek) * m * (1 - rules.dmg_reduction(combat.eff_def(f)))))
+e0, e1 = exp(f0, 1.2 * 1.5), exp(f1, 1.2)
+h0, h1 = f0["hp"], f1["hp"]
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check(f"eiki guilty x1.5 ({h0 - f0['hp']} vs {e0}, {h1 - f1['hp']} vs {e1})", h0 - f0["hp"] == min(h0, e0) and h1 - f1["hp"] == min(h1, e1)
+      and any("有罪" in x for x in b["battle"]["log"]))
+check("desc th09", "反擊 ATK ×〔SSR 0.6・UR 0.8・LR 1〕" in DS.spell_text("yuuka") and "縮短距離〔SR 2・SSR 3・UR 4〕關" in DS.spell_text("komachi")
+      and "⚖️ 有罪" in DS.spell_text("eiki") and "BOSS 扣一半" in DS.spell_text("medicine") and "取材" in DS.spell_text("aya", 0))
 
 # ---------------- 決定性：同一個進度 + 同一個動作 = 同一個結果 ----------------
 a = new(seed="det"); b2 = json.loads(json.dumps(a))

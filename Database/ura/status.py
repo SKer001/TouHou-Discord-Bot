@@ -22,11 +22,13 @@ def info(sid: str) -> dict:
 
 
 def _resolve(v, inst: dict):
-    """mods / 動作裡的 "value" / "-value" 換成施加時給的數字"""
+    """mods / 動作裡的 "value" / "-value" / "value*N" (× N，例：TH09 太陽花田的反擊 = 減傷 × 2) 換成施加時給的數字"""
     if v == "value":
         return inst.get("value") or 0
     if v == "-value":
         return -(inst.get("value") or 0)
+    if isinstance(v, str) and v.startswith("value*"):
+        return (inst.get("value") or 0) * float(v[6:])
     return v
 
 

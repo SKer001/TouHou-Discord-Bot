@@ -1,0 +1,62 @@
+{
+    "id": "medicine",
+    "name": "梅蒂欣·梅蘭可莉",
+    "emoji": "🧪",
+    "category": "th09",
+    "profile": {
+        "title": "小小的甜蜜毒藥",
+        "species": "妖怪 (人偶)",
+        "ability": "操縱毒程度的能力",
+        "description": "被丟在無名之丘鈴蘭花田裡的人偶，吸收鈴蘭的毒變成了妖怪。才當了幾年妖怪，個性幼稚，以「解放人偶」為理想。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th09-8ab071ec-551c-55aa",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "小小的甜蜜毒藥",
+            "SR": "無名之丘的人偶",
+            "SSR": "憂鬱之毒的鈴蘭"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 84,
+        "atk": 22.5,
+        "def": 10.4
+    },
+    "special_powers": {
+        "id": "medicine_SP",
+        "name": "毒符「憂鬱之毒」",
+        "levels": {
+            "R": {
+                "id": "medicine_SP_I",
+                "name": "Easy・初陣・毒符「憂鬱之毒」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓敵人全體 ☠️ 鈴蘭之毒 3 回合（回合結束扣 3% 最大 HP，BOSS 扣一半）；讓敵人全體 ⬇️ 弱化・ATK 3 回合（ATK −10%）"
+            },
+            "SR": {
+                "id": "medicine_SP_II",
+                "name": "Lunatic・瘋狂・毒符「憂鬱之毒」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓敵人全體 ☠️ 鈴蘭之毒 3 回合（回合結束扣 4% 最大 HP，BOSS 扣一半）；讓敵人全體 ⬇️ 弱化・ATK 3 回合（ATK −15%）"
+            },
+            "SSR": {
+                "id": "medicine_SP_III",
+                "name": "Phantasm・幻象・毒符「憂鬱之毒」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓敵人全體 ☠️ 鈴蘭之毒 3 回合（回合結束扣 5% 最大 HP，BOSS 扣一半）；讓敵人全體 ⬇️ 弱化・ATK 3 回合（ATK −20%）"
+            }
+        }
+    }
+}

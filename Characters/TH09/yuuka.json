@@ -1,0 +1,62 @@
+{
+    "id": "yuuka",
+    "name": "風見幽香",
+    "emoji": "🌻",
+    "category": "th09",
+    "profile": {
+        "title": "四季的鮮花之主",
+        "species": "妖怪",
+        "ability": "操縱花程度的能力",
+        "description": "住在太陽花田、能讓任何季節的花盛開的大妖怪，總是撐著一把陽傘。平時優雅地賞花，個性卻有點抖 S，近身肉搏也很強，危險度極高。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th09-4113de8d-f6a0-59d4",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "四季的鮮花之主",
+            "UR": "太陽花田的主人",
+            "LR": "花鳥風月的大妖怪"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 146,
+        "atk": 16.5,
+        "def": 19.5
+    },
+    "special_powers": {
+        "id": "yuuka_SP",
+        "name": "幻想「花鳥風月，嘯風弄月」",
+        "levels": {
+            "SSR": {
+                "id": "yuuka_SP_I",
+                "name": "Easy・初陣・幻想「花鳥風月，嘯風弄月」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🌻 太陽花田 2 回合（受到的傷害 −30%，被打時反擊 ATK × 0.6）"
+            },
+            "UR": {
+                "id": "yuuka_SP_II",
+                "name": "Lunatic・瘋狂・幻想「花鳥風月，嘯風弄月」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🌻 太陽花田 2 回合（受到的傷害 −40%，被打時反擊 ATK × 0.8）"
+            },
+            "LR": {
+                "id": "yuuka_SP_III",
+                "name": "Phantasm・幻象・幻想「花鳥風月，嘯風弄月」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🌻 太陽花田 2 回合（受到的傷害 −50%，被打時反擊 ATK × 1）"
+            }
+        }
+    }
+}

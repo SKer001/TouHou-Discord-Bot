@@ -434,7 +434,11 @@ def _enter_floor(run: dict, rng):
     run["pending"] = []
     run["doors"] = []
     zone = rules.zone_of(run["floor"])
-    run["sanity"] -= rules.sanity_per_floor(zone, combat.has_guide(run))
+    cost = rules.sanity_per_floor(zone, combat.has_guide(run))
+    cut = status.mod(run["team"], "floor_sanity_pct")   # 🛶 縮短距離 (TH09 小町) −25%：跟嚮導的 −30% 相乘；逃跑不算
+    if cut:
+        cost = max(0, rules.round_half(cost * (1 + cut)))
+    run["sanity"] -= cost
     combat.add_b(run, rules.B_STEP)
     for m in run["party"]:
         m["cd"] = max(0, m["cd"] - 1)

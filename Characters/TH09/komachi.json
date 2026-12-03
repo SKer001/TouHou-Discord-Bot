@@ -1,0 +1,62 @@
+{
+    "id": "komachi",
+    "name": "小野塚小町",
+    "emoji": "🛶",
+    "category": "th09",
+    "profile": {
+        "title": "三途河的引航人",
+        "species": "死神",
+        "ability": "操縱距離程度的能力",
+        "description": "在三途河擺渡亡魂的死神，扛著一把巨大的鐮刀。能改變三途河的寬度，渡河錢越多距離越短。個性大剌剌、愛聊天，常常偷懶被映姬說教。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th09-4e79def1-9dfb-558a",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "三途河的引航人",
+            "SSR": "江戶子氣質的死神",
+            "UR": "彼岸歸航的擺渡人"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 108,
+        "atk": 19.5,
+        "def": 11.4
+    },
+    "special_powers": {
+        "id": "komachi_SP",
+        "name": "死歌「八重霧中渡」",
+        "levels": {
+            "SR": {
+                "id": "komachi_SP_I",
+                "name": "Easy・初陣・死歌「八重霧中渡」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +30；獲得 🛶 縮短距離 2 關（這幾關每關少扣 25% 常識度，跟嚮導的少扣相乘）"
+            },
+            "SSR": {
+                "id": "komachi_SP_II",
+                "name": "Lunatic・瘋狂・死歌「八重霧中渡」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +40；獲得 🛶 縮短距離 3 關（這幾關每關少扣 25% 常識度，跟嚮導的少扣相乘）"
+            },
+            "UR": {
+                "id": "komachi_SP_III",
+                "name": "Phantasm・幻象・死歌「八重霧中渡」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +50；獲得 🛶 縮短距離 4 關（這幾關每關少扣 25% 常識度，跟嚮導的少扣相乘）"
+            }
+        }
+    }
+}

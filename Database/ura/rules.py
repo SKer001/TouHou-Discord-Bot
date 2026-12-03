@@ -13,6 +13,8 @@ ENSEMBLES = {"prismriver": {"name": "🎻 騷靈合奏", "members": ("lunasa", "
 # ⏳ 延長狀態 (TH08 輝夜「永夜歸返」)：我方好狀態、敵人壞狀態的回合數 +N，只算 duration = rounds 的；
 #    有這些 flag 的不延長 (凍住 / 睡著這類跳過行動的、無敵) ➔ 2026-11-30 建檔時定的，使用者看過模擬「都照建議」
 EXTEND_SKIP_FLAGS = ("skip_turn", "invuln")
+# ⚖️ 有罪 (TH09 映姬「Last Judgement」)：身上有壞狀態 (good = false) 的敵人；這些不算 (狂暴是敵人自己變強，不是「罪」)
+GUILTY_SKIP = ("enrage",)
 
 # ---- 一局 ----
 SANITY_START = 1000

@@ -1,0 +1,62 @@
+{
+    "id": "eiki",
+    "name": "四季映姬·夜摩仙那度",
+    "emoji": "⚖️",
+    "category": "th09",
+    "profile": {
+        "title": "樂園的最高裁判長",
+        "species": "閻魔 (得到信仰的地藏)",
+        "ability": "判斷是非黑白程度的能力",
+        "description": "負責幻想鄉的閻魔，在是非曲直廳審判死者，判決下了就不會改。嚴肅又愛說教，常常對偷懶的小町發火，其實也很擔心她。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th09-df9ea68c-c3d9-529a",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "樂園的最高裁判長",
+            "UR": "幻想鄉的閻魔大人",
+            "LR": "是非黑白的最終審判"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 84,
+        "atk": 29.5,
+        "def": 8.8
+    },
+    "special_powers": {
+        "id": "eiki_SP",
+        "name": "審判「Last Judgement」",
+        "levels": {
+            "SSR": {
+                "id": "eiki_SP_I",
+                "name": "Easy・初陣・審判「Last Judgement」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.2 的傷害；身上有壞狀態的敵人 (⚖️ 有罪) 傷害再 × 1.5"
+            },
+            "UR": {
+                "id": "eiki_SP_II",
+                "name": "Lunatic・瘋狂・審判「Last Judgement」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.5 的傷害；身上有壞狀態的敵人 (⚖️ 有罪) 傷害再 × 1.5"
+            },
+            "LR": {
+                "id": "eiki_SP_III",
+                "name": "Phantasm・幻象・審判「Last Judgement」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.8 的傷害；身上有壞狀態的敵人 (⚖️ 有罪) 傷害再 × 1.5"
+            }
+        }
+    }
+}

@@ -40,6 +40,9 @@ STATUS_PHRASE = {
     "hourai_elixir": "這場戰鬥倒下時以 1 HP 撐住一次；一位角色一場戰鬥只能被救一次",
     "phoenix": "這場戰鬥倒下時以最大 HP 的 {v} 復活一次；一位角色一場戰鬥只能被救一次",
     "clover": "每個事件用掉一次，那個事件一定是好事件",
+    "scoop": "這場戰鬥受到的傷害 +{v}",
+    "lily_poison": "回合結束扣 {v} 最大 HP，BOSS 扣一半",
+    "shorten_distance": "這幾關每關少扣 25% 常識度，跟嚮導的少扣相乘",
 }
 WHO = {"self": "自己", "allies": "全隊", "enemies": "讓敵人全體", "target": "讓一隻敵人", "lowest": "血最少的隊友", "team": "獲得"}
 # ⏳ 延長狀態不延長的 (rules.EXTEND_SKIP_FLAGS) 怎麼說
@@ -99,15 +102,25 @@ def status_name(sid: str) -> str:
     return f"{st.get('emoji', '')} {st.get('name', sid)}".strip()
 
 
-def _status_phrase(sid: str, value_txt: str, caster: str | None) -> str:
+def _status_phrase(sid: str, value_txt: str, caster: str | None, counter_txt: str = "") -> str:
     st = data.statuses().get(sid, {})
     if sid == "doll_legion":   # 人形：每位有這個狀態的隊友回合結束各打一隻 (用放的人的 ATK)
         mult = next((a.get("mult") for a in st.get("on", {}).get("round_end", []) if a.get("do") == "auto_attack"), 0.3)
         return f"ATK +{value_txt}；每回合結束，每位隊友的人形各幫忙打一隻敵人：{caster or '放的人'} ATK × {num(mult)}"
     if sid == "mima_power":
         return f"ATK +{pct(st.get('mods', {}).get('atk_pct', 0.1))}"
+    if sid == "sunflower_field" and counter_txt:   # TH09 幽香：減傷 + 反擊 (反擊倍率 = 減傷的數字 × 2)
+        return f"受到的傷害 −{value_txt}，被打時反擊 ATK × {counter_txt}"
     tmpl = STATUS_PHRASE.get(sid)
     return tmpl.format(v=value_txt) if tmpl else st.get("desc", "")
+
+
+def _scaled(sp: dict, v, k: float) -> dict:
+    """符卡的 $ 參數 v 每一檔都 × k (給說明文字用的假符卡)"""
+    if not (isinstance(v, str) and v.startswith("$")):
+        return sp
+    key = v[1:]
+    return {"tiers": [{key: t.get(key, 0) * k} for t in sp["tiers"]]}
 
 
 def _boss_note(sid: str, turns: list) -> str:
@@ -136,7 +149,7 @@ def _apply_text(sp: dict, e: dict, tier, rarities, caster, after_damage: bool) -
         else:
             coin = ""
     else:
-        unit = "次" if st.get("duration") == "count" else "回合"
+        unit = {"count": "次", "steps": "關"}.get(st.get("duration"), "回合")
         if isinstance(e.get("turns"), str) and e["turns"].startswith("$"):   # 每檔不同 (例：因幡帝的四葉草〔1・2・3〕次)
             turns = _tier_values(sp, e["turns"], tier)
             t_txt = show(sp, e["turns"], tier=tier, rarities=rarities) + f" {unit}"
@@ -144,10 +157,13 @@ def _apply_text(sp: dict, e: dict, tier, rarities, caster, after_damage: bool) -
             turns = [e.get("turns", st.get("default", 1))]
             t_txt = f"{num(turns[0])} {unit}"
         coin = ""
-    # 次數型的只有符卡寫了次數才標 (護盾這類固定 1 次的不寫)
-    length = f" {t_txt}" if st.get("duration") == "rounds" or (st.get("duration") == "count" and "turns" in e) else ""
+    # 次數型 / 步數型的只有符卡寫了次數才標 (護盾這類固定 1 次的不寫)
+    length = f" {t_txt}" if st.get("duration") == "rounds" or (st.get("duration") in ("count", "steps") and "turns" in e) else ""
     value_txt = show(sp, e["value"], pct, tier, rarities) if e.get("value") is not None else ""
-    phrase = _status_phrase(sid, value_txt, caster)
+    counter_txt = ""
+    if sid == "sunflower_field" and e.get("value") is not None:
+        counter_txt = show(_scaled(sp, e["value"], 2), e["value"], num, tier, rarities)
+    phrase = _status_phrase(sid, value_txt, caster, counter_txt)
     if coin:
         phrase = f"{coin}；{phrase}" if phrase else coin
     to = e.get("to")
@@ -198,9 +214,14 @@ def _effect_text(sp, e, tier, rarities, caster, after_damage) -> str:
             t += f"（打精英 / 寶箱怪 / BOSS 再 × {num(e['vs_strong'])}）"
         if e.get("pursuit"):
             t += f"；打倒的話 👻 半靈追擊另一隻敵人 ATK × {num(e['pursuit'])}（沒有別隻就不打）"
+        if e.get("guilty"):
+            t += f"；目標身上有壞狀態 (⚖️ 有罪) 傷害再 × {num(e['guilty'])}"
         return t
     if do == "damage_all":
-        return f"對全部敵人造成 ATK × {s(e['mult'])} 的傷害"
+        t = f"對全部敵人造成 ATK × {s(e['mult'])} 的傷害"
+        if e.get("guilty"):
+            t += f"；身上有壞狀態的敵人 (⚖️ 有罪) 傷害再 × {num(e['guilty'])}"
+        return t
     if do == "multi_hit":
         lo, hi = e["hits"]
         if lo == hi:

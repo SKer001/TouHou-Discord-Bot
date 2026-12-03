@@ -1,0 +1,62 @@
+{
+    "id": "aya",
+    "name": "射命丸文",
+    "emoji": "📷",
+    "category": "th09",
+    "profile": {
+        "title": "傳統的幻想記者",
+        "species": "鴉天狗",
+        "ability": "操縱風程度的能力",
+        "description": "妖怪之山的鴉天狗，《文文。新聞》的記者，帶著相機和團扇到處取材。速度是幻想鄉最快的等級，報導卻常常誇大，在幻想鄉不太討喜。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th09-fe7fb43c-a7a6-57da",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "傳統的幻想記者",
+            "SSR": "最接近村落的天狗",
+            "UR": "幻想風靡的鴉天狗"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 74,
+        "atk": 32,
+        "def": 8
+    },
+    "special_powers": {
+        "id": "aya_SP",
+        "name": "疾風「風神少女」",
+        "levels": {
+            "SR": {
+                "id": "aya_SP_I",
+                "name": "Easy・初陣・疾風「風神少女」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.3 的傷害；打中的敵人 📸 取材（這場戰鬥受到的傷害 +10%）；之後自己 💨 疾風 2 回合（閃避 +30% (普攻、單體招；全體招必中)）"
+            },
+            "SSR": {
+                "id": "aya_SP_II",
+                "name": "Lunatic・瘋狂・疾風「風神少女」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.8 的傷害；打中的敵人 📸 取材（這場戰鬥受到的傷害 +15%）；之後自己 💨 疾風 2 回合（閃避 +30% (普攻、單體招；全體招必中)）"
+            },
+            "UR": {
+                "id": "aya_SP_III",
+                "name": "Phantasm・幻象・疾風「風神少女」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 3.3 的傷害；打中的敵人 📸 取材（這場戰鬥受到的傷害 +20%）；之後自己 💨 疾風 2 回合（閃避 +30% (普攻、單體招；全體招必中)）"
+            }
+        }
+    }
+}

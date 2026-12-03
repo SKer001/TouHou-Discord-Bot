@@ -258,6 +258,11 @@ def is_revive(sid: str) -> bool:
     return any(a.get("do") == "revive" for a in status.info(sid).get("on", {}).get("on_down", []))
 
 
+def is_guilty(u: dict) -> bool:
+    """⚖️ 有罪 (TH09 映姬)：身上有壞狀態 (rules.GUILTY_SKIP 的不算)"""
+    return any(not status.info(s["id"]).get("good") and s["id"] not in rules.GUILTY_SKIP for s in u.get("statuses", []))
+
+
 def saved_this_battle(run: dict, u: dict) -> bool:
     return u["uid"] in ((run.get("battle") or {}).get("saved") or [])
 
@@ -405,6 +410,7 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
         do = e["do"]
         if do == "damage" and target:
             mult = e["mult"] * (e.get("vs_strong", 1) if target.get("kind") in ("elite", "mimic", "boss") else 1)
+            mult *= e.get("guilty", 1) if is_guilty(target) else 1
             hp0 = target["hp"]
             d = deal(run, u, target, mult, rng, single=True, ignore_def=e.get("ignore_def", 0))
             if d:
@@ -423,11 +429,12 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
                         hit.append(f2)
                     _log(run, f"👻 半靈追擊 {f2['name']} {d2}")
         elif do == "damage_all":
+            guilty = [f for f in foes if e.get("guilty") and is_guilty(f)]   # 先看有罪 (這一招本身不會讓敵人變有罪)
             for f in foes:
-                d = deal(run, u, f, e["mult"], rng)
+                d = deal(run, u, f, e["mult"] * (e["guilty"] if f in guilty else 1), rng)
                 if d:
                     hit.append(f)
-            _log(run, "🌟 全體攻擊")
+            _log(run, "🌟 全體攻擊" + (f"：⚖️ 有罪的 {len(guilty)} 隻傷害 × {e['guilty']:g}" if guilty else ""))
         elif do == "multi_hit":
             n = rules.weighted_count(e["hits"][0], e["hits"][1], rng)
             for _ in range(n):
