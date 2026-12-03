@@ -34,7 +34,8 @@
 | `docs/dev/database.md` | 動資料表、資料庫函式、道具、角色檔格式時 |
 | `docs/dev/testing.md` | 跑測試、補測試、用 botcli 模擬或做實機驗證時 |
 | `docs/dev/new-characters.md` | 新增一代角色 (TH07 之後) 時：流程、要改的檔案、稱號 / 階級慣例、查過的角色資料 |
-| `docs/dev/characters/th075.md`、`th08.md`、`th09.md`、`th10.md` | TH07.5～TH10 的角色資料 (萌娘百科查好的：名字、登場、種族、能力、各作稱號、主題曲、符卡、外觀、關係)，還沒設計 |
+| `docs/dev/characters/th075.md`、`th08.md`、`th09.md`、`th10.md` | TH07.5～TH10 的角色資料 (萌娘百科查好的：名字、登場、種族、能力、各作稱號、主題曲、符卡、外觀、關係)；已經建檔 (1.01.000～1.03.000，未公開) |
+| `docs/dev/characters/th105.md`、`th11.md`～`th20.md` | TH10.5～TH20 的角色資料 (83 位，同上格式)，還沒設計 |
 | `docs/dev/deploy.md` | 雲端部署 (Google Cloud)、本機 ⇄ 雲端交接、雲端資料庫備份時 |
 | `docs/dev/setup.md` | 新電腦要裝開發工具 (CodeGraph 程式碼索引) 時 |
 | `docs/dev/history.md` | 想知道早期重構的來龍去脈時 (平常不用讀) |
