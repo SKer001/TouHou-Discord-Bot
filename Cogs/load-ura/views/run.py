@@ -219,8 +219,8 @@ class RunView(ui.LayoutView):
         self._pending_row()
         self._peek_row()
         row = [_btn("🎒 背包", SECONDARY, self.on_bag)]
-        caster = next((m for m in combat.living(st["party"]) if data.spells()[m["cid"]].get("outside")), None)
-        if caster:
+        casters = [m for m in combat.living(st["party"]) if data.spells()[m["cid"]].get("outside")][:2]   # 千百合、荷取 (TH10)；一排最多 5 顆
+        for caster in casters:
             row.append(_btn(f"✨ {caster['name']}的符卡", SUCCESS, self._outside_cb(caster["uid"]),
                             disabled=bool(combat.spell_ready(st, caster, in_battle=False))))
         row += [_btn("📖 狀態表", SECONDARY, self.on_status_table), _btn("🏳️ 放棄", DANGER, self.on_abandon)]

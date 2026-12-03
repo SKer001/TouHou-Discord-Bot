@@ -1,0 +1,62 @@
+{
+    "id": "shizuha",
+    "name": "秋靜葉",
+    "emoji": "🍁",
+    "category": "th10",
+    "profile": {
+        "title": "寂寞與終焉的象徵",
+        "species": "神明（紅葉之神）",
+        "ability": "操控紅葉程度的能力",
+        "description": "掌管紅葉的秋之神，秋穰子的姊姊。個性文靜又有點悲觀，總像在為秋天將盡發愁；覺得紅葉最美，冬天一到就沒精神。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th10-3a13c483-82ab-5588",
+        "rarities": [
+            "N",
+            "R",
+            "SR"
+        ],
+        "titles": {
+            "N": "寂寞與終焉的象徵",
+            "R": "令人感傷的紅雨",
+            "SR": "紛亂落葉的紅葉神"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 92,
+        "atk": 16.5,
+        "def": 11.4
+    },
+    "special_powers": {
+        "id": "shizuha_SP",
+        "name": "葉符「紛亂的落葉」",
+        "levels": {
+            "N": {
+                "id": "shizuha_SP_I",
+                "name": "Easy・初陣・葉符「紛亂的落葉」",
+                "type": "buff",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "全隊 🍂 落葉 2 回合（閃避 +15%，普攻、單體招才閃得掉）；🍂 秋之姊妹：秋靜葉、秋穰子都在隊上 (活著) 時，落葉的數字 × 1.2"
+            },
+            "R": {
+                "id": "shizuha_SP_II",
+                "name": "Lunatic・瘋狂・葉符「紛亂的落葉」",
+                "type": "buff",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "全隊 🍂 落葉 2 回合（閃避 +20%，普攻、單體招才閃得掉）；🍂 秋之姊妹：秋靜葉、秋穰子都在隊上 (活著) 時，落葉的數字 × 1.2"
+            },
+            "SR": {
+                "id": "shizuha_SP_III",
+                "name": "Phantasm・幻象・葉符「紛亂的落葉」",
+                "type": "buff",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "全隊 🍂 落葉 2 回合（閃避 +25%，普攻、單體招才閃得掉）；🍂 秋之姊妹：秋靜葉、秋穰子都在隊上 (活著) 時，落葉的數字 × 1.2"
+            }
+        }
+    }
+}

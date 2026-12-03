@@ -24,7 +24,7 @@ def new(team=(("marisa", "SR"), ("meiling", "SR"), ("daiyousei", "SR")), bag=Non
     return R.new_run(seed, [card(c, r, i=i) for i, (c, r) in enumerate(team)], bag or {}, 0, rng or random.Random(5))
 
 # ---------------- 資料 ----------------
-check("48 characters", len(chars) == 48 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
+check("57 characters", len(chars) == 57 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
 # 🌸 TH07 妖妖夢 (2026-11-24)：11 位，職業 攻擊 3 / 守護 2 / 輔助 2 / 斥候 2 / 嚮導 2；base_stats 在職業數值 ±10% 內
 CLASS_BASE = {"atk": (80, 30, 8), "guard": (140, 15, 20), "sup": (100, 18, 12), "scout": (90, 22, 10), "guide": (100, 18, 12)}
 th07 = {c: chars[c] for c in {"lily_white", "letty", "chen", "alice_th07", "lunasa", "merlin", "lyrica", "youmu", "yuyuko", "ran", "yukari"}}
@@ -1183,6 +1183,109 @@ check(f"eiki guilty x1.5 ({h0 - f0['hp']} vs {e0}, {h1 - f1['hp']} vs {e1})", h0
       and any("有罪" in x for x in b["battle"]["log"]))
 check("desc th09", "反擊 ATK ×〔SSR 0.6・UR 0.8・LR 1〕" in DS.spell_text("yuuka") and "縮短距離〔SR 2・SSR 3・UR 4〕關" in DS.spell_text("komachi")
       and "⚖️ 有罪" in DS.spell_text("eiki") and "BOSS 扣一半" in DS.spell_text("medicine") and "取材" in DS.spell_text("aya", 0))
+
+# 🍁 TH10 風神錄 8 位 + 萃香 (2026-12-03)：輔助 3 / 守護 1 / 嚮導 1 / 斥候 1 / 攻擊 3 (含萃香)
+th10 = {c: chars[c] for c in ("shizuha", "minoriko", "hina", "nitori", "momiji", "sanae", "kanako", "suwako", "suika")}
+check("th10 classes", sorted(c["class"] for c in th10.values()) == sorted(["sup"] * 3 + ["guard", "guide", "scout"] + ["atk"] * 3))
+# ✅ 2026-12-03 使用者看過模擬「都照建議」：雛 144、荷取每次 1 個、早苗 / 秋穰子回血 20・22・25%、椛改千里眼
+SP = data.spells()
+check("th10 final numbers", chars["hina"]["base"] == {"hp": 144, "atk": 15.5, "def": 21.5}
+      and [t["c"] for t in SP["nitori"]["tiers"]] == [1, 1, 1]
+      and [t["h"] for t in SP["sanae"]["tiers"]] == [0.2, 0.22, 0.25] and [t["h"] for t in SP["minoriko"]["tiers"]] == [0.2, 0.22, 0.25]
+      and any(e.get("status") == "clairvoyance" for e in SP["momiji"]["effects"]))
+# 🍂 秋靜葉：全隊落葉 (閃避)；秋之姊妹合奏 × 1.2
+b = battle(team=(("shizuha", "N"), ("marisa", "SR")), foes=("lost_spirit",))
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("shizuha leaves 15%", abs(status.find(b["party"][1], "fallen_leaves")["value"] - 0.15) < 1e-9)
+b = battle(team=(("shizuha", "N"), ("minoriko", "R")), foes=("lost_spirit",))
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("autumn sisters x1.2", abs(status.find(b["party"][1], "fallen_leaves")["value"] - 0.18) < 1e-9 and any("秋之姊妹" in x for x in b["battle"]["log"]))
+# 🍠 秋穰子：全隊回血 + 這場料理素材 × 1.5 (多的照素材表抽，小數照機率)
+b = battle(team=(("minoriko", "R"), ("marisa", "SR")), foes=("ura_mokou",), kind="boss", floor=10)
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("minoriko drop x1.5", b["battle"]["drop_mult"] == 1.5)
+_orig_loot = R.foe_loot
+R.foe_loot = lambda run, kind, rng, mult=1.0: {"items": {}, "materials": {"mat_rice": 2}, "treasures": [], "relics": [], "money": 0}
+for dm, want in ((1.0, 2), (1.5, 3)):
+    b = battle(team=(("marisa", "SR"),), foes=("lost_spirit",))
+    b["battle"]["drop_mult"] = dm
+    b["battle"]["killed"].append({"eid": "lost_spirit", "kind": "normal", "how": "killed"})
+    for f in b["battle"]["foes"]:
+        f["alive"] = False
+    R._after_battle_step(b, Rng())
+    got = sum(b["bag"]["materials"].values()) + sum(1 for p_ in b["pending"] if p_["kind"] == "materials")
+    check(f"materials x{dm} = {got}", got == want)
+R.foe_loot = _orig_loot
+# 🎀 雛：嘲諷 + 厄運之輪 (反彈) + 收走「其他」隊友的壞狀態 (自己的留著)
+b = battle(team=(("hina", "SR"), ("marisa", "SR")), foes=("ura_mokou",), kind="boss", floor=10)
+hi, ma, foe = b["party"][0], b["party"][1], b["battle"]["foes"][0]
+status.apply(hi, "madness", turns=3); status.apply(ma, "madness", turns=3)
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("hina taunt + wheel + cleanse others", status.has(hi, "taunt") and abs(status.find(hi, "misfortune_wheel")["value"] - 0.2) < 1e-9
+      and not status.has(ma, "madness") and status.has(hi, "madness"))
+fhp = foe["hp"]; d = combat.deal(b, foe, hi, 1.0, Rng())
+check(f"wheel reflects 20% ({fhp - foe['hp']} of {d})", fhp - foe["hp"] == max(1, rules.round_half(d * 0.2)))
+# 🥒 荷取：常識度 + 光學迷彩〔1・1・2〕次；選門時也能放 (戰鬥外)
+r = new(team=(("nitori", "UR"),))
+r["sanity"], r["b"] = 500, 50
+check("nitori outside cast", R.cast_outside(r, "p0", Rng()) is None and r["sanity"] == 540
+      and status.find(r["team"], "camo")["left"] == 1 and r["party"][0]["cd"] > 0 and r["b"] == 42)
+R._start_room(r, {"type": "battle", "foes": ["lost_spirit"]}, Rng())
+check("camo skips a normal battle", r["phase"] == "doors" and not status.has(r["team"], "camo"))
+r = new(team=(("chiyuri", "R"),)); r["b"] = 50; R._set_doors(r, Rng())
+check("chiyuri outside still rerolls", R.cast_outside(r, "p0", random.Random(3)) is None and any("可能性移動船" in x for x in r["log"]))
+# 🐺 椛：單體 + 👀 千里眼〔2・3・4〕關 = 接下來那幾次選門都多看下下一關的門 (斥候效果她自己就有)
+b = battle(team=(("momiji", "R"),), foes=("ura_mokou",), kind="boss", floor=10)
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("momiji clairvoyance 3 floors", status.find(b["team"], "clairvoyance")["left"] == 3)
+r = new(team=(("momiji", "R"),))
+status.apply(r["team"], "clairvoyance", turns=2)
+seen = []
+for _ in range(3):
+    R._set_doors(r, random.Random(len(seen)))
+    nxt = r["floor"] + 1
+    seen.append(bool(r.get("peek")) and r["peek"]["floor"] == nxt + 1)
+    R._enter_floor(r, Rng())
+check(f"clairvoyance: 2 door choices peek ({seen})", seen == [True, True, False])
+r = new(team=(("momiji", "R"),)); r["floor"] = 7
+status.apply(r["team"], "clairvoyance", turns=1)
+R._set_doors(r, random.Random(1)); peek_doors = r["peek"]["doors"]; R._enter_floor(r, Rng())
+R._set_doors(r, random.Random(2))
+check("peeked doors are the next doors", r["doors"] == peek_doors and r["floor"] + 1 == 9)
+# 🌬️ 早苗 / 🗻 神奈子 / 🐸 諏訪子：守矢一家合奏 × 1.2 (傷害倍率、B 點也放大；B 點四捨五入)
+b = battle(team=(("sanae", "SSR"), ("marisa", "SR")), foes=("lost_spirit",))
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("sanae atk +20%", abs(status.find(b["party"][1], "buff_atk")["value"] - 0.2) < 1e-9)
+MORIYA = (("sanae", "SSR"), ("kanako", "UR"), ("suwako", "UR"))
+b = battle(team=MORIYA, foes=("ura_mokou",), kind="boss", floor=10)
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check("moriya sanae x1.2", abs(status.find(b["party"][1], "buff_atk")["value"] - 0.24) < 1e-9)
+for team, want in (((("kanako", "UR"),), 4), (MORIYA, 5)):
+    b = battle(team=team, foes=("ura_mokou",), kind="boss", floor=10)
+    solo_turn(b); b["b"] = 30
+    uid = "p1" if len(team) == 3 else "p0"
+    R.battle_action(b, "spell", Rng(), uid=uid)
+    check(f"kanako B +{want}", b["b"] == 30 - 15 + want and b["battle"]["foes"][0]["alive"])
+b = battle(team=(("suwako", "UR"),), foes=("ura_mokou",), kind="boss", floor=10)
+boss = b["battle"]["foes"][0]
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0", target="e0")
+check("suwako tatari 5% + atk -10%", abs(status.find(boss, "tatari")["value"] - 0.05) < 1e-9 and abs(status.stat_mult(boss, "atk_pct") - 0.9) < 1e-9)
+hp0 = boss["hp"]; combat._trigger(b, boss, "round_end", Rng())
+check("tatari boss half", hp0 - boss["hp"] == max(1, rules.round_half(combat.max_hp(boss) * 0.05 * 0.5)))
+b = battle(team=MORIYA, foes=("ura_mokou",), kind="boss", floor=10)
+solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p2", target="e0")
+check("moriya suwako tatari x1.2", abs(status.find(b["battle"]["foes"][0], "tatari")["value"] - 0.06) < 1e-9)
+# 🍶 萃香：全體 + 醉意 (這場戰鬥 ATK +10%，最多疊 3 層；戰鬥結束就沒了)
+b = battle(team=(("suika", "UR"),), foes=("ura_mokou",), kind="boss", floor=10)
+su = b["party"][0]
+for _ in range(4):
+    solo_turn(b); R.battle_action(b, "spell", Rng(), uid="p0")
+check(f"suika drunk x3 ({status.find(su, 'drunk')['stacks']})", status.find(su, "drunk")["stacks"] == 3 and abs(status.stat_mult(su, "atk_pct") - 1.3) < 1e-9)
+combat.finish(b)
+check("drunk ends with battle", not status.has(su, "drunk"))
+check("desc th10", "1.35" in DS.spell_text("suika") and "收走" in DS.spell_text("hina") and "光學迷彩 1 次" in DS.spell_text("nitori") and "千里眼〔N 2・R 3・SR 4〕關" in DS.spell_text("momiji")
+      and "B 點 +〔SSR 3・UR 4・LR 5〕" in DS.spell_text("kanako") and "料理素材 × 1.5" in DS.spell_text("minoriko")
+      and "守矢一家" in DS.spell_text("suwako") and "傷害倍率" in DS.spell_text("suwako"))
 
 # ---------------- 決定性：同一個進度 + 同一個動作 = 同一個結果 ----------------
 a = new(seed="det"); b2 = json.loads(json.dumps(a))

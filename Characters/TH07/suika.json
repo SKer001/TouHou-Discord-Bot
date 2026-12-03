@@ -1,0 +1,62 @@
+{
+    "id": "suika",
+    "name": "伊吹萃香",
+    "emoji": "🍶",
+    "category": "th07",
+    "profile": {
+        "title": "小小的百鬼夜行",
+        "species": "鬼",
+        "ability": "操縱疏和密程度的能力",
+        "description": "愛酒又愛宴會的鬼，能操縱疏與密。個性開朗豪爽、天真，最討厭被欺騙；萃夢想時用能力把大家聚在一起，讓宴會三天辦一次。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th07-f2addf31-3f00-5a49",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "小小的百鬼夜行",
+            "UR": "奔放不羈的古豪",
+            "LR": "百萬鬼夜行之主"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 88,
+        "atk": 31,
+        "def": 8.2
+    },
+    "special_powers": {
+        "id": "suika_SP",
+        "name": "鬼符「Missing Power」",
+        "levels": {
+            "SSR": {
+                "id": "suika_SP_I",
+                "name": "Easy・初陣・鬼符「Missing Power」",
+                "type": "damage",
+                "spent": 12,
+                "cooldown": 4,
+                "desc": "對全部敵人造成 ATK × 1.1 的傷害；之後自己 🍶 醉意（這場戰鬥 ATK +10%，最多疊 3 層）"
+            },
+            "UR": {
+                "id": "suika_SP_II",
+                "name": "Lunatic・瘋狂・鬼符「Missing Power」",
+                "type": "damage",
+                "spent": 12,
+                "cooldown": 4,
+                "desc": "對全部敵人造成 ATK × 1.35 的傷害；之後自己 🍶 醉意（這場戰鬥 ATK +10%，最多疊 3 層）"
+            },
+            "LR": {
+                "id": "suika_SP_III",
+                "name": "Phantasm・幻象・鬼符「Missing Power」",
+                "type": "damage",
+                "spent": 12,
+                "cooldown": 4,
+                "desc": "對全部敵人造成 ATK × 1.6 的傷害；之後自己 🍶 醉意（這場戰鬥 ATK +10%，最多疊 3 層）"
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "id": "nitori",
+    "name": "河城荷取",
+    "emoji": "🥒",
+    "category": "th10",
+    "profile": {
+        "title": "超妖怪彈頭",
+        "species": "河童",
+        "ability": "操縱水程度的能力",
+        "description": "住在妖怪之山溪流裡的河童技師，對科技有強烈的好奇心，也很有生意頭腦。獨處時膽小怕生，在同伴之間卻很活躍。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th10-3629ec0e-18ae-5483",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "超妖怪彈頭",
+            "SSR": "水棲的技師",
+            "UR": "光學迷彩的河童"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 96,
+        "atk": 19,
+        "def": 12.8
+    },
+    "special_powers": {
+        "id": "nitori_SP",
+        "name": "光學「Optical Camouflage」",
+        "levels": {
+            "SR": {
+                "id": "nitori_SP_I",
+                "name": "Easy・初陣・光學「Optical Camouflage」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +20；獲得 🌫️ 光學迷彩 1 次（每進一場一般戰鬥用掉一次，悄悄繞過那場戰鬥 (沒有獎勵)）"
+            },
+            "SSR": {
+                "id": "nitori_SP_II",
+                "name": "Lunatic・瘋狂・光學「Optical Camouflage」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +30；獲得 🌫️ 光學迷彩 1 次（每進一場一般戰鬥用掉一次，悄悄繞過那場戰鬥 (沒有獎勵)）"
+            },
+            "UR": {
+                "id": "nitori_SP_III",
+                "name": "Phantasm・幻象・光學「Optical Camouflage」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +40；獲得 🌫️ 光學迷彩 1 次（每進一場一般戰鬥用掉一次，悄悄繞過那場戰鬥 (沒有獎勵)）"
+            }
+        }
+    }
+}

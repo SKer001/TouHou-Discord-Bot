@@ -504,6 +504,13 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
             _log(run, f"🧭 常識度 +{int(e['value'])}")
         elif do == "money_mult" and in_battle:
             run["battle"]["spell_money"] = max(run["battle"]["spell_money"], e["value"])
+        elif do == "drop_mult" and in_battle:   # 🌾 這場戰鬥的料理素材掉落 × (TH10 秋穰子；不疊，取高的)
+            run["battle"]["drop_mult"] = max(run["battle"].get("drop_mult", 1.0), e["value"])
+            _log(run, f"🌾 這場戰鬥的料理素材 × {e['value']:g}")
+        elif do == "b_point":   # 🙏 信仰 (TH10 神奈子)：B 點 + (合奏放大後四捨五入)
+            n = rules.round_half(e["value"])
+            add_b(run, n)
+            _log(run, f"🙏 B 點 +{n}")
         elif do == "skip_battle" and in_battle:
             run["battle"]["over"] = "skipped"
             _log(run, "🚢 可能性移動船：跳過了這場戰鬥")
@@ -512,8 +519,8 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
             cnt = sum(extend_statuses(m, True, n) for m in living(run["party"]))
             cnt += sum(extend_statuses(f, False, n) for f in living(run["battle"]["foes"]))
             _log(run, f"⏳ 永遠：{cnt} 個狀態延長 {n} 回合" if cnt else "⏳ 永遠：沒有可以延長的狀態")
-        elif do == "cleanse_all" and e.get("if", 1):   # 淨化全隊 (TH08 慧音的最高階：白澤)
-            n = sum(status.cleanse(m) for m in living(run["party"]))
+        elif do == "cleanse_all" and e.get("if", 1):   # 淨化全隊 (TH08 慧音的最高階：白澤)；others = 不清自己 (TH10 雛：收走隊友的厄運)
+            n = sum(status.cleanse(m) for m in living(run["party"]) if not (e.get("others") and m is u))
             if n:
                 _log(run, f"✨ 淨化：清掉了全隊 {n} 個壞狀態")
     if u["cls"] == "sup":   # 💚 輔助放任何符卡 ➔ 順便淨化全隊可以清除的壞狀態 (裏・神綺的破解，2026-11-21 使用者定)

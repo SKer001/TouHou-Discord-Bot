@@ -1,0 +1,62 @@
+{
+    "id": "kanako",
+    "name": "八坂神奈子",
+    "emoji": "🗻",
+    "category": "th10",
+    "profile": {
+        "title": "山坡與湖水的化身",
+        "species": "神明（大和神，山神與風神）",
+        "ability": "創造乾（天）程度的能力",
+        "description": "守矢神社的山神與風神，早苗侍奉的神明。威嚴卻意外直率、豪爽，愛熱鬧也愛祭典，對外界的科技很有研究，對早苗有點寵溺。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th10-28e58bb3-b6d3-5ec9",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "山坡與湖水的化身",
+            "UR": "獨立不撓的神明",
+            "LR": "信仰之山的風神"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 86,
+        "atk": 31,
+        "def": 8.6
+    },
+    "special_powers": {
+        "id": "kanako_SP",
+        "name": "「Mountain of Faith」",
+        "levels": {
+            "SSR": {
+                "id": "kanako_SP_I",
+                "name": "Easy・初陣・「Mountain of Faith」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.2 的傷害；🙏 B 點 +3；⛩️ 守矢一家：東風谷早苗、八坂神奈子、洩矢諏訪子都在隊上 (活著) 時，傷害倍率、B 點的數字 × 1.2"
+            },
+            "UR": {
+                "id": "kanako_SP_II",
+                "name": "Lunatic・瘋狂・「Mountain of Faith」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.5 的傷害；🙏 B 點 +4；⛩️ 守矢一家：東風谷早苗、八坂神奈子、洩矢諏訪子都在隊上 (活著) 時，傷害倍率、B 點的數字 × 1.2"
+            },
+            "LR": {
+                "id": "kanako_SP_III",
+                "name": "Phantasm・幻象・「Mountain of Faith」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.8 的傷害；🙏 B 點 +5；⛩️ 守矢一家：東風谷早苗、八坂神奈子、洩矢諏訪子都在隊上 (活著) 時，傷害倍率、B 點的數字 × 1.2"
+            }
+        }
+    }
+}

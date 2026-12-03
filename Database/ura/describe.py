@@ -43,6 +43,13 @@ STATUS_PHRASE = {
     "scoop": "這場戰鬥受到的傷害 +{v}",
     "lily_poison": "回合結束扣 {v} 最大 HP，BOSS 扣一半",
     "shorten_distance": "這幾關每關少扣 25% 常識度，跟嚮導的少扣相乘",
+    "fallen_leaves": "閃避 +{v}，普攻、單體招才閃得掉",
+    "misfortune_wheel": "被打時反彈 {v} 傷害",
+    "tatari": "回合結束扣 {v} 最大 HP、ATK −10%，BOSS 扣血一半",
+    "drunk": "這場戰鬥 ATK +10%，最多疊 3 層",
+    "camo": "每進一場一般戰鬥用掉一次，悄悄繞過那場戰鬥 (沒有獎勵)",
+    "lantern": "斥候效果：看穿門後面",
+    "clairvoyance": "這幾關選門時都多看下下一關的門",
 }
 WHO = {"self": "自己", "allies": "全隊", "enemies": "讓敵人全體", "target": "讓一隻敵人", "lowest": "血最少的隊友", "team": "獲得"}
 # ⏳ 延長狀態不延長的 (rules.EXTEND_SKIP_FLAGS) 怎麼說
@@ -52,6 +59,12 @@ DAMAGE_DOS = ("damage", "damage_all", "multi_hit")
 
 def num(v) -> str:
     v = round(float(v), 1)
+    return str(int(v)) if v == int(v) else f"{v:g}"
+
+
+def num2(v) -> str:
+    """符卡效果的數字：到小數兩位 (TH10 萃香 1.35)；角色的 ATK / DEF 照 num (一位)"""
+    v = round(float(v), 2)
     return str(int(v)) if v == int(v) else f"{v:g}"
 
 
@@ -202,7 +215,7 @@ def effect_text(sp: dict, e: dict, tier: int | None = None, rarities: list | Non
 def _effect_text(sp, e, tier, rarities, caster, after_damage) -> str:
     do = e["do"]
 
-    def s(v, fmt=num):
+    def s(v, fmt=num2):
         return show(sp, v, fmt, tier, rarities)
     if do == "damage":
         t = f"對一隻敵人造成 ATK × {s(e['mult'])} 的傷害"
@@ -259,6 +272,10 @@ def _effect_text(sp, e, tier, rarities, caster, after_damage) -> str:
         return f"常識度 +{s(e['value'])}"
     if do == "money_mult":
         return f"這場戰鬥的賽錢 × {num(e['value'])}（不疊）"
+    if do == "drop_mult":
+        return f"這場戰鬥的料理素材 × {num(e['value'])}（不疊）"
+    if do == "b_point":
+        return f"🙏 B 點 +{s(e['value'])}"
     if do == "reroll_doors":
         return "選門時：重抽這一關的門"
     if do == "skip_battle":
@@ -269,13 +286,13 @@ def _effect_text(sp, e, tier, rarities, caster, after_damage) -> str:
         return (f"⏳ 我方的好狀態、敵人的壞狀態，回合數各 +{num(e.get('turns', 1))}"
                 f"（只算有回合數的{'；' + skip + '不延長' if skip else ''}）")
     if do == "cleanse_all":
-        return _cleanse_text(sp, e.get("if", 1), tier, rarities)
+        return _cleanse_text(sp, e.get("if", 1), tier, rarities, bool(e.get("others")))
     return do
 
 
-def _cleanse_text(sp: dict, cond, tier, rarities) -> str:
-    """淨化全隊；cond 是 $ 參數的話只有那幾檔有 (TH08 慧音：最高階白澤才有)，沒有的檔回傳空字串"""
-    what = "淨化全隊可以清除的壞狀態"
+def _cleanse_text(sp: dict, cond, tier, rarities, others: bool = False) -> str:
+    """淨化全隊；cond 是 $ 參數的話只有那幾檔有 (TH08 慧音：最高階白澤才有)，沒有的檔回傳空字串；others = 不清自己 (TH10 雛)"""
+    what = "把其他隊友身上可以清除的壞狀態全部收走" if others else "淨化全隊可以清除的壞狀態"
     if not (isinstance(cond, str) and cond.startswith("$")):
         return what if cond else ""
     if tier is not None:
@@ -314,7 +331,7 @@ def ensemble_text(sp: dict) -> str:
     for e in sp["effects"]:
         if any(isinstance(v, str) and v.startswith("$") for k, v in e.items() if k != "do"):
             what = (data.statuses().get(e["status"], {}).get("name", e["status"]) if e["do"] == "apply"
-                    else {"sanity": "常識度", "heal": "回血量", "heal_all": "回血量"}.get(e["do"], "傷害倍率"))
+                    else {"sanity": "常識度", "heal": "回血量", "heal_all": "回血量", "b_point": "B 點"}.get(e["do"], "傷害倍率"))
             if what not in scaled:
                 scaled.append(what)
     return f"{ens['name']}：{names}都在隊上 (活著) 時，{'、'.join(scaled)}的數字 × {num(ens['mult'])}"

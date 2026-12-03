@@ -1,0 +1,62 @@
+{
+    "id": "hina",
+    "name": "鍵山雛",
+    "emoji": "🎀",
+    "category": "th10",
+    "profile": {
+        "title": "秘神流雛",
+        "species": "疫病神（厄運之神）",
+        "ability": "收集厄運程度的能力",
+        "description": "替人類收集厄運的厄神，總是轉著圈把厄運聚到自己身上。個性溫和、對人類很友善，風神錄中是為了不讓靈夢和魔理沙遭遇不幸，才擋在山前。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th10-f50be78d-864d-5ce7",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "秘神流雛",
+            "SR": "流轉萬厄的關鍵",
+            "SSR": "厄運之輪的厄神"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 144,
+        "atk": 15.5,
+        "def": 21.5
+    },
+    "special_powers": {
+        "id": "hina_SP",
+        "name": "創符「流放人偶」",
+        "levels": {
+            "R": {
+                "id": "hina_SP_I",
+                "name": "Easy・初陣・創符「流放人偶」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🎀 厄運之輪 2 回合（被打時反彈 15% 傷害）；把其他隊友身上可以清除的壞狀態全部收走"
+            },
+            "SR": {
+                "id": "hina_SP_II",
+                "name": "Lunatic・瘋狂・創符「流放人偶」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🎀 厄運之輪 2 回合（被打時反彈 20% 傷害）；把其他隊友身上可以清除的壞狀態全部收走"
+            },
+            "SSR": {
+                "id": "hina_SP_III",
+                "name": "Phantasm・幻象・創符「流放人偶」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🎀 厄運之輪 2 回合（被打時反彈 25% 傷害）；把其他隊友身上可以清除的壞狀態全部收走"
+            }
+        }
+    }
+}

@@ -13,10 +13,11 @@ sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 os.environ.setdefault("SHOW_UNRELEASED", "1")   # 🙈 開發工具：預設看得到未公開卡池 (同 tools/botcli.py)
 
-from Database.ura import combat, data, rules, run as R   # noqa: E402
+from Database.ura import combat, data, rules, status, run as R   # noqa: E402
 
 # ---------------- 自動玩家 ----------------
-HEAL_KINDS = {"daiyousei": "heal1", "yuki_mai": "healall", "lily_white": "healall", "eirin": "healall"}
+HEAL_KINDS = {"daiyousei": "heal1", "yuki_mai": "healall", "lily_white": "healall", "eirin": "healall",
+              "minoriko": "healall", "sanae": "healall"}
 AOE_SOLO = False   # --aoe-solo：只剩一隻精英 / BOSS 時也放全體 / 連打的傷害符卡 (預設照舊：2 隻以上才放)
 DOOR_PRIORITY = {"chest": 0, "event": 1, "battle": 2, "trap": 3, "elite": 4, "merchant": 0, "boss": 0}
 
@@ -33,6 +34,18 @@ def pick_door(run):
         if best_key is None or key < best_key:
             best, best_key = i, key
     return best
+
+
+def use_outside(run, rng):
+    """選門時：戰鬥外的光學迷彩 (TH10 荷取) 隊伍身上沒有就放 (千百合的重抽門不用)"""
+    if status.has_flag(run["team"], "skip_normal_battle"):
+        return
+    for m in combat.living(run["party"]):
+        sp = data.spells()[m["cid"]]
+        if (sp.get("outside") and any(e.get("status") == "camo" for e in sp["effects"])
+                and combat.spell_ready(run, m, in_battle=False) is None):
+            R.cast_outside(run, m["uid"], rng)
+            return
 
 
 def use_sanity_items(run, rng):
@@ -155,6 +168,7 @@ def play(team, bag, rng, max_zone):
             if rules.zone_of(run["floor"] + 1) > max_zone:
                 break
             use_sanity_items(run, rng)
+            use_outside(run, rng)
             R.choose_door(run, pick_door(run), rng)
         elif ph == "battle":
             battle_turn(run, rng)

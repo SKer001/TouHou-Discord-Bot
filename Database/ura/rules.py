@@ -9,7 +9,9 @@ CLASS_NAMES = {"atk": "⚔️ 攻擊手", "guard": "🛡️ 守護者", "sup": "
 CLASS_EMOJI = {"atk": "⚔️", "guard": "🛡️", "sup": "💚", "scout": "🔍", "guide": "🧭"}
 # 🎻 合奏 (TH07 騷靈三姊妹，使用者 2026-11-24)：spells.json 寫 "ensemble": 名稱 的符卡，
 #    members 全部在隊上而且活著時，那招的數字 ($ 參數：弱化 / 強化 / 常識度) × mult；固定的數字 (賽錢 × 1.2、回合數) 不變
-ENSEMBLES = {"prismriver": {"name": "🎻 騷靈合奏", "members": ("lunasa", "merlin", "lyrica"), "mult": 1.2}}
+ENSEMBLES = {"prismriver": {"name": "🎻 騷靈合奏", "members": ("lunasa", "merlin", "lyrica"), "mult": 1.2},
+             "autumn": {"name": "🍂 秋之姊妹", "members": ("shizuha", "minoriko"), "mult": 1.2},          # TH10 (使用者 2026-12-03)
+             "moriya": {"name": "⛩️ 守矢一家", "members": ("sanae", "kanako", "suwako"), "mult": 1.2}}   # TH10：傷害倍率也放大
 # ⏳ 延長狀態 (TH08 輝夜「永夜歸返」)：我方好狀態、敵人壞狀態的回合數 +N，只算 duration = rounds 的；
 #    有這些 flag 的不延長 (凍住 / 睡著這類跳過行動的、無敵) ➔ 2026-11-30 建檔時定的，使用者看過模擬「都照建議」
 EXTEND_SKIP_FLAGS = ("skip_turn", "invuln")

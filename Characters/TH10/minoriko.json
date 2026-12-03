@@ -1,0 +1,62 @@
+{
+    "id": "minoriko",
+    "name": "秋穰子",
+    "emoji": "🍠",
+    "category": "th10",
+    "profile": {
+        "title": "豐裕與收成的象徵",
+        "species": "神明（豐收之神）",
+        "ability": "掌管豐收程度的能力",
+        "description": "掌管豐收的秋之神，秋靜葉的妹妹。個性開朗有活力，跟姊姊完全相反；靈夢說她身上有烤地瓜的香味。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th10-9ab8fdd8-f556-550e",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "豐裕與收成的象徵",
+            "SR": "飄有甜味的神明",
+            "SSR": "五穀豐穰的豐收神"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 106,
+        "atk": 17,
+        "def": 12.4
+    },
+    "special_powers": {
+        "id": "minoriko_SP",
+        "name": "豐收「穀物神的允諾」",
+        "levels": {
+            "R": {
+                "id": "minoriko_SP_I",
+                "name": "Easy・初陣・豐收「穀物神的允諾」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 20%；這場戰鬥的料理素材 × 1.5（不疊）；🍂 秋之姊妹：秋靜葉、秋穰子都在隊上 (活著) 時，回血量的數字 × 1.2"
+            },
+            "SR": {
+                "id": "minoriko_SP_II",
+                "name": "Lunatic・瘋狂・豐收「穀物神的允諾」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 22%；這場戰鬥的料理素材 × 1.5（不疊）；🍂 秋之姊妹：秋靜葉、秋穰子都在隊上 (活著) 時，回血量的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "minoriko_SP_III",
+                "name": "Phantasm・幻象・豐收「穀物神的允諾」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 25%；這場戰鬥的料理素材 × 1.5（不疊）；🍂 秋之姊妹：秋靜葉、秋穰子都在隊上 (活著) 時，回血量的數字 × 1.2"
+            }
+        }
+    }
+}

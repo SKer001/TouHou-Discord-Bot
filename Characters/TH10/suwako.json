@@ -1,0 +1,62 @@
+{
+    "id": "suwako",
+    "name": "洩矢諏訪子",
+    "emoji": "🐸",
+    "category": "th10",
+    "profile": {
+        "title": "土著神的頂點",
+        "species": "神明（土著神）",
+        "ability": "創造坤（地）程度的能力",
+        "description": "守矢神社真正供奉的土著神，外表像小孩，其實是從神話時代就存在的老神，曾經建立過自己的王國。平時溫和但有點腹黑，常為小事跟神奈子吵架。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th10-da82afc7-f046-5cee",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "土著神的頂點",
+            "UR": "兩棲類的神明",
+            "LR": "統御祟神的洩矢大人"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 80,
+        "atk": 33,
+        "def": 8
+    },
+    "special_powers": {
+        "id": "suwako_SP",
+        "name": "祟符「洩矢大人」",
+        "levels": {
+            "SSR": {
+                "id": "suwako_SP_I",
+                "name": "Easy・初陣・祟符「洩矢大人」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.5 的傷害；打中的敵人 🐍 祟 3 回合（回合結束扣 4% 最大 HP、ATK −10%，BOSS 扣血一半）；⛩️ 守矢一家：東風谷早苗、八坂神奈子、洩矢諏訪子都在隊上 (活著) 時，傷害倍率、祟的數字 × 1.2"
+            },
+            "UR": {
+                "id": "suwako_SP_II",
+                "name": "Lunatic・瘋狂・祟符「洩矢大人」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 3 的傷害；打中的敵人 🐍 祟 3 回合（回合結束扣 5% 最大 HP、ATK −10%，BOSS 扣血一半）；⛩️ 守矢一家：東風谷早苗、八坂神奈子、洩矢諏訪子都在隊上 (活著) 時，傷害倍率、祟的數字 × 1.2"
+            },
+            "LR": {
+                "id": "suwako_SP_III",
+                "name": "Phantasm・幻象・祟符「洩矢大人」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 3.5 的傷害；打中的敵人 🐍 祟 3 回合（回合結束扣 6% 最大 HP、ATK −10%，BOSS 扣血一半）；⛩️ 守矢一家：東風谷早苗、八坂神奈子、洩矢諏訪子都在隊上 (活著) 時，傷害倍率、祟的數字 × 1.2"
+            }
+        }
+    }
+}

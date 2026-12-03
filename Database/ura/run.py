@@ -382,6 +382,8 @@ def _set_doors(run: dict, rng):
         run["peek"] = None
     else:
         run["doors"] = gen_doors(run, nxt, rng)
+    if status.has_flag(run["team"], "peek_next") and not (run.get("peek") and run["peek"]["floor"] == nxt + 1):
+        run["peek"] = {"floor": nxt + 1, "doors": gen_doors(run, nxt + 1, rng)}   # 👀 千里眼 (TH10 椛)：這次選門也看得到下下一關
     run["phase"] = "doors"
     run["room"] = None
 
@@ -597,6 +599,13 @@ def _after_battle_step(run: dict, rng):
         _merge(total, loot)
         run["exp"] += rules.exp_for(k["kind"], zone)
         run["kills"][k["eid"]] = run["kills"].get(k["eid"], 0) + 1
+    dm = b.get("drop_mult", 1.0)   # 🌾 秋穰子：這場的料理素材 × dm (多出來的照這區的素材表抽；小數照機率)
+    n_mat = sum(total["materials"].values())
+    if dm > 1 and n_mat:
+        extra = n_mat * (dm - 1)
+        extra = int(extra) + (1 if rng.random() < extra - int(extra) else 0)
+        if extra:
+            _merge(total, {"materials": roll_materials(zone, extra, rng, theme=zone_theme(run, zone))})
     money = total.pop("money")
     run["pocket"] += money
     stash(run, total)
@@ -959,7 +968,7 @@ def use_item(run: dict, iid: str, target: str | None, rng) -> str | None:
 
 
 def cast_outside(run: dict, uid: str, rng) -> str | None:
-    """戰鬥外放符卡 (千百合：重抽這一關的門)"""
+    """戰鬥外放符卡 (spells.json 寫 outside 的：千百合重抽這一關的門；TH10 荷取的光學迷彩)"""
     if run["phase"] != "doors":
         return "只能在選門時用"
     u = combat.find_unit(run, uid)
@@ -968,6 +977,13 @@ def cast_outside(run: dict, uid: str, rng) -> str | None:
     why = combat.spell_ready(run, u, in_battle=False)
     if why:
         return why
+    sp = data.spells()[u["cid"]]
+    if not any(e["do"] == "reroll_doors" for e in sp["effects"]):   # 其他效果照戰鬥中的寫法 (常識度、隊伍狀態…)
+        why = combat.cast(run, uid, None, rng)
+        if why:
+            return why
+        note(run, f"{u['emoji']} {u['name']}：{u.get('spell_name') or '符卡'}")
+        return None
     run["b"] -= u["b_cost"]
     u["cd"] = u["cd_max"]
     run["doors"] = gen_doors(run, run["floor"] + 1, rng)

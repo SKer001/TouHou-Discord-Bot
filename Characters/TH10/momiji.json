@@ -1,0 +1,62 @@
+{
+    "id": "momiji",
+    "name": "犬走椛",
+    "emoji": "🐺",
+    "category": "th10",
+    "profile": {
+        "title": "下位哨戒天狗",
+        "species": "白狼天狗",
+        "ability": "看見千里之外程度的能力",
+        "description": "在妖怪之山巡邏的白狼天狗，能看見千里之外。對大天狗很忠誠，只會嚇跑入侵者而不好戰；跟河童是好朋友，下棋很厲害。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th10-bcecfefd-8b68-52f5",
+        "rarities": [
+            "N",
+            "R",
+            "SR"
+        ],
+        "titles": {
+            "N": "下位哨戒天狗",
+            "R": "山上的千里眼",
+            "SR": "狂犬斷噬的白狼天狗"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 96,
+        "atk": 23,
+        "def": 10.4
+    },
+    "special_powers": {
+        "id": "momiji_SP",
+        "name": "狗符「Rabies Bite」",
+        "levels": {
+            "N": {
+                "id": "momiji_SP_I",
+                "name": "Easy・初陣・狗符「Rabies Bite」",
+                "type": "damage",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 1.6 的傷害；獲得 👀 千里眼 2 關（這幾關選門時都多看下下一關的門）"
+            },
+            "R": {
+                "id": "momiji_SP_II",
+                "name": "Lunatic・瘋狂・狗符「Rabies Bite」",
+                "type": "damage",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 1.9 的傷害；獲得 👀 千里眼 3 關（這幾關選門時都多看下下一關的門）"
+            },
+            "SR": {
+                "id": "momiji_SP_III",
+                "name": "Phantasm・幻象・狗符「Rabies Bite」",
+                "type": "damage",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.2 的傷害；獲得 👀 千里眼 4 關（這幾關選門時都多看下下一關的門）"
+            }
+        }
+    }
+}

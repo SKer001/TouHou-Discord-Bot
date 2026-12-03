@@ -1,0 +1,62 @@
+{
+    "id": "sanae",
+    "name": "東風谷早苗",
+    "emoji": "🌬️",
+    "category": "th10",
+    "profile": {
+        "title": "被祭拜的風之人",
+        "species": "人類（現人神，神的後裔）",
+        "ability": "引發奇蹟程度的能力",
+        "description": "守矢神社的風祝，從外界來的現人神。個性認真又有點天然呆，剛來時為了替神社收集信仰向幻想鄉示威，後來漸漸適應，也發現了彈幕戰的樂趣。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th10-d3cf3b7c-b43c-507a",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "被祭拜的風之人",
+            "SSR": "奇蹟的現人神",
+            "UR": "喚起八坂神風的風祝"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 98,
+        "atk": 19.5,
+        "def": 11.6
+    },
+    "special_powers": {
+        "id": "sanae_SP",
+        "name": "大奇蹟「八坂之神風」",
+        "levels": {
+            "SR": {
+                "id": "sanae_SP_I",
+                "name": "Easy・初陣・大奇蹟「八坂之神風」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 20%；全隊 ⬆️ 強化・ATK 3 回合（ATK +15%）；⛩️ 守矢一家：東風谷早苗、八坂神奈子、洩矢諏訪子都在隊上 (活著) 時，回血量、強化・ATK的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "sanae_SP_II",
+                "name": "Lunatic・瘋狂・大奇蹟「八坂之神風」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 22%；全隊 ⬆️ 強化・ATK 3 回合（ATK +20%）；⛩️ 守矢一家：東風谷早苗、八坂神奈子、洩矢諏訪子都在隊上 (活著) 時，回血量、強化・ATK的數字 × 1.2"
+            },
+            "UR": {
+                "id": "sanae_SP_III",
+                "name": "Phantasm・幻象・大奇蹟「八坂之神風」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 25%；全隊 ⬆️ 強化・ATK 3 回合（ATK +25%）；⛩️ 守矢一家：東風谷早苗、八坂神奈子、洩矢諏訪子都在隊上 (活著) 時，回血量、強化・ATK的數字 × 1.2"
+            }
+        }
+    }
+}
