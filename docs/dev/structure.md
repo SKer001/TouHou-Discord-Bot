@@ -184,7 +184,7 @@ docs/README.md                 所有文件的總目錄
 docs/handbook/                 怎麼在這個專案工作 (workflow.md 工作手冊、sessions.md 各角色的交接、skills.md 外掛 skill)
 docs/gameplay/                 玩法與數值 (cogs.md、ura.md、ura_roster.md)
 docs/dev/                      開發 (這份、components-v2、database、testing、new-characters、deploy、setup、history)
-docs/dev/characters/           角色資料 (萌娘百科查好的事實)，一代一份 (.5 作併進前一代)：th075～th10 已建檔；th105 / th11～th20 還沒設計
+docs/dev/characters/           角色資料 (萌娘百科查好的事實)，一代一份 (.5 作併進前一代)：th075～th10 已建檔；th105、th11～th19 最下面有設計 (還沒建檔)；th20 只有資料
 docs/art/                      美術 (card-art.md)
 docs/changelog/                舊的開發紀錄 (0.38 以前，依版本分檔)
 ```
