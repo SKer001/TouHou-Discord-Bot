@@ -79,14 +79,14 @@ check("treasure_info desc", len(data.treasure_info("fest_gungnir_shard")["desc"]
 # 📖 怪物圖鑑 (Database/ura/bestiary.py)
 from Database.ura import bestiary as BX
 secs = BX.sections()
-check("bestiary sections", [x["key"] for x in secs] == ["zone:bamboo", "zone:makai", "zone:mountain", "zone:netherworld", "zone:higan", "fest:th06_scarlet_mist"]
+check("bestiary sections", [x["key"] for x in secs] == ["zone:bamboo", "zone:makai", "zone:mountain", "zone:netherworld", "zone:higan", "fest:th06_scarlet_mist", "fest:th07_spring_snow"]   # ❄️ 春雪異變 (2026-12-07)
       and all(len(x["enemies"]) == 5 for x in secs))
 eids = [e for x in secs for e, _ in x["enemies"]]
-check("bestiary no duplicates", len(eids) == len(set(eids)) == 30)
+check("bestiary no duplicates", len(eids) == len(set(eids)) == 35)
 check("roles", [r for _, r in secs[0]["enemies"]] == ["normal", "normal", "normal", "elite", "boss"] and secs[-1]["enemies"][-1][1] == "fest_boss")
 kz = {e: 1 for e, _ in secs[0]["enemies"]}
 pg = BX.progress(kz)
-check("progress", pg["base"] == (5, 25) and pg["sections"]["zone:bamboo"] == (5, 5) and pg["fest"] == {"th06_scarlet_mist": (0, 5)})
+check("progress", pg["base"] == (5, 25) and pg["sections"]["zone:bamboo"] == (5, 5) and pg["fest"] == {"th06_scarlet_mist": (0, 5), "th07_spring_snow": (0, 5)})
 check("reward ready", BX.reward_ready(kz, "zone:bamboo") and not BX.reward_ready(kz, "zone:makai") and not BX.reward_ready(kz, "all"))
 check("all ready", BX.reward_ready({e: 1 for x in secs[:5] for e, _ in x["enemies"]}, "all"))
 check("reward amounts", BX.reward_info("zone:bamboo")["money"] == 200000 and BX.reward_info("all")["exp"] == 750
@@ -1286,6 +1286,37 @@ check("drunk ends with battle", not status.has(su, "drunk"))
 check("desc th10", "1.35" in DS.spell_text("suika") and "收走" in DS.spell_text("hina") and "光學迷彩 1 次" in DS.spell_text("nitori") and "千里眼〔N 2・R 3・SR 4〕關" in DS.spell_text("momiji")
       and "B 點 +〔SSR 3・UR 4・LR 5〕" in DS.spell_text("kanako") and "料理素材 × 1.5" in DS.spell_text("minoriko")
       and "守矢一家" in DS.spell_text("suwako") and "傷害倍率" in DS.spell_text("suwako"))
+
+# ❄️ 春雪異變 (2026-12-07)：我方被凍住不能動 (冬之妖精的雪球)；全隊都動不了就自動跳過這回合
+from Database.ura import fest as FEST
+b = battle(team=(("marisa", "SR"), ("meiling", "SR")), foes=("winter_fairy",))
+ma, me, wf = b["party"][0], b["party"][1], b["battle"]["foes"][0]
+status.apply(ma, "taunt")
+combat._foe_act(b, wf, Rng([0.0]))   # 0.0 ➔ 放招 (雪球)，嘲諷 ➔ 打魔理沙
+check("snowball freezes ally", status.has(ma, "freeze") and wf["cds"].get("snowball", 0) > 0)
+check("frozen ally can't act, other can", not combat.can_act(b, ma) and combat.can_act(b, me))
+b = battle(team=(("marisa", "SR"),), foes=("winter_fairy",))
+ma, wf = b["party"][0], b["battle"]["foes"][0]
+wf["skills"] = []
+status.apply(ma, "freeze", turns=1, fresh=True)   # 敵人施加的 1 回合 ➔ 蓋到我方下一回合
+r0 = b["battle"]["round"]
+combat.enemy_phase(b, Rng())
+check(f"all frozen ➔ skip a round ({b['battle']['round'] - r0})", b["battle"]["round"] == r0 + 2 and not status.has(ma, "freeze")
+      and combat.can_act(b, ma) and any("全隊都動不了" in x for x in b["battle"]["log"]))
+# 🌨️ 春雪：我方 ATK −10%，⚔️ 攻擊手另外 +10% 抵銷 (同一類 env 相加)；錢 × 1.5
+b = battle(team=(("marisa", "SR"), ("meiling", "SR")), foes=("winter_fairy",))
+mult0 = b["battle"]["money_mult"]
+FEST.apply_environment(b, b["battle"], "th07_spring_snow")
+check("spring snow env", abs(status.stat_mult(b["party"][0], "atk_pct") - 1.0) < 1e-9
+      and abs(status.stat_mult(b["party"][1], "atk_pct") - 0.9) < 1e-9 and b["battle"]["money_mult"] == mult0 * 1.5)
+# 🌀 紫的隙間 (御札)：一隻敵人這回合不能行動，BOSS 也有效
+b = battle(team=(("marisa", "SR"),), foes=("snow_saigyou_ayakashi",), kind="boss", floor=10)
+ma, boss = b["party"][0], b["battle"]["foes"][0]
+ma["relic"] = {"rid": "fest_yukari_gap_relic", "tier": 0, "left": 1}
+hp0 = ma["hp"]
+check("gap ofuda on boss", combat.use_ofuda(b, "p0", "e0", Rng()) is None and status.has(boss, "fest_yukari_gap"))
+combat.enemy_phase(b, Rng())
+check("boss skipped by gap", ma["hp"] == hp0 and any("動不了" in x for x in b["battle"]["log"]) and not status.has(boss, "fest_yukari_gap"))
 
 # ---------------- 決定性：同一個進度 + 同一個動作 = 同一個結果 ----------------
 a = new(seed="det"); b2 = json.loads(json.dumps(a))

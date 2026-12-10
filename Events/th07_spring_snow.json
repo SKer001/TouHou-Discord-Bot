@@ -1,0 +1,678 @@
+{
+    "id": "th07_spring_snow",
+    "name": "春雪異變",
+    "emoji": "❄️",
+    "series": "TH07 東方妖妖夢",
+    "description": "五月了，幻想鄉還在下雪。聽說被偷走的春天全都飄進了冥界，白玉樓的廚房因此忙得不可開交——大小姐說，賞櫻當然要配好吃的。",
+    "duration_days": 14,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "hakugyokurou_kitchen",
+        "name": "白玉樓的廚房",
+        "emoji": "🔪",
+        "desc": "白玉樓的大廚房，妖夢一個人在裡面忙進忙出。大小姐的三餐永遠不夠吃，去幫忙的話，多少能分到一點食材。",
+        "drops": [
+            "evt_spring_essence",
+            "evt_spring_snow",
+            "evt_mugwort",
+            "evt_sea_bream",
+            "evt_bamboo_shoot"
+        ],
+        "good": {
+            "text": "妖夢說大小姐今天「只吃了三鍋飯」，難得有剩，硬是把食材塞給了你。",
+            "effect": {
+                "add": {
+                    "evt_sea_bream": 2,
+                    "evt_mugwort": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "被正在練劍的妖夢當成可疑人物，連人帶籃子被趕了出去——半靈追得特別起勁。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "白玉樓的臨時廚工",
+                "desc": "去白玉樓的廚房幫忙了 {n} 次，妖夢開始把圍裙掛在你的位置上。"
+            },
+            "ur": {
+                "name": "大小姐的專屬廚師",
+                "desc": "去白玉樓的廚房幫忙了 {n} 次，幽幽子說以後的飯都交給你了（妖夢鬆了一口氣）。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "冥界的廚房也進出自如了——這樣說起來，你算是活人還是亡靈？"
+    },
+    "recipe_title": {
+        "desc": "妖夢備忘錄上的每一道菜你都做過了。大小姐說還想再吃一輪。"
+    },
+    "bestiary_title": {
+        "desc": "春雪裡出現的怪物你全都打倒過了——連那棵櫻樹也是。"
+    },
+    "items": [
+        {
+            "id": "evt_spring_essence",
+            "name": "春度",
+            "emoji": "✨",
+            "category": "material",
+            "desc": "從幻想鄉各地收集到冥界的「春天」，摸起來暖暖的，像一片會發光的花瓣。妖夢說數量不能少，不然大小姐的櫻花開不了。"
+        },
+        {
+            "id": "evt_spring_snow",
+            "name": "春雪",
+            "emoji": "🌨️",
+            "category": "material",
+            "desc": "五月還在下的雪，落在手心裡不太冰，反而有點像櫻花瓣。冬天就是靠這種雪賴著不走的。"
+        },
+        {
+            "id": "evt_mugwort",
+            "name": "艾草",
+            "emoji": "🌿",
+            "category": "material",
+            "desc": "從雪底下挖出來的艾草，香氣比平常還濃。冬天太長，連艾草都等得不耐煩了。"
+        },
+        {
+            "id": "evt_sea_bream",
+            "name": "鯛魚",
+            "emoji": "🐠",
+            "category": "material",
+            "desc": "白玉樓池塘裡養的鯛魚——明明是海魚。妖夢說「冥界沒有那麼多講究」，大小姐則說「好吃就好」。"
+        },
+        {
+            "id": "evt_bamboo_shoot",
+            "name": "竹筍",
+            "emoji": "🎋",
+            "category": "material",
+            "desc": "冒出雪地的春筍，是這個冬天裡少數準時報到的春天。挖的時候要小心，旁邊的竹子會發出不滿的聲音。"
+        },
+        {
+            "id": "evt_bream_rice",
+            "name": "幽幽子大人的春筍鯛魚飯",
+            "emoji": "🍱",
+            "category": "cuisine",
+            "desc": "用一整尾鯛魚和春筍炊的飯，香氣能從白玉樓飄到冥界的大門。妖夢一次煮十人份，大小姐說「剛好一人份」。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_snow_sake",
+            "name": "冥界雪見酒",
+            "emoji": "🍶",
+            "category": "cuisine",
+            "desc": "一邊看雪一邊喝的酒。冥界的雪不會融，所以這杯可以喝很久——前提是幽幽子大人沒有一口乾掉。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_spring_kusamochi",
+            "name": "春度草餅",
+            "emoji": "🍡",
+            "category": "cuisine",
+            "desc": "揉進艾草和春度的草餅，咬一口嘴裡會冒出一點春天的味道。吃多了好像會想睡午覺。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_bream_rice": {
+            "evt_sea_bream": 1,
+            "evt_bamboo_shoot": 1,
+            "mat_rice": 1,
+            "mat_seasoning": 1
+        },
+        "evt_snow_sake": {
+            "evt_spring_snow": 1,
+            "mat_rice": 1
+        },
+        "evt_spring_kusamochi": {
+            "evt_mugwort": 1,
+            "evt_spring_essence": 1,
+            "mat_shiratama": 1
+        }
+    },
+    "guests": {
+        "hakugyokurou_ghost": {
+            "name": "白玉樓的幽靈",
+            "emoji": "👻",
+            "favorite": "evt_bream_rice",
+            "hint": "她小聲說，白玉樓的飯從來輪不到她們，因為大小姐全吃光了……",
+            "lines": {
+                "high": "（輕飄飄）今天大小姐出門賞雪了！我要點{order}～",
+                "mid": "{order}……麻煩快一點，妖夢大人在找人幫忙劈柴……",
+                "low": "{order}……（飄得越來越低）好久沒吃到熱的東西了……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "幽靈們的飯堂",
+                    "desc": "招待了 {n} 次白玉樓的幽靈，神社裡變得有點涼颼颼的。"
+                },
+                "ur": {
+                    "name": "比大小姐更早開飯",
+                    "desc": "端了 {n} 次鯛魚飯給白玉樓的幽靈，她們說終於知道鯛魚是什麼味道了。"
+                }
+            }
+        },
+        "poltergeist": {
+            "name": "騷靈",
+            "emoji": "🎻",
+            "favorite": "evt_snow_sake",
+            "hint": "她們說演奏完，最想來一杯邊看雪邊喝的酒……",
+            "lines": {
+                "high": "♪ 白玉樓的賞花宴剛演奏完！來一份{order}！",
+                "mid": "{order}……今天的觀眾都是幽靈，掌聲有點冷。",
+                "low": "{order}……（樂器自己在旁邊亂響）啊，那是在抗議肚子餓。"
+            },
+            "titles": {
+                "sr": {
+                    "name": "騷靈的後台休息室",
+                    "desc": "招待了 {n} 次騷靈，神社的樂器開始自己演奏。"
+                },
+                "ur": {
+                    "name": "普利茲姆利巴樂團的贊助人",
+                    "desc": "端了 {n} 次雪見酒給騷靈，她們說下次演奏會要把你的名字寫在節目單上。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th07"
+        }
+    },
+    "quests": [
+        {
+            "id": "kitchen_help",
+            "name": "白玉樓的幫手",
+            "type": "explore_location",
+            "target": "hakugyokurou_kitchen",
+            "count": 10,
+            "desc": "春天遲遲不來，白玉樓的廚房卻忙得不可開交。去幫妖夢打打下手吧——順便看看冥界的食材長什麼樣子。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "youmu_memo",
+            "name": "妖夢的備忘食譜",
+            "type": "cook_each",
+            "target": [
+                "evt_bream_rice",
+                "evt_snow_sake",
+                "evt_spring_kusamochi"
+            ],
+            "count": 1,
+            "desc": "妖夢的備忘錄上寫著「大小姐今天想吃的東西」，一頁比一頁長。照著每道都做一次吧。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_ghost",
+            "name": "款待白玉樓的幽靈",
+            "type": "serve_guest",
+            "target": "hakugyokurou_ghost",
+            "count": 5,
+            "desc": "在白玉樓做事的幽靈偷偷飄來神社。給她們一頓熱飯，大小姐不會發現的。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_poltergeist",
+            "name": "騷靈的安可曲",
+            "type": "serve_guest",
+            "target": "poltergeist",
+            "count": 5,
+            "desc": "賞花宴上演奏到手軟的騷靈跑來神社休息。招待得好，說不定會加演一曲。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "bottomless_stomach",
+            "name": "填不滿的胃袋",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "在神社重現白玉樓的餐桌。端出再多活動料理也不怕——反正有人永遠吃不飽。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "hakugyokurou_service",
+            "name": "白玉樓級的款待",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "像妖夢伺候大小姐那樣，在客人開口之前就端上他心裡最想吃的那一道。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "snow_prayer",
+            "name": "春雪中的祈願",
+            "type": "gacha_pool",
+            "target": "th07",
+            "count": 50,
+            "desc": "春天被偷走了，賽錢箱卻依然熱鬧。向妖妖夢卡池祈願，說不定能遇見冥界的住人。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "lost_spring",
+            "name": "尋找消失的春天",
+            "type": "daily",
+            "count": 7,
+            "desc": "異變期間每天都到神社報到。靈夢說這叫「調查」，其實是在等雪自己停。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_snow_small",
+            "name": "冥界的小騷動",
+            "type": "ura_kill",
+            "target": [
+                "winter_fairy",
+                "walking_snowman",
+                "spring_thief_ghost"
+            ],
+            "count": 15,
+            "desc": "裏世界的春雪裡跑出了冬之妖精、雪人和偷春度的亡靈。在 🎪 活動關卡把牠們打回去吧——勸走的也算。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_cat_boss",
+            "name": "擺平貓老大",
+            "type": "ura_kill",
+            "target": "mayohiga_cat_boss",
+            "count": 3,
+            "desc": "迷途之家的貓老大帶著一群貓在雪地裡橫行。打倒牠三次，讓牠知道神社的人不好惹。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_saigyou",
+            "name": "別讓西行妖開花",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "吸飽春度的西行妖就快盛開了。在它開花之前把它打倒——那棵櫻樹下好像埋著什麼不該醒來的東西。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_stolen_spring",
+            "name": "被偷走的春度",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "一瓶春度、大碗公、樂譜……從裏世界帶回三件春雪異變的東西。藍說借走一下，紫大人應該不會發現。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_back_to_living",
+            "name": "平安回到人間",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "在冥界附近待太久，會分不清自己是活人還是亡靈。成功撤離三次吧。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "春雪中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "五月的雪裡，依然走上了博麗神社的石階。"
+        },
+        {
+            "id": "resolver",
+            "name": "春雪異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "在櫻花開之前，你見證了整場異變的始末。"
+        },
+        {
+            "id": "spring_bringer",
+            "name": "把春天帶回來的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "從神社的廚房到西行妖的樹下，你把被偷走的春天一點一點帶了回來。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)。⚔️ 攻擊手不受春雪影響 = 另一個環境狀態 +10% 抵銷 (同一類 env 相加)",
+        "environment": {
+            "name": "春雪",
+            "emoji": "🌨️",
+            "desc": "我方 ATK −10% (⚔️ 攻擊手不受影響)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_spring_snow"
+            ],
+            "class_statuses": {
+                "atk": [
+                    "fest_snow_warrior"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "winter_fairy",
+            "walking_snowman",
+            "spring_thief_ghost"
+        ],
+        "elite": "mayohiga_cat_boss",
+        "boss": "snow_saigyou_ayakashi",
+        "statuses": {
+            "fest_spring_snow": {
+                "name": "春雪",
+                "emoji": "🌨️",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "atk_pct": -0.1
+                },
+                "desc": "ATK −10% (🎪 活動環境；⚔️ 攻擊手另外 +10% 抵銷)"
+            },
+            "fest_snow_warrior": {
+                "name": "不畏春寒",
+                "emoji": "⚔️",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "atk_pct": 0.1
+                },
+                "desc": "攻擊手不受春雪影響：抵銷 ATK −10% (🎪 活動環境)"
+            },
+            "fest_spring_grace": {
+                "name": "春度的加護",
+                "emoji": "🌸",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "dodge_pct": "value"
+                },
+                "desc": "閃避提升 (只閃普攻和單體招；法具)"
+            },
+            "fest_yukari_gap": {
+                "name": "隙間",
+                "emoji": "🌀",
+                "good": false,
+                "duration": "rounds",
+                "default": 1,
+                "max_stacks": 1,
+                "flags": [
+                    "skip_turn"
+                ],
+                "desc": "被送進隙間，這回合不能行動 (BOSS 也有效)"
+            }
+        },
+        "enemies": {
+            "winter_fairy": {
+                "name": "冬之妖精",
+                "emoji": "🧚",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "snowball",
+                        "name": "雪球",
+                        "do": "attack_one",
+                        "mult": 1,
+                        "status": "freeze",
+                        "turns": 1,
+                        "cd": 3
+                    }
+                ],
+                "desc": "冬天變長了，她們玩雪玩得特別起勁。15% 閃避普攻和單體招；雪球打中會凍住 1 回合。"
+            },
+            "walking_snowman": {
+                "name": "會走路的雪人",
+                "emoji": "⛄",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "blizzard",
+                        "name": "暴風雪",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "不知道是誰堆的雪人，自己走了起來，硬得像冰塊。"
+            },
+            "spring_thief_ghost": {
+                "name": "偷春度的亡靈",
+                "emoji": "👻",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "steal_spring",
+                        "name": "奪走春度",
+                        "do": "heal_self",
+                        "value": 0.15,
+                        "when_hp_below": 0.7
+                    }
+                ],
+                "desc": "替冥界收集春度的亡靈，受傷了就偷別人的春度來補。"
+            },
+            "mayohiga_cat_boss": {
+                "name": "迷途之家的貓老大",
+                "emoji": "🐈‍⬛",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "wild_scratch",
+                        "name": "亂抓",
+                        "do": "attack_one",
+                        "mult": 0.6,
+                        "hits": 3
+                    },
+                    {
+                        "id": "cat_swarm",
+                        "name": "貓群來襲",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    }
+                ],
+                "desc": "迷途之家的貓群頭目，連橙也管不動牠。亂抓會連打三下。"
+            },
+            "snow_saigyou_ayakashi": {
+                "name": "春雪・西行妖",
+                "emoji": "🌸",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "sumizome_blizzard",
+                        "name": "墨染的櫻吹雪",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "absorb_spring",
+                        "name": "吸取春度",
+                        "do": "heal_self",
+                        "value": 0.1,
+                        "when_hp_below": 0.5,
+                        "cd": 6
+                    },
+                    {
+                        "id": "full_bloom",
+                        "name": "西行妖滿開",
+                        "do": "apply_self",
+                        "status": "buff_atk",
+                        "status_value": 0.25,
+                        "turns": 3,
+                        "phase2": true
+                    }
+                ],
+                "desc": "吸飽了幻想鄉的春天、就快盛開的妖怪櫻。血少時會吸春度回血，滿開之後攻擊變強。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_spring_bottle",
+                    "一瓶春度",
+                    "✨",
+                    "妖夢收集春度用的小瓶子，裝得滿滿的。打開瓶蓋的瞬間，房間裡好像暖了一點，窗外的雪也小了一些。"
+                ],
+                [
+                    "fest_letty_ice",
+                    "蕾蒂的冰晶",
+                    "❄️",
+                    "冬之妖怪留下的冰晶，放在桌上一整個夏天都不會融。蕾蒂說這次的冬天是她的傑作——雖然誰也不相信。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_yuyuko_bowl",
+                    "幽幽子的大碗公",
+                    "🍚",
+                    "西行寺家大小姐專用的飯碗，大到可以拿來泡澡。碗底刻著「第三碗」，不知道是提醒還是警告。"
+                ],
+                [
+                    "fest_prismriver_score",
+                    "普利茲姆利巴的樂譜",
+                    "🎼",
+                    "騷靈三姊妹在賞花宴上演奏的樂譜。沒有人拿樂器的時候，譜上的音符也會自己響起來。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_gensokyo_spring",
+                    "幻想鄉的春天",
+                    "🌸",
+                    "被收集到冥界的、整個幻想鄉的春天。捧在手裡的時候，聽得見遠方的鳥叫和融雪的聲音——還給大家之前，可以再多看一下。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_spring_grace_relic": {
+                "name": "春度的加護",
+                "emoji": "🌸",
+                "type": "blessing",
+                "passive": "fest_spring_grace",
+                "values": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "class": "scout",
+                "class_bonus": {
+                    "add": 0.05
+                },
+                "desc": "被春度圍繞，身影像花瓣一樣難以捉摸。閃避 +10／15／20% (只閃普攻和單體招)，🔍 斥候再 +5% (🎪 春雪異變)"
+            },
+            "fest_yukari_gap_relic": {
+                "name": "紫的隙間",
+                "emoji": "🌀",
+                "type": "ofuda",
+                "uses": [
+                    1,
+                    2,
+                    3
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_yukari_gap",
+                    "target": "enemy_one",
+                    "turns": 1
+                },
+                "class": "guide",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "打開一道隙間，把一隻敵人暫時送走，這回合不能行動 (🎪 春雪異變)"
+            }
+        },
+        "events": {
+            "fest_youmu_bento": {
+                "type": "good",
+                "name": "妖夢的便當",
+                "emoji": "🍡",
+                "effect": {
+                    "do": "heal_all",
+                    "pct": 0.3
+                },
+                "text": "練完劍的妖夢分了你一份便當：「大小姐的份我另外帶了十個。」全隊回 30% HP。"
+            },
+            "fest_sudden_blizzard": {
+                "type": "bad",
+                "name": "突如其來的暴風雪",
+                "emoji": "🌨️",
+                "effect": {
+                    "do": "damage_all_pct",
+                    "pct": 0.15,
+                    "min_hp": 1
+                },
+                "text": "五月的天空突然颳起暴風雪，大家凍得直發抖。全隊扣 15% HP。"
+            },
+            "fest_ran_ledger": {
+                "type": "special",
+                "name": "藍的帳本",
+                "emoji": "🦊",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "八雲藍抱著帳本嘆氣：「紫大人冬眠的花費又超支了……付點錢，我就把這個讓給你。」(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

@@ -8,9 +8,10 @@
 | 欄位 | 說明 |
 |---|---|
 | `id` / `name` / `emoji` / `series` / `description` | 活動 ID (要跟檔名一樣)、名稱、圖示、出自哪一作、介紹 |
-| `duration_days` | 表定天數 (只用來在 `/event info` 顯示；`/admin-event start` 的天數要自己填，留空 = 一直持續) |
+| `duration_days` | 表定天數 (只用來在 `/event info` 顯示；`/admin-event start` 的天數要自己填，留空 = 一直持續；別的活動還在進行、不想讓它結束就選 `keep_others` = 其他進行中的活動照舊) |
 | `auto_start` | `true` = 沒有紀錄時自動當成進行中 (沒有結束時間；`/admin-event start` 改過之後就照那次的設定) |
 | `items` | 活動道具 (素材 / 料理)，開機時自動寫進 Item.db；活動結束時從所有玩家倉庫清除 |
+| `released` | (選填) `false` = 🙈 未公開。**不用特別寫**：活動開的一般卡池 (`gacha.pool.from`) 在 `Utils/gacha_pools.py` 還是 `"released": False` 時，活動也自動當作未公開。未公開 + `.env` 沒開 `SHOW_UNRELEASED` ➔ `Database/events.load_events()` 不讀這個檔 (/admin-event、/event、稱號、圖鑑、裏世界、客人、道具都看不到)；卡池公開了就自動出現 (2026-12-07，春雪異變) |
 
 ## 預留位
 | 機制 | 一般池 | 活動欄位 | 合併方式 |
@@ -56,7 +57,7 @@
 - **活動檔只放內容** (程式 `Database/ura/fest.py`、讀取 `Database/ura/data.fests()`)：
   | 欄位 | 內容 |
   |---|---|
-  | `environment {name, emoji, desc, statuses: [狀態], class_statuses: {職業: [狀態]}, money_mult}` | 🎪 房間的戰鬥裡全隊套用 `statuses`，那個職業再加 `class_statuses`，打倒敵人的錢 × `money_mult`；狀態用 `duration: "battle"` (打完就消失)。`desc` 寫在門上和戰鬥畫面 |
+  | `environment {name, emoji, desc, statuses: [狀態], class_statuses: {職業: [狀態]}, money_mult}` | 🎪 房間的戰鬥裡全隊套用 `statuses`，那個職業再加 `class_statuses`，打倒敵人的錢 × `money_mult`；狀態用 `duration: "battle"` (打完就消失)。`desc` 寫在門上和戰鬥畫面。「某職業不受影響」= `class_statuses` 給那個職業一個反向的狀態 (同一類 `group: "env"` 相加抵銷；春雪異變的 ATK −10% / 攻擊手 +10%) |
   | `normals [敵人]`、`elite`、`boss` | 🎪 戰鬥的敵人從 `normals` 抽 (隻數照原本的門)；🎪 精英 = `elite` + `normals` 小弟；🎪 精英門 25% 換成 `boss` (一局最多一次，數值 HP ×6、ATK ×1.5、DEF ×1.4，當成 BOSS 戰：不能逃、有第二階段、不狂暴)；🎪 寶箱怪也用 `elite` |
   | `enemies {id: {...}}` | 格式同 `Database/ura/data/enemies.json`；招式施加的狀態要數值時寫 `status_value` (例 `debuff_atk` 0.15 = ATK −15%) |
   | `statuses {id: {...}}` | 格式同 `statuses.json`；新的修正：`dodge_pct` 閃避 (只閃單體)、`lifesteal_pct` 打出的傷害回成 HP |
@@ -64,6 +65,7 @@
   | `relics {id: {...}}` | 格式同 `relics.json`；🎪 房間掉的法具 50% 換成活動法具 (等級不變)，活動 BOSS 一定給 1 個；一般掉落和流浪商人不會出現。御札的 `active.do` 多一種 `extra_action` (這回合多一次行動) |
   | `events {id: {...}}` | 格式同 `events.json` (`type` good / bad / special)；🎪 事件門照 40 / 30 / 30 抽這裡的事件；`effect.do` 多一種 `buy_fest_treasure` (`cost` × 區域數換 1 個活動寶物，`choice: true`) |
 - id 不要跟一般資料撞名 (紅霧異變全部用 `fest_` 開頭或自己的名字)；測試會檢查招式用到的狀態都存在。
+- 敵人招式施加 `skip_turn` 的狀態 (例 `freeze` 凍住) 給我方 ➔ 那位隊友那回合不能動；還沒動的人全被凍住就自動跳過我方回合 (`combat.can_act`，2026-12-07 春雪異變的冬之妖精)。
 
 ## 📜 活動任務 (`quests` / `quest_titles`)
 | `type` | `target` | 進度怎麼算 |

@@ -9,13 +9,25 @@ import json
 import os
 
 from Database import shrine_data as base
-from Utils.gacha_pools import GACHA_POOLS
+from Utils.config import SHOW_UNRELEASED
+from Utils.gacha_pools import ALL_GACHA_POOLS, GACHA_POOLS
 
 EVENTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Events")
 
 
+def is_unreleased(ev: dict) -> bool:
+    """🙈 未公開的活動：活動檔寫 "released": false，或它開的一般卡池 (gacha.pool.from) 還沒公開 (Utils/gacha_pools.py)
+    ➔ 沒開 SHOW_UNRELEASED 時整個當作不存在 (/admin-event、/event、稱號、圖鑑、裏世界、道具都看不到)；卡池公開了就自動出現"""
+    if SHOW_UNRELEASED:
+        return False
+    if ev.get("released") is False:
+        return True
+    src = ((ev.get("gacha") or {}).get("pool") or {}).get("from")
+    return bool(src) and src in ALL_GACHA_POOLS and src not in GACHA_POOLS
+
+
 def load_events() -> dict:
-    """{活動 ID: 活動資料}；壞掉的檔案印警告後略過"""
+    """{活動 ID: 活動資料}；壞掉的檔案印警告後略過；🙈 未公開的活動 (is_unreleased) 不讀"""
     events = {}
     if not os.path.isdir(EVENTS_DIR):
         return events
@@ -25,7 +37,8 @@ def load_events() -> dict:
         try:
             with open(os.path.join(EVENTS_DIR, filename), encoding="utf-8") as f:
                 data = json.load(f)
-            events[data["id"]] = data
+            if not is_unreleased(data):
+                events[data["id"]] = data
         except (OSError, ValueError, KeyError) as e:
             print(f"⚠️ [Events] 讀取 {filename} 失敗：{e}")
     return events

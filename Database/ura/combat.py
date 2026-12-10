@@ -313,8 +313,17 @@ def down(run: dict, u: dict):
 # 🙋 我方行動
 # =========================================================
 def can_act(run: dict, u: dict) -> bool:
+    """❄️ 被凍住這類跳過回合的狀態 (skip_turn) 我方也不能動 (🎪 春雪異變的冬之妖精，2026-12-07)"""
     b = run["battle"]
-    return b and not b["over"] and u["side"] == ALLY and u["alive"] and u["uid"] not in b["acted"] and b["actions_left"] > 0
+    return (b and not b["over"] and u["side"] == ALLY and u["alive"] and u["uid"] not in b["acted"] and b["actions_left"] > 0
+            and not status.has_flag(u, "skip_turn"))
+
+
+def _all_waiting_frozen(run: dict) -> bool:
+    """這回合還沒動的隊友全部被凍住 (跳過回合) ➔ 我方這回合沒人能動了"""
+    b = run["battle"]
+    waiting = [m for m in living(run["party"]) if m["uid"] not in b["acted"]]
+    return bool(waiting) and all(status.has_flag(m, "skip_turn") for m in waiting)
 
 
 def spell_ready(run: dict, u: dict, in_battle: bool = True) -> str | None:
@@ -550,7 +559,7 @@ def _used(run: dict, u: dict, rng):
     b["actions_left"] -= 1
     if is_over(run):
         return
-    if b["actions_left"] <= 0:
+    if b["actions_left"] <= 0 or _all_waiting_frozen(run):   # 還有行動次數但還沒動的人都被凍住 (時間停止時) ➔ 也進敵方回合
         enemy_phase(run, rng)
 
 
@@ -819,7 +828,9 @@ def enemy_phase(run: dict, rng):
         m["cd"] = max(0, m["cd"] - 1)
     for u in living(run["party"]) + living(b["foes"]):
         _trigger(run, u, "round_start", rng)
-    is_over(run)
+    if not is_over(run) and _all_waiting_frozen(run):   # ❄️ 全隊都被凍住 ➔ 這回合我方跳過
+        _log(run, "❄️ 全隊都動不了，這回合跳過")
+        enemy_phase(run, rng)
 
 
 def finish(run: dict):

@@ -109,6 +109,37 @@ async def child():
     check("ura characters", not (set(uc) & hidden_ids) and set(uc) == {c for c, v in chars.items() if v.get("ura_class")})
     check("ura spells for shown characters", all(c in ura_data.spells() for c in uc))
 
+    # 🎪 活動：活動檔寫 "released": false，或它開的一般卡池 (gacha.pool.from) 還沒公開 ➔ 整個活動不存在
+    #    (2026-12-07 春雪異變：開妖妖夢卡池 th07；/admin-event、/event、稱號、圖鑑、裏世界、客人、道具都讀 load_events)
+    from Database import events as ev_mod
+    raw = {}
+    for path in glob.glob(os.path.join(ROOT, "Events", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        raw[d["id"]] = d
+    def hidden_event(d):
+        src = ((d.get("gacha") or {}).get("pool") or {}).get("from")
+        return not show and (d.get("released") is False or src in hidden_pools)
+    hidden_ev = {k for k, d in raw.items() if hidden_event(d)}
+    evs = ev_mod.load_events()
+    print(f"[{MODE}] 活動 {sorted(raw)}；這一輪藏起來 {sorted(hidden_ev)}")
+    if "th07" in hidden_pools and "th07_spring_snow" in raw:
+        check("spring snow hidden with th07", "th07_spring_snow" in hidden_ev)
+    check("load_events", set(evs) == set(raw) - hidden_ev)
+    check("ura fests", set(ura_data.fests()) == set(evs))
+    check("no titles for hidden events", not any(eid in t for eid in hidden_ev for t in td.TITLES))
+    check("no guests for hidden events", not any(g.get("event") in hidden_ev for g in ev_mod.all_guests().values()))
+    # 開機時寫進 Item.db 的活動道具 (素材 + 料理)：未公開活動的一個都不能有 (開了就全部都要有)
+    from Database import Item_DB_Manager as idm
+    idm.DB_PATH = os.path.join(tempfile.mkdtemp(), "Item.db")
+    await idm.init_item_db()
+    item_ids = set(await idm.get_all_items())
+    ev_items = {eid: {i["id"] for i in d.get("items", [])} for eid, d in raw.items()}
+    check("no Item.db items for hidden events", all(not (ev_items[e] & item_ids) for e in hidden_ev))
+    check("Item.db items for shown events", all(ev_items[e] <= item_ids for e in evs))
+    if show:
+        check("shown events have titles", all(any(eid in t for t in td.TITLES) for eid in evs))
+
     # 🤖 所有 Cog 都載得起來 (跟 Main.py 一樣掃 Cogs/load-*/ 第一層)
     bot = commands.Bot(command_prefix="!", intents=discord.Intents.none())
     loaded, total = [], 0

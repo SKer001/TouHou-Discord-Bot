@@ -94,7 +94,7 @@ async def get_events_overview(now: datetime | None = None) -> list[dict]:
 
 
 def plan_event_schedule(events: dict, states: dict, selected: list[str], start: datetime, days: int | None,
-                        now: datetime) -> list[dict]:
+                        now: datetime, keep_others: bool = False) -> list[dict]:
     """
     /admin-event start 會做的事 (2026-11-22 使用者定案)，只算不寫：
     - 勾到的活動：沒在進行 / 排好還沒開始 ➔ "start" (start 開始、days 天後結束，days 0 / None = 一直持續)
@@ -102,6 +102,8 @@ def plan_event_schedule(events: dict, states: dict, selected: list[str], start: 
     - 沒勾到、進行中 ➔ 在 start 結束："end_now" (start 是現在，馬上結束並清活動道具) / "end_at" (到 start 那一刻才結束；
       本來就更早結束的照舊)
     - 沒勾到、排好還沒開始 ➔ "cancel" (取消排程)
+    - keep_others (「其他進行中的活動照舊」，2026-12-10 使用者，春雪異變開 14 天、紅霧照舊不限時)：
+      沒勾到的進行中 / 排好的活動 ➔ "keep" (什麼都不改，只列出來讓管理員看到)
     回傳 [{"event", "action", "started_at", "ends_at"}] (時間是 datetime 或 None)
     """
     ends = start + timedelta(days=days) if days else None
@@ -116,6 +118,8 @@ def plan_event_schedule(events: dict, states: dict, selected: list[str], start: 
                 plan.append({"event": ev, "action": "extend", "started_at": current_start, "ends_at": ends})
             else:
                 plan.append({"event": ev, "action": "start", "started_at": start, "ends_at": ends})
+        elif keep_others and phase in ("running", "scheduled"):
+            plan.append({"event": ev, "action": "keep", "started_at": current_start, "ends_at": current_end})
         elif phase == "running":
             if start <= now:
                 plan.append({"event": ev, "action": "end_now", "started_at": current_start, "ends_at": now})
@@ -128,17 +132,17 @@ def plan_event_schedule(events: dict, states: dict, selected: list[str], start: 
 
 
 async def preview_event_schedule(event_ids: list[str], start: datetime | None = None, days: int | None = None,
-                                 now: datetime | None = None) -> list[dict]:
+                                 now: datetime | None = None, keep_others: bool = False) -> list[dict]:
     """確認畫面用：plan_event_schedule 的結果 (唯讀)"""
     now = now or datetime.now(timezone.utc)
     events = load_events()
     async with connect() as db:
         states = {eid: await _event_state(db, eid) for eid in events}
-    return plan_event_schedule(events, states, event_ids, start or now, days, now)
+    return plan_event_schedule(events, states, event_ids, start or now, days, now, keep_others)
 
 
 async def admin_schedule_events(event_ids: list[str], start: datetime | None = None, days: int | None = None,
-                                now: datetime | None = None) -> list[dict] | None:
+                                now: datetime | None = None, keep_others: bool = False) -> list[dict] | None:
     """
     【管理員】/admin-event start：照 plan_event_schedule 開始 / 延長 / 結束 / 取消，同一個交易
     回傳實際的計畫 (end_now 多一個 "cleared" = 清了幾位玩家的活動道具)；有找不到的活動 ➔ None (什麼都不改)
@@ -154,9 +158,11 @@ async def admin_schedule_events(event_ids: list[str], start: datetime | None = N
         try:
             await _active_events(db, now)   # 先把已經過了結束時間的活動結束掉
             states = {eid: await _event_state(db, eid) for eid in events}
-            plan = plan_event_schedule(events, states, event_ids, start, days, now)
+            plan = plan_event_schedule(events, states, event_ids, start, days, now, keep_others)
             for p in plan:
                 eid, st = p["event"]["id"], states.get(p["event"]["id"]) or {}
+                if p["action"] == "keep":   # 其他進行中的活動照舊：不動
+                    continue
                 if p["action"] == "start":
                     value = {"status": "active", "started_at": iso(start), "ends_at": iso(p["ends_at"])}
                 elif p["action"] in ("extend", "end_at"):   # started_at 照舊 (auto_start 沒紀錄的維持 None ➔ 任務那一輪不變)

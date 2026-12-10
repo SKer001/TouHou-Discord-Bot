@@ -6,6 +6,7 @@
   - 開始時間用台灣時間 (2026-11-25 20:00 / 11-25 20:00)，留空 = 現在，過去的時間擋掉
   - 持續天數 0～365，0 或留空 = 一直持續
   - 沒勾到、進行中的活動在新活動的開始時間結束；排好還沒開始的取消；勾到但本來就在進行中的只改結束時間
+  - 「其他進行中的活動照舊」(keep_others，2026-12-10)：沒勾到的進行中 / 排好的活動都不動 (例：紅霧照舊不限時、春雪開 14 天)
 /admin-event end 活動：進行中 ➔ 確認後結束並清活動道具；排好還沒開始 ➔ 取消排程
 """
 from datetime import datetime, timedelta, timezone
@@ -73,7 +74,7 @@ def pool_close_text(ev: dict, still_open: set | None = None) -> str:
 def plan_lines(plan: list[dict], now: datetime) -> list[str]:
     """確認畫面 / 結果畫面：每個活動會怎樣 + 會關掉的活動卡池"""
     lines, closing = [], []
-    staying = {ep["key"] for p in plan if p["action"] in ("start", "extend") and not p.get("ends_at")
+    staying = {ep["key"] for p in plan if p["action"] in ("start", "extend", "keep") and not p.get("ends_at")
                for ep in [event_pool(p["event"])] if ep}   # 一直持續的活動開的卡池：別的活動結束也不會關
     for p in plan:
         ev, a = p["event"], p["action"]
@@ -91,6 +92,9 @@ def plan_lines(plan: list[dict], now: datetime) -> list[str]:
             lines.append(f"⚫ 結束：{name} — {ts(p['ends_at'], 'f')} 結束 (到時候清掉所有玩家的活動素材與活動料理)")
         elif a == "cancel":
             lines.append(f"✖️ 取消排程：{name} (還沒開始，沒有活動道具要清)")
+        elif a == "keep":
+            lines.append(f"⏸️ 照舊：{name} — 不動" + (f" ({end})" if p.get("ends_at") else " (一直持續)"))
+            continue   # 照舊的活動卡池怎樣都不變，不用提醒
         close = pool_close_text(ev, staying)   # 這個活動開的卡池 (紅霧異變 ➔ 紅魔鄉卡池、活動自己的限定卡池)
         if close:
             if a in ("end_now", "end_at", "cancel"):
@@ -102,9 +106,10 @@ def plan_lines(plan: list[dict], now: datetime) -> list[str]:
 
 class EventStartView(ui.LayoutView):
     """/admin-event start 的畫面：勾活動 ➔ 預覽 ➔ 確認"""
-    def __init__(self, admin_id: int, start: datetime | None, days: int | None, events: dict, phases: dict):
+    def __init__(self, admin_id: int, start: datetime | None, days: int | None, events: dict, phases: dict,
+                 keep_others: bool = False):
         super().__init__(timeout=300)
-        self.admin_id, self.start, self.days = admin_id, start, days
+        self.admin_id, self.start, self.days, self.keep_others = admin_id, start, days, keep_others
         self.events, self.phases = events, phases
         self.selected: list[str] = []
         self.plan: list[dict] = []
@@ -113,9 +118,11 @@ class EventStartView(ui.LayoutView):
 
     def header(self, now: datetime) -> str:
         dur = f"{self.days} 天" if self.days else "一直持續 (沒有結束時間)"
+        others = ("其他進行中的活動照舊 (不會結束)" if self.keep_others
+                  else "沒勾到、進行中的活動會在開始時間結束 (要保留就用 keep_others 選項)")
         return (f"## 🎪 開始活動\n"
                 f"🕒 開始：{_when(self.start, now)} · ⏳ 持續：{dur}\n"
-                f"-# 勾要開的活動 (可以多選)；沒勾到、進行中的活動會在開始時間結束。下面會先列出會發生什麼，按「✅ 確認開始」才執行")
+                f"-# 勾要開的活動 (可以多選)；{others}。下面會先列出會發生什麼，按「✅ 確認開始」才執行")
 
     def build(self):
         now = datetime.now(timezone.utc)
@@ -148,7 +155,7 @@ class EventStartView(ui.LayoutView):
 
     async def on_select(self, interaction: discord.Interaction):
         self.selected = [v for v in self.select.values if v in self.events]
-        self.plan = await econ.preview_event_schedule(self.selected, self.start, self.days)
+        self.plan = await econ.preview_event_schedule(self.selected, self.start, self.days, keep_others=self.keep_others)
         self.build()
         await interaction.response.edit_message(view=self)
 
@@ -157,7 +164,7 @@ class EventStartView(ui.LayoutView):
             await interaction.response.defer()
             return
         self.done = True
-        plan = await econ.admin_schedule_events(self.selected, self.start, self.days)
+        plan = await econ.admin_schedule_events(self.selected, self.start, self.days, keep_others=self.keep_others)
         self.clear_items()
         if plan is None:
             self.add_item(notice_container("❌ 找不到活動，沒有任何變動 (活動檔可能被移走了)。"))
@@ -234,11 +241,12 @@ class EventAdmin(commands.GroupCog, group_name="admin-event", group_description=
         return [app_commands.Choice(name=f"{e['emoji']} {e['name']} ({k})"[:100], value=k)
                 for k, e in load_events().items() if current.lower() in f"{k} {e['name']}".lower()][:25]
 
-    @app_commands.command(name="start", description="【開發者專用】開始活動：勾一個或多個活動，可以排開始時間 (沒勾到的進行中活動會在開始時間結束)")
+    @app_commands.command(name="start", description="【開發者專用】開始活動：勾一個或多個活動，可以排開始時間 (沒勾到的進行中活動會結束，除非選照舊)")
     @app_commands.describe(start="開始時間，台灣時間 (例 2026-11-25 20:00 或 11-25 20:00；留空 = 現在)",
-                           days="持續天數 (0 或留空 = 一直持續，不會自動結束)")
+                           days="持續天數 (0 或留空 = 一直持續，不會自動結束)",
+                           keep_others="其他進行中的活動照舊 (True = 沒勾到的不結束、排程不取消；預設會結束)")
     async def start(self, interaction: discord.Interaction, start: str | None = None,
-                    days: app_commands.Range[int, 0, MAX_DAYS] | None = None):
+                    days: app_commands.Range[int, 0, MAX_DAYS] | None = None, keep_others: bool | None = None):
         if await self._deny(interaction):
             return
         now = datetime.now(timezone.utc)
@@ -255,7 +263,7 @@ class EventAdmin(commands.GroupCog, group_name="admin-event", group_description=
             await send_notice(interaction, "❌ Events/ 裡沒有任何活動檔。")
             return
         phases = {eid: await econ.get_event_phase(eid, now) for eid in events}
-        view = EventStartView(interaction.user.id, start_at, days or None, events, phases)
+        view = EventStartView(interaction.user.id, start_at, days or None, events, phases, keep_others=bool(keep_others))
         await interaction.response.send_message(view=view, ephemeral=True)
 
     @app_commands.command(name="end", description="【開發者專用】結束活動並清空所有玩家的活動道具 (還沒開始的 = 取消排程)")

@@ -506,7 +506,7 @@ async def main():
     ev_guests = {k for ev in load_events().values() for k in ev.get("guests", {})}
     kinds = set(sd.GUESTS) | ev_guests
     check(f"guest titles {len(kinds)}", all(td.guest_title_id(k, t) in td.TITLES for k in kinds for t in ("sr", "ur"))
-          and len([t for t in td.TITLES if t.startswith("guest_")]) == 2 * len(kinds) == 24)
+          and len([t for t in td.TITLES if t.startswith("guest_")]) == 2 * len(kinds) == 28)   # ❄️ 春雪異變 +2 種客人
     check("guest rarity / min", all(td.TITLES[td.guest_title_id(k, "sr")]["rarity"] == "SR" and td.TITLES[td.guest_title_id(k, "ur")]["rarity"] == "UR"
                                     and td.TITLES[td.guest_title_id(k, "sr")]["min"] == 50 for k in kinds))
     check("guest names unique", len({td.TITLES[t]["name"] for t in td.TITLES}) == len(td.TITLES))
@@ -549,7 +549,7 @@ async def main():
     base_visits = {f"ps:explore:{l}": 1 for l in sd.LOCATIONS}
     check("trek base needs all", td.trek_stats({**base_visits, "ps:explore:village": 0})["trek_base"] == 8
           and td.trek_stats(base_visits)["trek_base"] == 9)
-    check("event loc not in base", td.trek_stats({"ps:explore:scarlet_kitchen": 5}) == {"trek_base": 0, "trek_ev:th06_scarlet_mist": 1})
+    check("event loc not in base", td.trek_stats({"ps:explore:scarlet_kitchen": 5}) == {"trek_base": 0, "trek_ev:th06_scarlet_mist": 1, "trek_ev:th07_spring_snow": 0})
     check("names still unique", len({td.TITLES[t]["name"] for t in td.TITLES}) == len(td.TITLES))
     # 踏破第一次達成 ➔ earned_titles 永久保留 (之後統計變了 / 新增地點也不會失去)
     D = 4040
