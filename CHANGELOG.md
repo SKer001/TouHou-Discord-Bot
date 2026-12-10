@@ -15,6 +15,11 @@
 
 ---
 
+## 1.04.001 — 2026-12-10：拿掉 /admin-event start 的「其他進行中的活動照舊」、開活動方式改成待定 (筆電，玩法 session)
+- 使用者 2026-12-10 把開活動的方式改成「每週一換一個活動，照代數輪」(設計中)，1.04.000 加的 `keep_others` 選項先不要 ➔ 拿掉 (`Admin-event.py`、`event_state.plan_event_schedule`、`test_event_schedule` 回到 1.03.005 的樣子)。這個 commit 推的時候更正才送到，所以 1.04.000 已經在 main 上；不改寫歷史，用這個版本拿掉。
+- 文件 (`new-characters.md`、`cogs.md`、`Events/README.md`、`TODO.md`)：開活動的方式寫「待定 (使用者 2026-12-10 改成每週輪換，設計中)」。`duration_days` 照 14、活動不開。
+- 1.04.000 的其他內容 (春雪異變活動檔、活動跟著卡池未公開、我方被凍住、數值) 都照舊。全部測試通過。不上 `online`。
+
 ## 1.04.000 — 2026-12-10：❄️ 春雪異變活動檔 (不開)、活動跟著卡池未公開、我方被凍住、/admin-event start「其他進行中的活動照舊」(筆電，玩法 session)
 - 統整 session 派工 (四輪設計使用者都「都照建議」)；數值表 + 模擬給使用者看過「都照建議」。定案寫在 `docs/dev/new-characters.md` 第 5 節「❄️ 春雪異變」。
 - **活動檔 `Events/th07_spring_snow.json`** (`auto_start: false`，**沒有開**；`duration_days: 14`；`gacha.pool {"from": "th07"}`)：🔪 白玉樓的廚房 (5 素材)、3 道活動料理、👻 白玉樓的幽靈 / 🎻 騷靈、13 個任務 (照紅霧：小 5 萬 + 300、大 10 萬 + 500)、3 個活動稱號 (4 / 8 / 13)、地點 / 客人 / 踏破 / 食譜 / 怪物全收稱號；文字全部照統整的文字稿。`event_dish_bonus` 1.2、`order_event_chance` 0.5。

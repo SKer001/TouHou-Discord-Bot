@@ -141,24 +141,6 @@ async def main():
     check("auto end_at", state("a")["ends_at"] == (T0 + DAY).isoformat() and state("a")["started_at"] is None
           and (await runs(T0 + H))["a"]["run"] == "a:auto")
 
-    # 7. 其他進行中的活動照舊 (keep_others，2026-12-10 使用者)：a (auto_start、不限時) 照舊，b 開 14 天
-    con = sqlite3.connect(udm.DB_PATH); con.execute("DELETE FROM economy_meta WHERE key LIKE 'event:%'"); con.commit(); con.close()
-    plan = await econ.preview_event_schedule(["b"], None, 14, T0, keep_others=True)
-    acts = {p["event"]["id"]: p["action"] for p in plan}
-    check(f"keep preview {acts}", acts == {"a": "keep", "b": "start"})
-    await econ.admin_schedule_events(["b"], None, 14, T0, keep_others=True)
-    check("keep: a untouched", state("a") is None and await econ.get_event_phase("a", T0 + H) == "running"
-          and (await runs(T0 + H))["a"]["run"] == "a:auto")
-    check("keep: b 14 days", state("b")["status"] == "active" and state("b")["ends_at"] == (T0 + 14 * DAY).isoformat())
-    check("keep: both active", sorted(e["id"] for e in await active(T0 + H)) == ["a", "b"]
-          and "th06" in (await econ.get_rules(T0 + H))["gacha_event_pools"])
-    check("keep: a still after b ends", [e["id"] for e in await active(T0 + 15 * DAY)] == ["a"] and state("b")["status"] == "ended")
-    # 排好還沒開始的也照舊 (不取消)
-    await econ.admin_schedule_events(["b"], T0 + 20 * DAY, 3, T0 + 16 * DAY, keep_others=True)
-    plan = await econ.admin_schedule_events(["a"], None, None, T0 + 17 * DAY, keep_others=True)
-    acts = {p["event"]["id"]: p["action"] for p in plan}
-    check(f"keep scheduled {acts}", acts == {"a": "extend", "b": "keep"} and await econ.get_event_phase("b", T0 + 17 * DAY) == "scheduled")
-
     # ---- 指令與畫面 ----
     bot = commands.Bot(command_prefix="!", intents=discord.Intents.none())
     await bot.load_extension("Cogs.load-general.Admin-event")
@@ -219,19 +201,6 @@ async def main():
     it = Interaction(); await cmds["end"].callback(cog, it, "b")
     it2 = Interaction(); await it.view.on_ok(it2)
     check("end running", "已結束" in texts(it.view) and state("b")["status"] == "ended")
-    # keep_others 選項：畫面寫「其他進行中的活動照舊」，預覽列「⏸️ 照舊」，不會結束 a
-    con = sqlite3.connect(udm.DB_PATH); con.execute("DELETE FROM economy_meta WHERE key LIKE 'event:%'"); con.commit(); con.close()
-    it = Interaction(); await cmds["start"].callback(cog, it, None, 14, True)
-    kv = it.view
-    check("keep header", "其他進行中的活動照舊" in texts(kv) and kv.keep_others)
-    kv.select._values = ["b"]
-    await kv.on_select(Interaction())
-    t = texts(kv)
-    check(f"keep preview screen {t}", "⏸️ 照舊" in t and "馬上結束" not in t and "紅魔鄉卡池" not in t)
-    await kv.on_ok(Interaction())
-    check("keep applied", "已套用" in texts(kv) and state("a") is None and state("b")["status"] == "active")
-    it = Interaction(); await cmds["start"].callback(cog, it, None, None)
-    check("default header mentions keep option", "keep_others" in texts(it.view) and not it.view.keep_others)
 
 
 async def active(now):

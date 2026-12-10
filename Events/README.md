@@ -8,7 +8,7 @@
 | 欄位 | 說明 |
 |---|---|
 | `id` / `name` / `emoji` / `series` / `description` | 活動 ID (要跟檔名一樣)、名稱、圖示、出自哪一作、介紹 |
-| `duration_days` | 表定天數 (只用來在 `/event info` 顯示；`/admin-event start` 的天數要自己填，留空 = 一直持續；別的活動還在進行、不想讓它結束就選 `keep_others` = 其他進行中的活動照舊) |
+| `duration_days` | 表定天數 (只用來在 `/event info` 顯示；`/admin-event start` 的天數要自己填，留空 = 一直持續；⚠️ 開活動的方式待定：使用者 2026-12-10 改成每週輪換，設計中) |
 | `auto_start` | `true` = 沒有紀錄時自動當成進行中 (沒有結束時間；`/admin-event start` 改過之後就照那次的設定) |
 | `items` | 活動道具 (素材 / 料理)，開機時自動寫進 Item.db；活動結束時從所有玩家倉庫清除 |
 | `released` | (選填) `false` = 🙈 未公開。**不用特別寫**：活動開的一般卡池 (`gacha.pool.from`) 在 `Utils/gacha_pools.py` 還是 `"released": False` 時，活動也自動當作未公開。未公開 + `.env` 沒開 `SHOW_UNRELEASED` ➔ `Database/events.load_events()` 不讀這個檔 (/admin-event、/event、稱號、圖鑑、裏世界、客人、道具都看不到)；卡池公開了就自動出現 (2026-12-07，春雪異變) |
