@@ -24,7 +24,7 @@
 | `Characters/THxx/<id>.json` | 一角色一檔，格式見 `docs/dev/database.md`「角色資料」；檔名 = `id`、`special_powers.levels` 的鍵 = `gacha.rarities` | 壞檔印警告並略過 |
 | `Utils/gacha_pools.py` `ALL_GACHA_POOLS` | 加 `"thxx": {"name", "desc", "folders": ["THxx"], "event_only": True, "released": False}`。`"released": False` = 還沒公開：`.env` 沒設 `SHOW_UNRELEASED=1` 時整個卡池當作不存在 (`GACHA_POOLS` 不含它，圖鑑、稱號、名片選單、裏世界都看不到那代角色)；**要公開時把 `"released": False` 刪掉** | 抽不到 |
 | `Utils/character_data.py` `CATEGORY_INFO` | 加 `"THxx": ("<emoji> 東方XX (THxx)", "<英文副標>")` | 圖鑑分類名稱變成 `📁 THxx` |
-| `Database/ura/data/spells.json` | **每位角色一招符卡** (格式說明在檔案開頭 `_說明` / `_target` / `_effects`)；角色檔要有 `ura_class` (atk / guard / sup / scout / guide) 和 `base_stats` (N 階數值，職業數值 ±10%，表在 `docs/gameplay/ura.md`) | 單卡詳情、裏世界引擎直接 `KeyError` |
+| `Database/ura/data/spells.json` | **每位角色一招符卡** (格式說明在檔案開頭 `_說明` / `_target` / `_effects`)。**TH10.5 起每一代寫自己的檔案** `Database/ura/data/spells/thxx.json`，新狀態寫 `statuses/thxx.json` (格式同主檔，`_` 開頭的 key 是說明；照檔名順序接在主檔後面讀，**id 重複直接報錯**，1.04.005)；角色檔要有 `ura_class` (atk / guard / sup / scout / guide) 和 `base_stats` (N 階數值，職業數值 ±10%，表在 `docs/gameplay/ura.md`) | 單卡詳情、裏世界引擎直接 `KeyError` |
 | ↳ 然後跑 `python tools/ura_roster.py` | 把符卡效果同步進角色檔的 `special_powers.levels.*.desc`，重產 `docs/gameplay/ura_roster.md` | 圖鑑的符卡說明對不上 |
 | `Database/title_data.py` | `TITLES` 加 `pool_<卡池>_chars` (SR，角色到齊) 和 `pool_<卡池>_cards` (UR，全卡收集)；`LUCK_POOL_TEXT` 加 `<卡池>: {ssr, ur, lr}` 歐氣稱號 (名稱、說明要 grill)；推角稱號從角色檔自動產生 (一組最多 24 位) | `test_titles` 擋 |
 | `tests/test_pools.py`、`tests/test_ura_engine.py` | 寫死的「24 位角色」改成新總數 | 測試失敗 |

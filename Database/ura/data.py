@@ -4,7 +4,12 @@
 狀態 / 敵人 / 法具 / 事件 / 寶物**不管活動有沒有在進行都會併進來** (活動寶物活動結束也要賣得掉、
 進行中的那一局要能打完)；活動有沒有在進行只決定會不會出 🎪 門 (run["live_fests"]，資料層每一步更新)。
 併進來的法具 / 事件帶 "fest": 活動 id，一般的掉落池、事件池都會排除它們。
+
+📂 每一代自己的檔案 (2026-12-10，TH10.5～TH20 平行建檔用)：符卡、狀態除了 spells.json / statuses.json，
+也讀 data/spells/*.json、data/statuses/*.json (例 spells/th11.json；格式跟主檔一樣，"_" 開頭的 key 是說明)。
+順序固定 = 主檔 ➔ 資料夾裡照檔名排；同一個 id 出現兩次 ➔ ValueError (寫出是哪兩個檔)。
 """
+import glob
 import json
 import os
 
@@ -21,6 +26,33 @@ def _load(name: str) -> dict:
 
 def reload():
     _cache.clear()
+
+
+def split_files(name: str) -> list[str]:
+    """{name}.json + data/{name}/*.json (照檔名排) 的路徑，讀的順序"""
+    return ([os.path.join(DATA_DIR, f"{name}.json")]
+            + sorted(glob.glob(os.path.join(DATA_DIR, name, "*.json")), key=lambda p: os.path.basename(p)))
+
+
+def _load_split(name: str) -> dict:
+    """主檔 + 每一代自己的檔案 (split_files) 合在一起；id 重複 ➔ ValueError"""
+    key = f"split:{name}"
+    if key not in _cache:
+        out, where = {}, {}
+        for path in split_files(name):
+            with open(path, encoding="utf-8") as f:
+                raw = json.load(f)
+            rel = os.path.relpath(path, DATA_DIR).replace(os.sep, "/")
+            if not isinstance(raw, dict):
+                raise ValueError(f"🌀 裏世界資料 {rel} 要是 {{id: 資料}} 的物件")
+            for k, v in raw.items():
+                if k.startswith("_"):
+                    continue
+                if k in out:
+                    raise ValueError(f"🌀 裏世界資料 id 重複：{name}「{k}」同時在 {where[k]} 和 {rel}")
+                out[k], where[k] = v, rel
+        _cache[key] = out
+    return _cache[key]
 
 
 # =========================================================
@@ -52,11 +84,13 @@ def _merged(key: str, base: dict) -> dict:
 
 
 def statuses() -> dict:
-    return _merged("statuses", _load("statuses"))
+    """statuses.json + statuses/*.json + 活動的狀態 (帶 "fest")"""
+    return _merged("statuses", _load_split("statuses"))
 
 
 def spells() -> dict:
-    return _load("spells")
+    """spells.json + spells/*.json (每一代自己的檔案)"""
+    return _load_split("spells")
 
 
 def enemies() -> dict:

@@ -15,6 +15,13 @@
 
 ---
 
+## 1.04.005 — 2026-12-10：🌀 裏世界符卡 / 狀態可以每一代一個檔 (TH10.5～TH20 平行建檔準備) (筆電，玩法 session)
+- 使用者要一路建到 TH20 (TH10.5～TH20 共 83 位)，統整要平行建：為了不互相衝突，裏世界的符卡、狀態除了 `Database/ura/data/spells.json` / `statuses.json`，**也讀 `data/spells/*.json`、`data/statuses/*.json`** (例 `spells/th11.json`)。
+- `Database/ura/data.py`：`split_files(name)` = 主檔 + 資料夾裡照檔名排 (th10 < th105 < th11 < … < th123 < th13 < th20)，讀的順序固定；`_load_split` 合在一起，**同一個 id 出現兩次 ➔ `ValueError` 寫出是哪兩個檔**；`_` 開頭的 key 是說明。活動檔的狀態照舊併在後面 (帶 `fest`)。資料格式沒改，現在還沒有任何每一代的檔案 (行為完全一樣)。
+- 查過：測試、`tools/ura_roster.py`、`tools/ura_sim/` 都是透過 `data.spells()` / `data.statuses()` 讀，沒有直接開 `spells.json` / `statuses.json` 的，不用改。
+- 文件：`docs/dev/new-characters.md` (要改的檔案表)、`docs/dev/structure.md`、`docs/dev/database.md`。
+- 測試：新的 `tests/test_ura_data_split.py` (17 項：真的資料沒有重複、主檔在前、照檔名排、`_` 說明不讀、跨代重複 / 跟主檔重複 / 狀態重複都報錯、不是物件報錯、沒有資料夾跟原本一樣、活動狀態照舊併進來)。
+
 ## 1.04.004 — 2026-12-10：驗證每週輪換 1.04.002～1.04.003、妖妖夢卡面暫停 (統整)
 - 驗證玩法 session 的 1.04.000～1.04.003 (春雪異變活動檔、拿掉 keep_others、每週輪換)：全部測試通過；`SHOW_UNRELEASED=0` 看不到春雪異變；輪換開關關著時 `/event info` 跟雲端一樣 (紅霧「進行中、沒有結束時間」)，資料庫沒有寫進輪換資料。
 - 使用者「卡面先不用」：妖妖夢卡面暫停，卡面 session 做好的構想、設定、拆好的 `hd_card.py` 留在本機沒推。

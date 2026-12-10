@@ -78,7 +78,7 @@ ura/                   🌀 裏世界探索的遊戲引擎 (純邏輯，不 impo
   fest.py              🎪 活動關卡：活動門、環境、活動 BOSS、活動保留格、活動法具
   bestiary.py          📖 怪物圖鑑：分區、解鎖、全收獎勵
   describe.py          職業特性、符卡、法具效果的白話說明 (🔍 查看詳情與 tools/ura_roster.py 共用)
-  data.py              讀 ura/data/*.json (讀一次快取)，並把活動檔的 ura 區塊併進來
+  data.py              讀 ura/data/*.json (讀一次快取)，並把活動檔的 ura 區塊併進來；符卡 / 狀態另外讀 data/spells/*.json、data/statuses/*.json (每一代一個檔，id 重複報錯)
   data/*.json          資料檔：enemies 敵人、statuses 狀態、spells 符卡、items 道具、relics 法具、treasures 寶物、events 事件、zones 區域
 ```
 - 裏世界的活動內容寫在 `Events/*.json` 的 `ura` 區塊；設計用模擬 `tools/ura_sim/spells.py` 直接呼叫這個引擎。
