@@ -25,13 +25,13 @@ NOTIFY_TYPES = {
     "market_expired":  {"name": "上架到期退回", "emoji": "📦", "dm": True,
                         "desc": f"上架 {LISTING_DURATION.days} 天沒賣出，卡退回你的卡冊"},
     "event_start":     {"name": "活動開始", "emoji": "🎪", "dm": True,
-                        "desc": "新的活動開始了 (只通知有神社的玩家)"},
+                        "desc": "新的活動開始了；每週一換活動時是「本週活動」，上週的結束寫在同一則 (只通知有神社的玩家)"},
     "event_end":       {"name": "活動結束", "emoji": "🏁", "dm": True,
                         "desc": "活動結束了，活動道具已清除 (只通知有神社的玩家)"},
     "title_unlocked":  {"name": "獲得新稱號", "emoji": "🏷️", "dm": True,
                         "desc": "解鎖了新的稱號，可以到 /profile 戴上"},
     "event_quest_reminder": {"name": "活動任務快結束", "emoji": "⏰", "dm": True,
-                             "desc": f"活動結束前 {int(REMIND_WINDOW.total_seconds() // 3600)} 小時內，還有完成但沒領的任務 (每次活動提醒一次)"},
+                             "desc": f"這一輪活動任務結束前 {int(REMIND_WINDOW.total_seconds() // 3600)} 小時內，還有完成但沒領的任務 (每一輪提醒一次)"},
 }
 
 

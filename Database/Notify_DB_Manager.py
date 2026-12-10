@@ -312,6 +312,25 @@ def check_events(previous: dict, overview: list[dict]) -> tuple[list[tuple[str, 
     return changes, state
 
 
+def merge_week_notices(changes: list[tuple[str, dict, str]], overview: list[dict]) -> list[tuple[str, dict, str, dict]]:
+    """
+    🗓️ 每週輪換 (2026-12-10 使用者定案)：這週輪到的活動開始 ➔「本週活動」(data.week)；
+    同一次檢查裡結束的活動 (上週的) 不另外發「活動結束」，寫在本週活動那一則 (data.ended)
+    changes = check_events 的結果；回傳 [(kind, event, key, data)]
+    """
+    week = {o["event"]["id"]: o for o in overview if o.get("rotation") and o["status"] == "active"}
+    starts = {key for kind, ev, key in changes if kind == "event_start" and ev["id"] in week}
+    ended = [{"name": ev.get("name", ev["id"]), "emoji": ev.get("emoji", "🎪")}
+             for kind, ev, _ in changes if kind == "event_end"]
+    out = []
+    for kind, ev, key in changes:
+        if kind == "event_end" and starts:
+            continue
+        data = {"week": True, "ends_at": week[ev["id"]].get("ends_at"), "ended": ended} if key in starts else {}
+        out.append((kind, ev, key, data))
+    return out
+
+
 # =========================================================
 # 📋 讀資料庫 ➔ 要發的通知 (背景 loop 與主控台共用)
 # =========================================================
@@ -442,9 +461,9 @@ async def collect_notices(now: datetime | None = None) -> list[dict]:
     overview = await econ.get_events_overview(now)
     prev_events = {k.split(":", 1)[1]: v for k, v in watch.get(GLOBAL_ID, {}).items() if k.startswith("event:")}
     changes, event_state = check_events(prev_events, overview)
-    for kind, ev, key in changes:
+    for kind, ev, key, extra in merge_week_notices(changes, overview):
         notices += [_notice(uid, kind, key, name=ev.get("name", ev["id"]), emoji=ev.get("emoji", "🎪"),
-                            event_id=ev["id"]) for uid in shrine_ids]
+                            event_id=ev["id"], **extra) for uid in shrine_ids]
     watch_updates += [(GLOBAL_ID, f"event:{eid}", v) for eid, v in event_state.items() if prev_events.get(eid) != v]
 
     # ⏰ 活動任務快結束：結束前 24 小時內還有完成但沒領的任務 (每輪每人一次，key = 那一輪)

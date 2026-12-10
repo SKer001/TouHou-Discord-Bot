@@ -1,6 +1,8 @@
 """
 🔔 主動通知的畫面 (Components V2)：/notify 設定面板、私訊內容；只負責畫面，不碰資料庫
 """
+from datetime import datetime
+
 import discord
 from discord import ui
 
@@ -34,6 +36,15 @@ def notice_text(notice: dict) -> str:
     elif kind == "market_expired":
         body = (f"{d['emoji']} **{d['name']}** [{d['rarity']}] 上架 7 天沒有賣出，已經退回你的卡冊。\n"
                 f"可以用 `/market sell` 重新上架。")
+    elif kind == "event_start" and d.get("week"):   # 🗓️ 每週一輪換：這週的活動開始 + 上週的結束併成一則
+        head = f"### 🗓️ 本週活動：{d['emoji']} {d['name']}\n"
+        until = datetime.fromisoformat(d["ends_at"]) if d.get("ends_at") else None
+        body = (f"{d['emoji']} **{d['name']}** 開始了" + (f"，到 {_ts(until, 'f')}" if until else "")
+                + "！限定地點、料理與客人登場，活動任務是新的一輪。")
+        ended = [f"{e['emoji']} **{e['name']}**" for e in d.get("ended") or []]
+        if ended:
+            body += f"\n上週的 {'、'.join(ended)} 結束了，活動道具已經清除。"
+        body += "\n用 `/event info` 看活動內容、`/event quest` 看活動任務。"
     elif kind == "event_start":
         body = f"{d['emoji']} **{d['name']}** 開始了！限定地點、料理與客人登場。\n用 `/event info` 看活動內容、`/event quest` 看活動任務。"
     elif kind == "event_end":
@@ -44,8 +55,8 @@ def notice_text(notice: dict) -> str:
         if d.get("namecard"):   # 💕 推角稱號：同時永久拿到那位角色的名片
             body += f"\n🖼️ 還獲得了 **{d['namecard']}** 的角色名片！用 `/profile` 的「🖼️ 修改名片」換上。"
     elif kind == "event_quest_reminder":
-        body = (f"{d['emoji']} **{d['name']}** {_ts(d['ends_at'])} 就要結束了，你還有 `{d['count']}` 項完成的任務沒有領獎勵。\n"
-                f"用 `/event quest` 領取，活動結束後沒領的就沒了。")
+        body = (f"{d['emoji']} **{d['name']}** 這一輪任務 {_ts(d['ends_at'])} 就要結束了，你還有 `{d['count']}` 項完成的任務沒有領獎勵。\n"
+                f"用 `/event quest` 領取，這一輪結束後沒領的就沒了。")
     else:
         body = info.get("desc", "")
     return head + body

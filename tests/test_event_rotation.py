@@ -1,6 +1,6 @@
 """🗓️ 活動每週輪換 (2026-12-10 使用者定案)：台灣時間週一 00:00 換、照代數輪、新活動下週一加入、每週新的一輪任務、
 同一個活動不清道具、卡池跟著輪、手動 (/admin-event) 優先、跟舊版程式 (online) 共用資料不出事"""
-import asyncio, copy, json, os, shutil, sqlite3, sys, tempfile, types
+import asyncio, copy, importlib, json, os, shutil, sqlite3, sys, tempfile, types
 from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # 專案根目錄
 sys.path.insert(0, ROOT); os.chdir(ROOT)
@@ -125,13 +125,17 @@ async def main():
     check("midweek", rot_mod.week_start(W0 + 3 * DAY + 5 * H) == W0)
     set_events(A_EV, B_EV, C_EV)
     check("order by generation, rotation false skipped", rot_mod.rotation_order(FAKE) == ["a", "b"])
-    set_start("2026-12-23")   # 週三 ➔ 對齊到那週的週一
-    check("start aligned to monday", rot_mod.rotation_start() == W0)
+    set_start("2026-12-21")
+    check("start = monday 00:00 TW", rot_mod.rotation_start() == W0)
+    set_start("2026-12-23")   # 週三 ➔ 當作沒填 (2026-12-10 定案)
+    check("non-monday start = off", rot_mod.rotation_start() is None and not rot_mod.rotation_on(W0 + 9 * WEEK))
     set_start(None)
     check("no start", rot_mod.rotation_start() is None and not rot_mod.rotation_on(W0 + 9 * WEEK))
     check("config parse", config._parse_rotation_start("off", "2026-12-21") is None
           and config._parse_rotation_start(None, "2026-12-21") == "2026-12-21"
-          and config._parse_rotation_start("2027-1-5x", None) is None)
+          and config._parse_rotation_start("2027-1-5x", None) is None
+          and config._parse_rotation_start("2026-12-23", None) is None
+          and config._parse_rotation_start(" 2026-12-28 ", None) == "2026-12-28")
 
     # ================= 1. 現在的 main / online：只有紅霧 (th07 還沒公開) =================
     await fresh_db()
@@ -204,6 +208,25 @@ async def main():
     ov = await econ.get_events_overview(W0 + H)
     ch, ndm_state = ndm.check_events(ndm_state, ov)
     check(f"W0: notices {ch}", sorted((k, key) for k, _, key in ch) == [("event_end", "a:auto"), ("event_start", f"b:{iso(W0)}")])
+    # 每週一換活動：上週的結束 + 這週的開始併成一則「本週活動」(2026-12-10 定案)
+    merged = ndm.merge_week_notices(ch, ov)
+    check(f"W0: merged into one {[(k, key) for k, _, key, _ in merged]}",
+          [(k, key) for k, _, key, _ in merged] == [("event_start", f"b:{iso(W0)}")]
+          and merged[0][3]["week"] and merged[0][3]["ends_at"] == iso(W0 + WEEK)
+          and [e["name"] for e in merged[0][3]["ended"]] == [A_EV["name"]])
+    nc = importlib.import_module("Cogs.load-general.Components.notify_components")
+    txt = nc.notice_text({"kind": "event_start", "data": {"name": B_EV["name"], "emoji": "❄️", "event_id": "b", **merged[0][3]}})
+    check(f"W0: week text {txt!r}", "本週活動" in txt and B_EV["name"] in txt and A_EV["name"] in txt
+          and "結束了，活動道具已經清除" in txt and f"<t:{int((W0 + WEEK).timestamp())}:f>" in txt)
+    plain = nc.notice_text({"kind": "event_start", "data": {"name": "X", "emoji": "🎪", "event_id": "x"}})
+    check("manual start text unchanged", "本週活動" not in plain and "開始了！" in plain)
+    check("end alone not merged", ndm.merge_week_notices([("event_end", A_EV, "a:auto")], ov)
+          == [("event_end", A_EV, "a:auto", {})])
+    rtxt = nc.notice_text({"kind": "event_quest_reminder", "data": {"name": "X", "emoji": "🎪", "event_id": "x", "count": 2,
+                                                                    "ends_at": W0}})
+    from Database import notify_data
+    check(f"reminder text per round {rtxt!r}", "這一輪任務" in rtxt and "這一輪結束後沒領的就沒了" in rtxt
+          and "每一輪提醒一次" in notify_data.NOTIFY_TYPES["event_quest_reminder"]["desc"])
     ovd = {o["event"]["id"]: o for o in ov}
     check(f"W0: overview {ovd['a']['status']} {ovd['a']['next_at']}", ovd["a"]["status"] == "upcoming" and ovd["a"]["next_at"] == iso(W0 + WEEK)
           and ovd["b"]["status"] == "active" and ovd["b"]["rotation"] and ovd["c"]["status"] == "upcoming" and not ovd["c"]["next_at"])
@@ -294,8 +317,7 @@ async def main():
     check(f"rotation resumes after manual end {a}", a == ["b"])
 
     # ================= 4. 畫面 (用現在的時間：輪換從兩週前開始) =================
-    import importlib
-    set_start((datetime.now(timezone.utc) - 2 * WEEK).astimezone(TW).strftime("%Y-%m-%d"))
+    set_start(rot_mod.week_start(datetime.now(timezone.utc) - 2 * WEEK).astimezone(TW).strftime("%Y-%m-%d"))   # 兩週前的週一
     await fresh_db()
     bot = commands.Bot(command_prefix="!", intents=discord.Intents.none())
     await bot.load_extension("Cogs.load-general.Admin-event")

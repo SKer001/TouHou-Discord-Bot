@@ -47,11 +47,14 @@ def week_start(now: datetime) -> datetime:
 
 
 def rotation_start() -> datetime | None:
-    """輪換從哪個週一開始 (Utils/config.EVENT_ROTATION_START 對齊到那週的週一)；沒填 = None"""
+    """輪換從哪個週一 00:00 (台灣時間) 開始 (Utils/config.EVENT_ROTATION_START)；沒填、不是週一 = None"""
     raw = _config.EVENT_ROTATION_START
     if not raw:
         return None
-    return week_start(datetime.strptime(raw, "%Y-%m-%d").replace(hour=12, tzinfo=TW))
+    day = datetime.strptime(raw, "%Y-%m-%d").replace(hour=12, tzinfo=TW)
+    if day.weekday() != 0:   # 設定檔那邊已經擋掉；直接改 config 的值 (測試) 也一樣當作沒填
+        return None
+    return week_start(day)
 
 
 def rotation_on(now: datetime) -> bool:
