@@ -65,6 +65,7 @@ Quest_DB_Manager.py    📜 活動任務：進度、領取、永久活動稱號 
 Notify_DB_Manager.py   🔔 主動通知 (DM)：玩家開關、已發送紀錄、「要發哪些通知」的判斷
 Ura_DB_Manager.py      🌀 裏世界的資料存取 (進行中的一局 ura_runs、倉庫、額外背包、紀錄、怪物圖鑑領獎 ura_bestiary_claims、出征鎖 gacha_cards.expedition)
 events.py              讀 Events/*.json，把進行中的活動跟 shrine_data 合併成當下規則 (game_rules)
+event_rotation.py      🗓️ 活動每週輪換：這一刻哪個活動在進行 (純計算，讀的寫的都問它)
 shrine_data.py         神社的遊戲資料：素材、料理配方、採集地點與事件、雜貨店價格、參拜客 (最愛、提示、台詞)
 title_data.py          🏷️ 玩家稱號 (純資料)：名稱、等級、說明、解鎖條件
 namecard_data.py       🖼️ 角色名片的名稱與說明 (純資料)

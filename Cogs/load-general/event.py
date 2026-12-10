@@ -116,10 +116,11 @@ class EventCog(commands.GroupCog, group_name="event", group_description="🎪 �
     @app_commands.command(name="info", description="🎪 查看目前的活動：限定地點、限定料理、限定客人")
     async def info(self, interaction: discord.Interaction):
         overview = await econ.get_events_overview()
-        overview.sort(key=lambda o: {"active": 0, "upcoming": 1, "ended": 2}[o["status"]])
+        order = {"active": 0, "paused": 1, "upcoming": 2, "ended": 3}
+        overview.sort(key=lambda o: (order.get(o["status"], 9), o.get("next_at") or ""))   # 🗓️ 輪換：快輪到的排前面
         recipes = game_rules(list(load_events().values()))["recipes"]
         view = ui.LayoutView()
-        view.add_item(build_event_container(overview, await get_all_items(), recipes))
+        view.add_item(build_event_container(overview, await get_all_items(), recipes, await econ.get_rotation_status()))
         await interaction.response.send_message(view=view, ephemeral=True)
 
     @app_commands.command(name="quest", description="📜 活動任務：看任務進度、領取賽錢與經驗值、拿活動稱號")

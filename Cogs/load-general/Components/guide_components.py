@@ -56,12 +56,15 @@ def chapters(book: dict) -> list[dict]:
 
 
 async def current_context() -> dict | None:
-    """開書時讀一次：進行中的活動 + 當下規則；讀不到就 None (書照樣能看，只是不寫現在的活動)"""
+    """開書時讀一次：進行中的活動 + 當下規則 + 🗓️ 每週輪換；讀不到就 None (書照樣能看，只是不寫現在的活動)"""
     try:
         econ = importlib.import_module("Database.Economy_DB_Manager")
         events = importlib.import_module("Database.events")
         active = [o["event"] for o in await econ.get_events_overview() if o["status"] == "active"]
-        return {"active": active, "rules": events.game_rules(active)}
+        rotation = await econ.get_rotation_status()
+        all_events = events.load_events()
+        rotation["names"] = {eid: f"{ev.get('emoji', '🎪')} {ev.get('name', eid)}" for eid, ev in all_events.items()}
+        return {"active": active, "rules": events.game_rules(active), "rotation": rotation}
     except Exception as e:
         print(f"⚠️ [Guide] 讀取進行中的活動失敗：{e!r}")
         return None

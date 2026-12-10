@@ -7,6 +7,9 @@
   - 持續天數 0～365，0 或留空 = 一直持續
   - 沒勾到、進行中的活動在新活動的開始時間結束；排好還沒開始的取消；勾到但本來就在進行中的只改結束時間
 /admin-event end 活動：進行中 ➔ 確認後結束並清活動道具；排好還沒開始 ➔ 取消排程
+🗓️ 每週輪換開始後 (2026-12-10 使用者定案，Database/event_rotation.py)：平常每週一自動換活動，這兩個指令留給特殊情況 (臨時延長、測試)
+  - start：手動開的活動優先；這週輪到的活動沒勾到 ➔ 暫停 (道具、任務照舊)，手動的結束後接回；勾到 ➔ 延長 (沿用這週那一輪任務)
+  - end 這週輪到的活動 ➔ 這週剩下的時間不開活動，下週一照輪換
 """
 from datetime import datetime, timedelta, timezone
 
@@ -25,7 +28,7 @@ TW = timezone(timedelta(hours=8))   # 開始時間一律用台灣時間輸入
 START_FORMATS = ("%Y-%m-%d %H:%M", "%Y/%m/%d %H:%M", "%Y-%m-%d", "%Y/%m/%d")
 START_FORMATS_NO_YEAR = ("%m-%d %H:%M", "%m/%d %H:%M", "%m-%d", "%m/%d")
 MAX_DAYS = 365
-PHASE_TEXT = {"running": "🟢 進行中", "scheduled": "⏳ 排好了還沒開始", "off": "⚫ 沒在進行"}
+PHASE_TEXT = {"running": "🟢 進行中", "scheduled": "⏳ 排好了還沒開始", "paused": "⏸️ 暫停中 (這週輪到的)", "off": "⚫ 沒在進行"}
 
 
 def parse_start(text: str | None, now: datetime) -> datetime | None:
@@ -80,10 +83,16 @@ def plan_lines(plan: list[dict], now: datetime) -> list[str]:
         name = f"{ev.get('emoji', '🎪')} **{ev.get('name', ev['id'])}**"
         end = f"{ts(p['ends_at'], 'f')} 結束" if p.get("ends_at") else "一直持續 (沒有結束時間)"
         if a == "start":
-            lines.append(f"🟢 開始：{name} — {_when(p['started_at'], now)}開始，{end}")
+            same = "\n-# 　這週輪到的活動：沿用這週那一輪任務 (進度、領取照舊)" if p.get("run") else ""
+            lines.append(f"🟢 開始：{name} — {_when(p['started_at'], now)}開始，{end}{same}")
         elif a == "extend":
             keep = "活動任務進度、玩家手上的活動道具都保留" + ("；到結束時間會清掉活動素材與活動料理" if p.get("ends_at") else "")
+            if p.get("rotation"):
+                keep = "這週輪到的活動改成手動：任務那一輪、玩家手上的活動道具都照舊；延長到下週的話，下週輪到的活動等它結束才開"
             lines.append(f"🔁 已經在進行中：{name} — 不重開，結束時間改成：{end}\n-# 　{keep}")
+        elif a == "pause":
+            lines.append(f"⏸️ 暫停：{name} (這週輪到的) — {_when(p['pause_at'], now)}起暫停，手動開的活動結束後接回"
+                         f"\n-# 　不清道具、任務進度照舊；手動的活動開到下週的話，這週就不會再接回")
         elif a == "end_now":
             cleared = f" (清了 `{p['cleared']}` 位玩家)" if "cleared" in p else ""
             lines.append(f"⚫ 結束：{name} — **馬上結束**，清掉所有玩家的活動素材與活動料理{cleared}")
@@ -93,8 +102,8 @@ def plan_lines(plan: list[dict], now: datetime) -> list[str]:
             lines.append(f"✖️ 取消排程：{name} (還沒開始，沒有活動道具要清)")
         close = pool_close_text(ev, staying)   # 這個活動開的卡池 (紅霧異變 ➔ 紅魔鄉卡池、活動自己的限定卡池)
         if close:
-            if a in ("end_now", "end_at", "cancel"):
-                closing.append(f"⚠️ {ev.get('name', ev['id'])}結束後，{close}")
+            if a in ("end_now", "end_at", "cancel", "pause"):
+                closing.append(f"⚠️ {ev.get('name', ev['id'])}{'暫停' if a == 'pause' else '結束'}後，{close}")
             elif p.get("ends_at"):   # 開始 / 延長但有結束時間 ➔ 到時候一樣會關
                 closing.append(f"⚠️ {ev.get('name', ev['id'])} {ts(p['ends_at'], 'f')} 結束後，{close}")
     return lines + closing
@@ -102,9 +111,10 @@ def plan_lines(plan: list[dict], now: datetime) -> list[str]:
 
 class EventStartView(ui.LayoutView):
     """/admin-event start 的畫面：勾活動 ➔ 預覽 ➔ 確認"""
-    def __init__(self, admin_id: int, start: datetime | None, days: int | None, events: dict, phases: dict):
+    def __init__(self, admin_id: int, start: datetime | None, days: int | None, events: dict, phases: dict,
+                 rotation_on: bool = False):
         super().__init__(timeout=300)
-        self.admin_id, self.start, self.days = admin_id, start, days
+        self.admin_id, self.start, self.days, self.rotation_on = admin_id, start, days, rotation_on
         self.events, self.phases = events, phases
         self.selected: list[str] = []
         self.plan: list[dict] = []
@@ -115,7 +125,10 @@ class EventStartView(ui.LayoutView):
         dur = f"{self.days} 天" if self.days else "一直持續 (沒有結束時間)"
         return (f"## 🎪 開始活動\n"
                 f"🕒 開始：{_when(self.start, now)} · ⏳ 持續：{dur}\n"
-                f"-# 勾要開的活動 (可以多選)；沒勾到、進行中的活動會在開始時間結束。下面會先列出會發生什麼，按「✅ 確認開始」才執行")
+                + ("-# 🗓️ 平常每週一自動輪換，這裡是特殊情況用 (臨時延長、測試)。勾要開的活動；這週輪到的活動沒勾到會暫停"
+                   "，手動的結束後接回；其他沒勾到、手動開著的活動會在開始時間結束。下面會先列出會發生什麼，按「✅ 確認開始」才執行"
+                   if self.rotation_on else
+                   "-# 勾要開的活動 (可以多選)；沒勾到、進行中的活動會在開始時間結束。下面會先列出會發生什麼，按「✅ 確認開始」才執行"))
 
     def build(self):
         now = datetime.now(timezone.utc)
@@ -176,7 +189,8 @@ class EventStartView(ui.LayoutView):
 
 
 class EndEventConfirm(ui.LayoutView):
-    def __init__(self, admin_id: int, event: dict, phase: str = "running", still_open: set | None = None):
+    def __init__(self, admin_id: int, event: dict, phase: str = "running", still_open: set | None = None,
+                 rotation_event: bool = False):
         super().__init__(timeout=60)
         self.admin_id, self.event, self.phase = admin_id, event, phase
         self.done = False
@@ -186,6 +200,8 @@ class EndEventConfirm(ui.LayoutView):
         else:
             text = (f"⚠️ 確定要結束 **{event['emoji']} {event['name']}** 嗎？\n"
                     "所有玩家神社倉庫裡的活動素材與活動料理都會被清除，活動客人也會離開。")
+            if rotation_event:   # 🗓️ 這週輪到的活動
+                text += "\n🗓️ 它是這週輪到的活動：這週剩下的時間不會再開活動，下週一照輪換。"
         close = pool_close_text(event, still_open)   # still_open = 別的進行中活動也開的卡池 (不會關)
         if close:
             text += f"\n{close}。"
@@ -234,7 +250,7 @@ class EventAdmin(commands.GroupCog, group_name="admin-event", group_description=
         return [app_commands.Choice(name=f"{e['emoji']} {e['name']} ({k})"[:100], value=k)
                 for k, e in load_events().items() if current.lower() in f"{k} {e['name']}".lower()][:25]
 
-    @app_commands.command(name="start", description="【開發者專用】開始活動：勾一個或多個活動，可以排開始時間 (沒勾到的進行中活動會在開始時間結束)")
+    @app_commands.command(name="start", description="【開發者專用】開始活動 (每週輪換後是特殊情況用)：勾一個或多個活動，可以排開始時間")
     @app_commands.describe(start="開始時間，台灣時間 (例 2026-11-25 20:00 或 11-25 20:00；留空 = 現在)",
                            days="持續天數 (0 或留空 = 一直持續，不會自動結束)")
     async def start(self, interaction: discord.Interaction, start: str | None = None,
@@ -255,7 +271,8 @@ class EventAdmin(commands.GroupCog, group_name="admin-event", group_description=
             await send_notice(interaction, "❌ Events/ 裡沒有任何活動檔。")
             return
         phases = {eid: await econ.get_event_phase(eid, now) for eid in events}
-        view = EventStartView(interaction.user.id, start_at, days or None, events, phases)
+        rotation = await econ.get_rotation_status(now)
+        view = EventStartView(interaction.user.id, start_at, days or None, events, phases, rotation["on"])
         await interaction.response.send_message(view=view, ephemeral=True)
 
     @app_commands.command(name="end", description="【開發者專用】結束活動並清空所有玩家的活動道具 (還沒開始的 = 取消排程)")
@@ -274,7 +291,9 @@ class EventAdmin(commands.GroupCog, group_name="admin-event", group_description=
             return
         rules = await econ.get_rules()   # 別的進行中活動也開同一個卡池 ➔ 那個卡池不會跟著關
         still_open = {k for k, p in rules["gacha_event_pools"].items() if any(e != event for e in p["events"])}
-        await interaction.response.send_message(view=EndEventConfirm(interaction.user.id, ev, phase, still_open), ephemeral=True)
+        rotation = await econ.get_rotation_status()
+        view = EndEventConfirm(interaction.user.id, ev, phase, still_open, rotation["on"] and rotation["event"] == event)
+        await interaction.response.send_message(view=view, ephemeral=True)
 
 
 async def setup(bot: commands.Bot):

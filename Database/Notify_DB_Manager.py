@@ -291,6 +291,9 @@ def check_events(previous: dict, overview: list[dict]) -> tuple[list[tuple[str, 
     活動狀態變化 (overview = econ.get_events_overview)：previous = {活動 id: "status|started_at"}
     - 第一次看到的活動只記錄、不通知 (系統剛上線時不會把進行中的活動當成新活動)
     - 不是進行中 ➔ 進行中：event_start；進行中 ➔ 已結束：event_end
+    - 🗓️ 每週輪換 (2026-12-10)：輪換出去的活動是 upcoming (還會再輪到) 也算結束；暫停 (paused，手動的活動進行中) ➔ 接回
+      都不通知；同一個活動接著下一週 (active ➔ active，只是開始時間換了) 不通知
+    - key：開始 = 這次的「活動 id:開始時間」；結束 = 上次記錄的那一次 (輪換出去之後已經沒有開始時間)
     回傳 ([(kind, event, key)], 新狀態)
     """
     changes, state = [], {}
@@ -301,12 +304,11 @@ def check_events(previous: dict, overview: list[dict]) -> tuple[list[tuple[str, 
         prev = previous.get(ev["id"])
         if prev is None:
             continue
-        prev_status = prev.split("|", 1)[0]
-        key = f"{ev['id']}:{o.get('started_at') or 'auto'}"
-        if o["status"] == "active" and prev_status != "active":
-            changes.append(("event_start", ev, key))
-        elif o["status"] == "ended" and prev_status == "active":
-            changes.append(("event_end", ev, key))
+        prev_status, prev_started = (prev.split("|", 1) + ["auto"])[:2]
+        if o["status"] == "active" and prev_status not in ("active", "paused"):
+            changes.append(("event_start", ev, f"{ev['id']}:{o.get('started_at') or 'auto'}"))
+        elif o["status"] in ("ended", "upcoming") and prev_status in ("active", "paused"):
+            changes.append(("event_end", ev, f"{ev['id']}:{prev_started}"))
     return changes, state
 
 

@@ -4,6 +4,7 @@
 - 任務定義在活動檔 Events/<id>.json 的 "quests" / "quest_titles" (格式見 Events/README.md)
 - 計數：各動作的交易裡呼叫 User_DB_Manager.add_quest_stats (只在活動進行中記)，存在 event_quest_stats
 - 一輪 (run) = 「活動 id:這次開始時間」(User_DB_Manager.event_run_id)：同一個活動重開 ➔ 新的一輪，進度、領取都重新算
+  🗓️ 每週輪換開始後 (Database/event_rotation.py)：一輪 = 「活動 id:那個週一」，每週一是新的一輪 (下週還是同一個活動也一樣)
 - 領取紀錄 event_quest_claims (主鍵 user_id + run + quest_id，不會重複領)；活動結束後沒領的就沒了
 - 活動稱號：這個活動「所有輪加總」領過的不同任務數 >= min_quests ➔ 寫進 earned_titles (永久，活動結束也保留)
 - 這裡不 import discord，畫面在 Cogs/load-general/Components/quest_components.py
@@ -113,7 +114,7 @@ async def get_quest_board(user_id: int, now: datetime | None = None) -> list[dic
                 await _grant_titles(db, user_id, ev, claimed_all, now)
                 earned = await _earned(db, user_id)
                 board.append({
-                    "event": ev, "run": info["run"], "ends_at": info["ends_at"], "quests": quests,
+                    "event": ev, "run": info["run"], "ends_at": info["ends_at"], "rotation": info.get("rotation", False), "quests": quests,
                     "done": sum(1 for q in quests if q["done"]), "claimed": sum(1 for q in quests if q["claimed"]),
                     "total": len(quests), "claimed_all_runs": claimed_all,
                     "titles": [{**t, "earned": t["id"] in earned} for t in event_titles(ev)],

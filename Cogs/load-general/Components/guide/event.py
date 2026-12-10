@@ -3,11 +3,36 @@
 格式見 Components/guide_components.py；數字從活動檔讀，開畫面時才算
 0.37.005：不寫死某個活動當例子，只列開書時**進行中**的活動 (ctx = guide_components.current_context())；
 沒有活動或讀不到 (ctx None) 時只寫通用說明
+1.04.002：🗓️ 每週輪換 (ctx["rotation"] = econ.get_rotation_status + names)；輪換還沒開始、也沒排日期時照舊不提
 """
 
 
 def _active(ctx: dict | None) -> list[dict]:
     return list((ctx or {}).get("active") or [])
+
+
+def _rotation(ctx: dict | None) -> dict | None:
+    """有開輪換、或排好了開始日期 ➔ 輪換狀態；不然 None"""
+    rot = (ctx or {}).get("rotation")
+    return rot if rot and rot.get("start") else None
+
+
+def _rotation_lines(rot: dict) -> list[str]:
+    names = rot.get("names") or {}
+    order = " ➔ ".join(names.get(e, e) for e in rot.get("order") or [])
+    lines = ["", "### 🗓️ 每週輪換"]
+    if not rot["on"]:
+        lines.append(f"從 <t:{int(rot['start'].timestamp())}:f> 起，活動改成每週一換一個。")
+    lines += [
+        "- **台灣時間每週一 00:00 開始，下週一 00:00 結束**，一次只有一個活動，機器人會自己換",
+        "- 照代數輪流" + (f"：{order}，最後一個跑完回到第一個" if order else "，最後一個跑完回到第一個"),
+        "- 新活動公開後，從下一個週一開始排進去",
+        "- 活動卡池跟著活動輪：輪到那個活動的那週才抽得到，保底和抽數會一直累積",
+    ]
+    if rot["on"] and rot.get("next"):
+        when, eid = rot["next"][0]
+        lines.append(f"-# 下一個：{names.get(eid, eid)} (<t:{int(when.timestamp())}:f> 開始)")
+    return lines
 
 
 def _about(ctx: dict | None = None) -> str:
@@ -43,12 +68,19 @@ def _about(ctx: dict | None = None) -> str:
             lines.append(f"- {ev.get('emoji', '')} **{ev.get('name', ev.get('id'))}**：" + "、".join(parts))
     elif ctx is not None:
         lines += ["", "-# 現在沒有進行中的活動；之後排好的活動也會列在 `/event info`"]
+    rot = _rotation(ctx)
+    if rot:
+        lines += _rotation_lines(rot)
     lines += [
         "",
         "### ⚠️ 活動結束時",
         "- 活動素材、活動料理會從所有人的神社倉庫**清空**，記得在結束前用掉",
         "- 還沒領的活動任務獎勵也會跟著消失",
         "- 已經拿到的**活動稱號**、裏世界帶回來的**活動寶物**都會留著",
+    ]
+    if rot:
+        lines.append("- 下一週還是同一個活動的話 (例如只有一個活動時)，道具**不會**清掉，只有任務換新的一輪")
+    lines += [
         "",
         "用 `/event info` 看現在有哪些活動、各自的限定內容和結束時間。",
     ]
@@ -69,7 +101,7 @@ def _quests(ctx: dict | None = None) -> str:
         "### 🎁 領取",
         "- 每個任務右邊有一顆按鈕：「🎁 領取」= 完成了可以領、「✅ 已領取」、「未完成」",
         "- 只有活動進行中才能領，**活動結束後沒領的就沒了**",
-        "- 活動快結束還有完成沒領的任務時，機器人會私訊提醒你一次 (可以在 `/notify` 關掉)",
+        "- 活動 (或這一輪任務) 快結束、還有完成沒領的任務時，機器人會私訊提醒你一次 (可以在 `/notify` 關掉)",
         "",
         "### 🏷️ 活動稱號",
         "領取的任務數量達到門檻，就會**永久**拿到那個活動的稱號，活動結束也不會消失，在 `/profile` 的稱號分組「🎪 活動」裡換上。",
@@ -79,10 +111,17 @@ def _quests(ctx: dict | None = None) -> str:
         if titles:
             text = "、".join(f"{t['min_quests']} 項 [{t['rarity']}]「{t['name']}」" for t in titles)
             lines.append(f"-# {ev.get('emoji', '')} {ev['name']}：領 {text}")
-    lines += [
-        "",
-        "-# 同一個活動之後再開一次時，任務進度和領取紀錄會重新算；稱號門檻算的是所有次加起來領過幾種不同的任務。",
-    ]
+    if _rotation(ctx):
+        lines += [
+            "",
+            "-# 🗓️ 每週一是新的一輪：任務進度和領取紀錄歸零，獎勵可以再領一次 (下週還是同一個活動也一樣)；"
+            "稱號門檻算的是所有週加起來領過幾種不同的任務。",
+        ]
+    else:
+        lines += [
+            "",
+            "-# 同一個活動之後再開一次時，任務進度和領取紀錄會重新算；稱號門檻算的是所有次加起來領過幾種不同的任務。",
+        ]
     return "\n".join(lines)
 
 

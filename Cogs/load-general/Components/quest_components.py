@@ -66,7 +66,9 @@ def build_quest_container(board: dict, quests: list[dict], buttons: dict, items:
     for t in board.get("titles", []):
         state = "🏅 已獲得" if t["earned"] else f"`{min(board['claimed_all_runs'], t['min'])} / {t['min']}`"
         lines.append(f"🏷️ **[{t['rarity']}] {t['name']}**　領取 {t['min']} 項任務　{state}")
-    if board.get("ends_at"):
+    if board.get("ends_at") and board.get("rotation"):   # 🗓️ 每週輪換：下週就算還是同一個活動，任務也會重算
+        lines.append(f"⏳ 這一輪任務 {_ts(board['ends_at'])} 結束 (每週一換新的一輪)，沒領的獎勵會一起消失")
+    elif board.get("ends_at"):
         lines.append(f"⏳ 活動 {_ts(board['ends_at'])} 結束，沒領的獎勵會一起消失")
     else:
         lines.append("⏳ 活動測試中，沒有結束時間")

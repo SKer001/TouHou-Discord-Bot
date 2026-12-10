@@ -379,39 +379,41 @@ async def get_player_stats(user_id: int) -> dict:
 # 🎪 活動任務的計數 (領取、畫面在 Database/Quest_DB_Manager.py)
 #    只在活動「進行中」時記；一輪 (run) = 「活動 id:這次開始時間」(auto_start 沒有紀錄 = 「活動 id:auto」)，
 #    同一個活動之後重開 (admin_start_event) 開始時間不同 ➔ 新的一輪，進度從 0 開始
+#    🗓️ 每週輪換開始後：一輪 = 「活動 id:那個週一」，每週是新的一輪 (Database/event_rotation.py)
 # ---------------------------------------------------------
 EVENT_POOL_PREFIX = "event_"   # 活動限定卡池的 pool key = event_<活動 id> (Database/events.game_rules)
 
 
 def event_run_id(event_id: str, started_at: str | None) -> str:
-    return f"{event_id}:{started_at or 'auto'}"
+    from Database.event_rotation import event_run_id as run_id
+    return run_id(event_id, started_at)
 
 
 async def _event_runs(db, now: datetime | None = None) -> dict:
     """
-    (在呼叫端的連線裡，唯讀) 進行中、而且有任務的活動 ➔ {活動 id: {"run", "event", "started_at", "ends_at"}}
-    判斷跟 Economy_DB_Manager._active_events 一樣 (沒有紀錄 + auto_start = 進行中；過了 ends_at = 已結束)，
-    但這裡不會去結束活動 (那個留給 _active_events)
+    (在呼叫端的連線裡，唯讀) 進行中、而且有任務的活動 ➔ {活動 id: {"run", "event", "started_at", "ends_at", "rotation" (每週輪換中)}}
+    判斷跟 Economy_DB_Manager._active_events 一樣 (都問 Database/event_rotation.resolve)，
+    但這裡不會去結束活動、不會寫輪換狀態 (那個留給 _active_events)
     """
     from Database.events import load_events   # events 只讀 Events/*.json + shrine_data，不會循環匯入
+    from Database.event_rotation import META_KEY, resolve
     now = now or datetime.now(timezone.utc)
-    runs = {}
-    for eid, ev in load_events().items():
-        if not ev.get("quests"):
-            continue
-        async with db.execute("SELECT value FROM economy_meta WHERE key = ?", (f"event:{eid}",)) as cursor:
-            row = await cursor.fetchone()
-        st = json.loads(row["value"]) if row and row["value"] else None
-        if st is None:
-            if not ev.get("auto_start"):
+    events = load_events()
+    states, rot = {}, None
+    async with db.execute("SELECT key, value FROM economy_meta WHERE key LIKE 'event:%' OR key = ?", (META_KEY,)) as cursor:
+        for row in await cursor.fetchall():
+            if not row["value"]:
                 continue
-            st = {}
-        elif st.get("status") != "active" or (st.get("ends_at") and now >= datetime.fromisoformat(st["ends_at"])):
-            continue
-        elif st.get("started_at") and now < datetime.fromisoformat(st["started_at"]):   # ⏳ 排好了還沒到開始時間
-            continue
-        runs[eid] = {"run": event_run_id(eid, st.get("started_at")), "event": ev,
-                     "started_at": st.get("started_at"), "ends_at": st.get("ends_at")}
+            if row["key"] == META_KEY:
+                rot = json.loads(row["value"])
+            else:
+                states[row["key"].split(":", 1)[1]] = json.loads(row["value"])
+    res = resolve(events, {eid: states.get(eid) for eid in events}, rot, now)
+    runs = {}
+    for eid, info in res["events"].items():
+        if info["phase"] == "running" and events[eid].get("quests"):
+            runs[eid] = {"run": info["run"], "event": events[eid], "started_at": info["started_at"], "ends_at": info["ends_at"],
+                         "rotation": info["source"] == "rotation"}
     return runs
 
 

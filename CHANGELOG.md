@@ -15,6 +15,17 @@
 
 ---
 
+## 1.04.002 — 2026-12-10：🗓️ 活動每週輪換 (還沒開；等妖妖夢 + 春雪一起上線) (筆電，玩法 session)
+- 使用者 2026-12-10 定案 (統整問了 9 題，「都照建議」)：台灣時間每週一 00:00 開始、下週一 00:00 結束，一次一個活動，照代數輪 (紅霧 ➔ 春雪 ➔ …，最後回到紅霧)；新活動公開後從下一個週一加入；每週是新的一輪任務 (獎勵可以再領)，稱號跨週累積；下週還是同一個活動不清道具；卡池跟著輪、保底照舊累積；春雪改 7 天。
+- 新的 `Database/event_rotation.py`：「這一刻誰在進行」的唯一算法 (純計算)。寫的 (`event_state._settle` / `_active_events`) 跟讀的 (`users/core._event_runs`、任務、通知、畫面) 都問 `resolve()`，測試逐一檢查兩邊一樣。
+- **開關**：`Utils/config.EVENT_ROTATION_START_DEFAULT` (`.env` 的 `EVENT_ROTATION_START` 可蓋過) = 輪換從哪個週一開始；**現在是 None = 照舊** (紅霧 `auto_start` 一直進行，跟 online 一樣)。上線那次填下一個週一：上線那週紅霧照舊 (那一輪 `th06_scarlet_mist:auto`、已領的照舊不能再領、週日會提醒沒領的)，週一換春雪。
+- **資料只加不改**：輪換狀態只存 `economy_meta` 的 `event_rotation` (新 key)，不寫 `event:<id>` ➔ 本機用雲端資料跑 main、再交回舊版 online，紅霧照舊不會被結束、道具不會被清。手動紀錄可以多一個 `run` 欄位 (舊版不認得也沒關係)。
+- `/admin-event` 留給特殊情況、手動優先：沒勾到「這週輪到的活動」➔ ⏸️ 暫停 (道具、任務照舊，手動的結束後同一週接回同一輪)；勾到 ➔ 延長 (沿用這週那一輪；延長到下週的話下週的活動等它結束才開)；`end` 這週輪到的 ➔ 這週不再開，下週一照輪換。活動檔可以寫 `"rotation": false` 不排進輪換。
+- 畫面：`/event info` 輪換說明、「⏳ MM/DD 輪到」、「⏸️ 暫停中」；`/event quest`「這一輪任務 X 結束 (每週一換新的一輪)」；教學書 🎪 活動補「🗓️ 每週輪換」(輪換沒排日期時不顯示)；`/admin-event start` 說明改了 (要同步指令)。
+- 通知：輪換出去的活動也發「活動結束」(key 用上一輪)；暫停 / 接回、同一個活動接著下一週不發。快結束提醒照舊 (每一輪一次 = 每週日)，沒改。
+- 兩個活動檔 `duration_days` 改 7。文件：`docs/gameplay/cogs.md`、`Events/README.md`、`docs/gameplay/ura.md`、`docs/dev/database.md`、`docs/dev/structure.md`、`docs/dev/new-characters.md`、`TODO.md`。
+- 測試：新的 `tests/test_event_rotation.py` (93 項：週一邊界、只有紅霧、紅霧 ➔ 春雪、週中公開新活動、停機好幾週、手動暫停 / 延長 / 停掉、舊版程式讀同一份資料、通知、提醒、卡池、裏世界、畫面、教學書)；`tests/run_all.py` 讓其他測試照「輪換前」的規則跑。
+
 ## 1.04.001 — 2026-12-10：拿掉 /admin-event start 的「其他進行中的活動照舊」、開活動方式改成待定 (筆電，玩法 session)
 - 使用者 2026-12-10 把開活動的方式改成「每週一換一個活動，照代數輪」(設計中)，1.04.000 加的 `keep_others` 選項先不要 ➔ 拿掉 (`Admin-event.py`、`event_state.plan_event_schedule`、`test_event_schedule` 回到 1.03.005 的樣子)。這個 commit 推的時候更正才送到，所以 1.04.000 已經在 main 上；不改寫歷史，用這個版本拿掉。
 - 文件 (`new-characters.md`、`cogs.md`、`Events/README.md`、`TODO.md`)：開活動的方式寫「待定 (使用者 2026-12-10 改成每週輪換，設計中)」。`duration_days` 照 14、活動不開。

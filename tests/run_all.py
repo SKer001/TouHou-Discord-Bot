@@ -26,6 +26,7 @@ def db_hashes() -> dict:
 def main() -> int:
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     env.setdefault("SHOW_UNRELEASED", "1")   # 🙈 測試預設看得到未公開卡池 (沒開的樣子由 test_unreleased.py 另開子行程檢查)
+    env.setdefault("EVENT_ROTATION_START", "off")   # 🗓️ 一般測試照「輪換前」的規則 (紅霧 auto_start 一直進行)；輪換由 test_event_rotation.py 自己開
     before = db_hashes()
     total_pass = total_fail = 0
     broken = []

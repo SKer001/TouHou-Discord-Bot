@@ -316,10 +316,26 @@ def build_shop_container(prices: dict, items: dict, inventory: dict, money: int,
 # =========================================================
 # 🎪 活動
 # =========================================================
-def build_event_container(overview: list[dict], items: dict, recipes: dict) -> ui.Container:
+def rotation_line(rotation: dict | None, names: dict) -> str | None:
+    """🗓️ 每週輪換的一句說明 (rotation = econ.get_rotation_status；names = {活動 id: 「emoji 名字」})；沒開輪換、也沒排日期 ➔ None"""
+    if not rotation or not rotation.get("start"):
+        return None
+    if not rotation["on"]:
+        return f"🗓️ {ts(rotation['start'], 'f')} 起，活動改成**每週一 00:00 (台灣時間) 換一個**，照代數輪流"
+    nxt = rotation["next"][0] if rotation.get("next") else None
+    text = "🗓️ 活動**每週一 00:00 (台灣時間) 換一個**，照代數輪流"
+    if nxt:
+        text += f"；下一個：{names.get(nxt[1], nxt[1])} ({ts(nxt[0], 'f')} 開始)"
+    return text
+
+
+def build_event_container(overview: list[dict], items: dict, recipes: dict, rotation: dict | None = None) -> ui.Container:
     container = ui.Container(accent_color=discord.Color.red())
-    container.add_item(ui.TextDisplay("## 🎪 活動一覽"))
-    status_text = {"active": "🟢 進行中", "upcoming": "⏳ 尚未開始", "ended": "⚫ 已結束"}
+    names = {o["event"]["id"]: f"{o['event'].get('emoji', '🎪')} {o['event'].get('name', o['event']['id'])}" for o in overview}
+    head = rotation_line(rotation, names)
+    title = "## 🎪 活動一覽" + (f"\n-# {head}" if head else "")
+    container.add_item(ui.TextDisplay(title))
+    status_text = {"active": "🟢 進行中", "paused": "⏸️ 暫停中", "upcoming": "⏳ 尚未開始", "ended": "⚫ 已結束"}
     if not overview:
         container.add_item(ui.TextDisplay("目前沒有活動。"))
     for o in overview:
@@ -327,6 +343,10 @@ def build_event_container(overview: list[dict], items: dict, recipes: dict) -> u
         when = ""
         if o["status"] == "active":
             when = f"　{ts(_iso(o['ends_at']))}結束" if o.get("ends_at") else "　（沒有結束時間）"
+        elif o["status"] == "paused":   # 🗓️ 這週輪到、手動開的活動進行中
+            when = "　（手動開的活動結束後接回）"
+        elif o.get("next_at"):   # 🗓️ 輪換還沒輪到
+            when = f"　{ts(_iso(o['next_at']), 'f')}輪到"
         elif o.get("scheduled") and o.get("started_at"):   # ⏳ 管理員排好了開始時間 (/admin-event start)
             when = f"　{ts(_iso(o['started_at']), 'f')}開始" + (f"，{ts(_iso(o['ends_at']), 'f')}結束" if o.get("ends_at") else "")
         lines = [f"### {ev['emoji']} {ev['name']}　{status_text[o['status']]}{when}",

@@ -4,7 +4,7 @@
     "emoji": "🔴",
     "series": "TH06 東方紅魔鄉",
     "description": "紅色的霧籠罩了幻想鄉，湖畔的洋館裡飄出陣陣西式料理的香味。趁著異變，紅魔館的廚房意外地對外開放了——女僕長說「只是食材買太多」。",
-    "duration_days": 14,
+    "duration_days": 7,
     "auto_start": true,
     "order_event_chance": 0.5,
     "event_dish_bonus": 1.2,
