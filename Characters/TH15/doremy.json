@@ -1,0 +1,62 @@
+{
+    "id": "doremy",
+    "name": "哆來咪·蘇伊特",
+    "emoji": "💭",
+    "category": "th15",
+    "profile": {
+        "title": "夢之支配者",
+        "species": "貘（夢貘，妖怪）",
+        "ability": "食夢、造夢程度的能力",
+        "description": "支配夢的世界的貘，能吃掉夢、也能創造夢。說話客客氣氣、立場難捉摸，其實一直對自機很友善，還會好心提醒；受稀神探女之託，在夢裡重現了月之都。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th15-e3898f38-46ba-6e5f",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "夢之支配者",
+            "SSR": "使人做夢的妖怪",
+            "UR": "食夢造夢的夢貘"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 104,
+        "atk": 17.5,
+        "def": 12.6
+    },
+    "special_powers": {
+        "id": "doremy_SP",
+        "name": "夢符「Dream Catcher」",
+        "levels": {
+            "SR": {
+                "id": "doremy_SP_I",
+                "name": "Easy・初陣・夢符「Dream Catcher」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 6,
+                "desc": "常識度 +30；敵人全體各有 25% 機率 💤 睡著 1 回合（跳過行動，被打就醒；BOSS 無效）"
+            },
+            "SSR": {
+                "id": "doremy_SP_II",
+                "name": "Lunatic・瘋狂・夢符「Dream Catcher」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 6,
+                "desc": "常識度 +40；敵人全體各有 30% 機率 💤 睡著 1 回合（跳過行動，被打就醒；BOSS 無效）"
+            },
+            "UR": {
+                "id": "doremy_SP_III",
+                "name": "Phantasm・幻象・夢符「Dream Catcher」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 6,
+                "desc": "常識度 +50；敵人全體各有 35% 機率 💤 睡著 1 回合（跳過行動，被打就醒；BOSS 無效）"
+            }
+        }
+    }
+}

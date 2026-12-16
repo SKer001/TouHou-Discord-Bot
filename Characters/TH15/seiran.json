@@ -1,0 +1,62 @@
+{
+    "id": "seiran",
+    "name": "清蘭",
+    "emoji": "🔫",
+    "category": "th15",
+    "profile": {
+        "title": "淺蔥色的Eagle Rabbit",
+        "species": "月兔",
+        "ability": "從異次元發射子彈程度的能力",
+        "description": "月之都 Eagle Rabbit 部隊的月兔，負責潛伏滲透，是名副其實的砲灰。充滿元氣但有點少根筋，跟靈夢聊天時不小心說出了湖上秘密基地的位置；後來留在地上，跟鈴瑚各開一家糰子店互搶生意。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th15-89f7c9db-5f6d-2ce6",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "淺蔥色的鷹兔",
+            "SR": "超愛地上的月兔",
+            "SSR": "異次元的月狂之槍"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 88,
+        "atk": 23.5,
+        "def": 9.6
+    },
+    "special_powers": {
+        "id": "seiran_SP",
+        "name": "銃符「Lunatic Gun」",
+        "levels": {
+            "R": {
+                "id": "seiran_SP_I",
+                "name": "Easy・初陣・銃符「Lunatic Gun」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 1.8 的傷害，無視敵人 50% 的 DEF；🐰 月兔偵察隊：清蘭、鈴瑚都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            },
+            "SR": {
+                "id": "seiran_SP_II",
+                "name": "Lunatic・瘋狂・銃符「Lunatic Gun」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.1 的傷害，無視敵人 50% 的 DEF；🐰 月兔偵察隊：清蘭、鈴瑚都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "seiran_SP_III",
+                "name": "Phantasm・幻象・銃符「Lunatic Gun」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.4 的傷害，無視敵人 50% 的 DEF；🐰 月兔偵察隊：清蘭、鈴瑚都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            }
+        }
+    }
+}

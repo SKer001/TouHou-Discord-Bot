@@ -1,0 +1,62 @@
+{
+    "id": "sagume",
+    "name": "稀神探女",
+    "emoji": "🪶",
+    "category": "th15",
+    "profile": {
+        "title": "招來口舌之禍的女神",
+        "species": "月人（月之民）",
+        "ability": "從口中說出便可使事態逆轉程度的能力",
+        "description": "月之都的高官，事情只要說出口就會往反方向發展，所以平常沉默寡言、用詞非常謹慎。ZUN 說她是最像月之民的月之民，傲慢又排斥地上；擬定了月之都的遷都計畫，被打敗後改把希望賭在自機身上。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th15-2fe57242-554a-9712",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "招來口舌之禍的女神",
+            "SSR": "沉默寡言的月之民",
+            "UR": "逆轉事態的孤翼白鷺"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 96,
+        "atk": 19.5,
+        "def": 12.4
+    },
+    "special_powers": {
+        "id": "sagume_SP",
+        "name": "「孤翼的白鷺」",
+        "levels": {
+            "SR": {
+                "id": "sagume_SP_I",
+                "name": "Easy・初陣・「孤翼的白鷺」",
+                "type": "buff",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +20；全隊 🔃 逆轉 2 回合（受到的傷害 −15%，被打時把減傷後受到的傷害再反彈同樣比例回去）"
+            },
+            "SSR": {
+                "id": "sagume_SP_II",
+                "name": "Lunatic・瘋狂・「孤翼的白鷺」",
+                "type": "buff",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +30；全隊 🔃 逆轉 2 回合（受到的傷害 −20%，被打時把減傷後受到的傷害再反彈同樣比例回去）"
+            },
+            "UR": {
+                "id": "sagume_SP_III",
+                "name": "Phantasm・幻象・「孤翼的白鷺」",
+                "type": "buff",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +40；全隊 🔃 逆轉 2 回合（受到的傷害 −25%，被打時把減傷後受到的傷害再反彈同樣比例回去）"
+            }
+        }
+    }
+}

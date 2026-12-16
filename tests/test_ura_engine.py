@@ -24,7 +24,7 @@ def new(team=(("marisa", "SR"), ("meiling", "SR"), ("daiyousei", "SR")), bag=Non
     return R.new_run(seed, [card(c, r, i=i) for i, (c, r) in enumerate(team)], bag or {}, 0, rng or random.Random(5))
 
 # ---------------- 資料 ----------------
-check("96 characters", len(chars) == 96 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
+check("105 characters", len(chars) == 105 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
 # 🌸 TH07 妖妖夢 (2026-11-24)：11 位，職業 攻擊 3 / 守護 2 / 輔助 2 / 斥候 2 / 嚮導 2；base_stats 在職業數值 ±10% 內
 CLASS_BASE = {"atk": (80, 30, 8), "guard": (140, 15, 20), "sup": (100, 18, 12), "scout": (90, 22, 10), "guide": (100, 18, 12)}
 th07 = {c: chars[c] for c in {"lily_white", "letty", "chen", "alice_th07", "lunasa", "merlin", "lyrica", "youmu", "yuyuko", "ran", "yukari"}}

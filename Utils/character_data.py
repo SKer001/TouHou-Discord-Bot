@@ -31,6 +31,7 @@ CATEGORY_INFO = {
     "TH12": ("🛸 東方星蓮船 (TH12)", "Undefined Fantastic Object"),
     "TH13": ("🏛️ 東方神靈廟 (TH13)", "Ten Desires"),
     "TH14": ("🏯 東方輝針城 (TH14)", "Double Dealing Character"),
+    "TH15": ("🌏 東方紺珠傳 (TH15)", "Legacy of Lunatic Kingdom"),
 }
 
 REQUIRED_KEYS = ("id", "name", "emoji", "category", "profile", "gacha", "base_stats", "special_powers")

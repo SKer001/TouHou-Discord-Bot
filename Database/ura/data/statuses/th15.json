@@ -1,0 +1,9 @@
+{
+    "_說明": "🌏 TH15 東方紺珠傳 (+ TH15.5) 符卡用到的新狀態；格式同 statuses.json (phrase = 符卡說明裡的作用，{v} = 那一檔的數字)",
+    "dango_power": {"name": "糰子之力", "emoji": "🍡", "good": true, "duration": "battle", "default": 1, "max_stacks": 3, "group": "spell", "mods": {"atk_pct": "value"}, "phrase": "這場戰鬥 ATK +{v}，最多疊 3 層", "desc": "這場戰鬥 ATK 提升，最多疊 3 層"},
+    "reversal": {"name": "逆轉", "emoji": "🔃", "good": true, "duration": "rounds", "default": 2, "max_stacks": 1, "mods": {"dmg_taken_pct": "-value"}, "on": {"on_hit": [{"do": "reflect_pct", "value": "value"}]}, "phrase": "受到的傷害 −{v}，被打時把減傷後受到的傷害再反彈同樣比例回去", "desc": "受到的傷害降低，被打時把一部分傷害反彈回去"},
+    "lunatic_torch": {"name": "狂氣火炬", "emoji": "🔦", "good": true, "duration": "rounds", "default": 3, "max_stacks": 1, "group": "spell", "mods": {"atk_pct": "value", "dmg_taken_pct": 0.1}, "phrase": "ATK +{v}，但受到的傷害 +10%", "desc": "ATK 大幅提升，但受到的傷害 +10%"},
+    "three_bodies": {"name": "三副身體", "emoji": "🪐", "good": true, "duration": "rounds", "default": 2, "max_stacks": 1, "mods": {"dmg_taken_pct": "-value"}, "phrase": "受到的傷害 −{v}", "desc": "受到的傷害降低"},
+    "spare_body": {"name": "備用的身體", "emoji": "♻️", "good": true, "duration": "battle", "default": 1, "max_stacks": 1, "on": {"on_down": [{"do": "revive", "hp_pct": "value"}]}, "phrase": "這場戰鬥倒下時以最大 HP 的 {v} 復活一次；一位角色一場戰鬥只能被救一次", "desc": "這場戰鬥倒下時換一副身體復活一次"},
+    "bad_luck": {"name": "不幸", "emoji": "🌧️", "good": false, "duration": "rounds", "default": 2, "max_stacks": 1, "mods": {"miss_pct": "value"}, "flags": ["cleanse"], "phrase": "普攻、單體招有 {v} 機率打空，全體招照樣打中", "desc": "普攻、單體招有機率打空 (全體招照樣打中)"}
+}

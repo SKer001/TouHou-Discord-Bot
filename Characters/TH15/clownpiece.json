@@ -1,0 +1,62 @@
+{
+    "id": "clownpiece",
+    "name": "克勞恩皮絲",
+    "emoji": "🗽",
+    "category": "th15",
+    "profile": {
+        "title": "地獄的妖精",
+        "species": "妖精（地獄的妖精）",
+        "ability": "使人發狂程度的能力",
+        "description": "赫卡提亞的部下、來自地獄的妖精，手上的火炬會讓人陷入瘋狂。個性活潑、愛惡作劇，自稱「あたい」；被純狐純化後到月面搗亂，之後被派到幻想鄉，住在博麗神社底下。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th15-1ac32f7b-aee0-619c",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "地獄的妖精",
+            "SSR": "狂氣的地獄妖精",
+            "UR": "擦彈地獄火的小丑"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 94,
+        "atk": 19.5,
+        "def": 11.4
+    },
+    "special_powers": {
+        "id": "clownpiece_SP",
+        "name": "獄炎「Graze Inferno」",
+        "levels": {
+            "SR": {
+                "id": "clownpiece_SP_I",
+                "name": "Easy・初陣・獄炎「Graze Inferno」",
+                "type": "buff",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "全隊 🔦 狂氣火炬 3 回合（ATK +30%，但受到的傷害 +10%）；🪐 月面侵攻軍：純狐、赫卡提亞、克勞恩皮絲都在隊上 (活著) 時，狂氣火炬的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "clownpiece_SP_II",
+                "name": "Lunatic・瘋狂・獄炎「Graze Inferno」",
+                "type": "buff",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "全隊 🔦 狂氣火炬 3 回合（ATK +35%，但受到的傷害 +10%）；🪐 月面侵攻軍：純狐、赫卡提亞、克勞恩皮絲都在隊上 (活著) 時，狂氣火炬的數字 × 1.2"
+            },
+            "UR": {
+                "id": "clownpiece_SP_III",
+                "name": "Phantasm・幻象・獄炎「Graze Inferno」",
+                "type": "buff",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "全隊 🔦 狂氣火炬 3 回合（ATK +40%，但受到的傷害 +10%）；🪐 月面侵攻軍：純狐、赫卡提亞、克勞恩皮絲都在隊上 (活著) 時，狂氣火炬的數字 × 1.2"
+            }
+        }
+    }
+}

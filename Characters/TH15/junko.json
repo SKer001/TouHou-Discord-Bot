@@ -1,0 +1,62 @@
+{
+    "id": "junko",
+    "name": "純狐",
+    "emoji": "⚜️",
+    "category": "th15",
+    "profile": {
+        "title": "無名的存在",
+        "species": "神靈",
+        "ability": "純化程度的能力",
+        "description": "對嫦娥懷著深仇大恨的神靈，能把任何東西純化到只剩本質。談吐超然、從容不迫，覺得自己有無限的機會可以報仇；紺珠傳裡為了幻想鄉，乾脆地停止了對月之都的攻擊。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th15-17389724-1526-1dc7",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "無名的存在",
+            "UR": "向嫦娥復仇的仙靈",
+            "LR": "純化萬物的神靈"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 84,
+        "atk": 32,
+        "def": 8.4
+    },
+    "special_powers": {
+        "id": "junko_SP",
+        "name": "純符「Purely Bullet Hell」",
+        "levels": {
+            "SSR": {
+                "id": "junko_SP_I",
+                "name": "Easy・初陣・純符「Purely Bullet Hell」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.1 的傷害；打中的敵人 💢 破綻（我方攻擊 × 1.1、DEF × 0.9）；🪐 月面侵攻軍：純狐、赫卡提亞、克勞恩皮絲都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            },
+            "UR": {
+                "id": "junko_SP_II",
+                "name": "Lunatic・瘋狂・純符「Purely Bullet Hell」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.4 的傷害；打中的敵人 💢 破綻（我方攻擊 × 1.1、DEF × 0.9）；🪐 月面侵攻軍：純狐、赫卡提亞、克勞恩皮絲都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            },
+            "LR": {
+                "id": "junko_SP_III",
+                "name": "Phantasm・幻象・純符「Purely Bullet Hell」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.7 的傷害；打中的敵人 💢 破綻（我方攻擊 × 1.1、DEF × 0.9）；🪐 月面侵攻軍：純狐、赫卡提亞、克勞恩皮絲都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            }
+        }
+    }
+}

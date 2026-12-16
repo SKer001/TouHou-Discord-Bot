@@ -1,0 +1,62 @@
+{
+    "id": "ringo",
+    "name": "鈴瑚",
+    "emoji": "🍡",
+    "category": "th15",
+    "profile": {
+        "title": "橘色的Eagle Rabbit",
+        "species": "月兔",
+        "ability": "吃糰子越多變得越強程度的能力",
+        "description": "Eagle Rabbit 部隊負責情報管理的月兔，自稱「最下層的月兔」，等級其實很高。是對美食很講究的大胃王，為了留在地上吃好吃的，乾脆開了「鈴瑚屋」，生意還比清蘭屋好。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th15-29716dd3-848d-328f",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "橘色的鷹兔",
+            "SR": "鈴瑚屋的店長",
+            "SSR": "越吃越強的月兔"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 108,
+        "atk": 17.5,
+        "def": 12.2
+    },
+    "special_powers": {
+        "id": "ringo_SP",
+        "name": "兔符「Dango Influence」",
+        "levels": {
+            "R": {
+                "id": "ringo_SP_I",
+                "name": "Easy・初陣・兔符「Dango Influence」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 15%；全隊 🍡 糰子之力（這場戰鬥 ATK +4%，最多疊 3 層）；🐰 月兔偵察隊：清蘭、鈴瑚都在隊上 (活著) 時，回血量、糰子之力的數字 × 1.2"
+            },
+            "SR": {
+                "id": "ringo_SP_II",
+                "name": "Lunatic・瘋狂・兔符「Dango Influence」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 20%；全隊 🍡 糰子之力（這場戰鬥 ATK +5%，最多疊 3 層）；🐰 月兔偵察隊：清蘭、鈴瑚都在隊上 (活著) 時，回血量、糰子之力的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "ringo_SP_III",
+                "name": "Phantasm・幻象・兔符「Dango Influence」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 25%；全隊 🍡 糰子之力（這場戰鬥 ATK +6%，最多疊 3 層）；🐰 月兔偵察隊：清蘭、鈴瑚都在隊上 (活著) 時，回血量、糰子之力的數字 × 1.2"
+            }
+        }
+    }
+}
