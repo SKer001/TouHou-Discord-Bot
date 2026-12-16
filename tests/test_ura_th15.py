@@ -65,7 +65,7 @@ check(f"TH15 folder = 9 characters {th15_files}", th15_files == sorted(GEN))
 SP = data.spells()
 for cid, (name, cls, rar, titles, spname) in GEN.items():
     path = os.path.join(ROOT, "Characters", "TH15", f"{cid}.json")
-    raw = open(path, encoding="utf-8", newline="").read()
+    raw = open(path, encoding="utf-8").read()   # 文字模式讀：Windows 的 autocrlf 簽出來是 CRLF (git 裡是 LF)
     c = json.loads(raw)
     check(f"{cid} file format (4 spaces, LF, trailing newline)", raw == json.dumps(c, ensure_ascii=False, indent=4) + "\n")
     check(f"{cid} loaded", cid in allc and cid in chars and allc[cid]["category"] == "th15" and c["id"] == cid)

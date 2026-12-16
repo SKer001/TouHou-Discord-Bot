@@ -62,7 +62,7 @@ for cid, (name, emoji, cls, low, titles, spname) in TH12.items():
     check(f"{cid}: data.characters", u is not None)
     if not c or not u:
         continue
-    raw = open(os.path.join(ROOT, "Characters", "TH12", f"{cid}.json"), encoding="utf-8", newline="").read()
+    raw = open(os.path.join(ROOT, "Characters", "TH12", f"{cid}.json"), encoding="utf-8").read()   # 文字模式讀：Windows 的 autocrlf 簽出來是 CRLF (git 裡是 LF)
     check(f"{cid}: file format (4 spaces, LF, ends with newline)", raw == json.dumps(json.loads(raw), indent=4, ensure_ascii=False) + "\n")
     check(f"{cid}: name / emoji / category", c["name"] == name and c["emoji"] == emoji and c["category"] == "th12")
     rars = RAR[low]

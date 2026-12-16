@@ -64,9 +64,9 @@ for cid, (folder, cat, cls, rars, titles, (b, cd), tiers) in GEN.items():
     if c is None or u is None:
         continue
     check(f"{cid} file in Characters/{folder}", os.path.isfile(os.path.join(ROOT, "Characters", folder, f"{cid}.json")))
-    with open(os.path.join(ROOT, "Characters", folder, f"{cid}.json"), "rb") as f:
+    with open(os.path.join(ROOT, "Characters", folder, f"{cid}.json"), encoding="utf-8") as f:   # 文字模式讀：Windows 的 autocrlf 簽出來是 CRLF (git 裡是 LF)
         body = f.read()
-    check(f"{cid} file UTF-8 + LF + trailing newline", b"\r\n" not in body and body.endswith(b"}\n"))
+    check(f"{cid} file UTF-8 + LF + trailing newline", "\r" not in body and body.endswith("}\n"))
     check(f"{cid} category {cat}", c["category"] == cat)
     check(f"{cid} class {cls}", u["class"] == cls and c["ura_class"] == cls)
     check(f"{cid} rarities {rars}", c["gacha"]["rarities"] == rars and c["gacha"]["enabled"] is True)
