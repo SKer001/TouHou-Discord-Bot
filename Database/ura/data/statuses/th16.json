@@ -1,0 +1,7 @@
+{
+    "_說明": "⭐ TH16 東方天空璋 符卡用到的新狀態；格式同 statuses.json (phrase = 符卡說明裡的作用，{v} = 那一檔的數字)",
+    "migawari_jizo": {"name": "身代地藏", "emoji": "🗿", "good": true, "duration": "battle", "default": 1, "max_stacks": 1,
+                      "on": {"on_down": [{"do": "revive", "hp_pct": 0}]},
+                      "phrase": "這場戰鬥倒下時以 1 HP 撐住一次；一位角色一場戰鬥只能被救一次",
+                      "desc": "這場戰鬥倒下時以 1 HP 撐住一次"}
+}

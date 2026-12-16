@@ -1,0 +1,62 @@
+{
+    "id": "narumi",
+    "name": "矢田寺成美",
+    "emoji": "🗿",
+    "category": "th16",
+    "profile": {
+        "title": "垂跡於森林的魔法地藏",
+        "species": "魔法使（地藏）",
+        "ability": "使用魔法程度的能力（生命操作）",
+        "description": "魔法森林裡的地藏石像得到生命變成的魔法使，戴著寫滿經文的斗笠，常常合掌。家裡蹲又天然呆，在森林待太久，很想找人打一場；天空璋中能力暴走，其實是舞替她打開了背後的門，她卻以為是風雪給的力量。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th16-e0de631e-5ffb-d319",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "垂跡森林的魔法地藏",
+            "SSR": "當地藏好無聊",
+            "UR": "業火救濟的笠地藏"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 104,
+        "atk": 17,
+        "def": 13
+    },
+    "special_powers": {
+        "id": "narumi_SP",
+        "name": "地藏「Criminal Salvation」",
+        "levels": {
+            "SR": {
+                "id": "narumi_SP_I",
+                "name": "Easy・初陣・地藏「Criminal Salvation」",
+                "type": "explore",
+                "spent": 10,
+                "cooldown": 6,
+                "desc": "常識度 +20；血最少的隊友 🗿 身代地藏（這場戰鬥倒下時以 1 HP 撐住一次；一位角色一場戰鬥只能被救一次）"
+            },
+            "SSR": {
+                "id": "narumi_SP_II",
+                "name": "Lunatic・瘋狂・地藏「Criminal Salvation」",
+                "type": "explore",
+                "spent": 10,
+                "cooldown": 6,
+                "desc": "常識度 +30；血最少的隊友 🗿 身代地藏（這場戰鬥倒下時以 1 HP 撐住一次；一位角色一場戰鬥只能被救一次）"
+            },
+            "UR": {
+                "id": "narumi_SP_III",
+                "name": "Phantasm・幻象・地藏「Criminal Salvation」",
+                "type": "explore",
+                "spent": 10,
+                "cooldown": 6,
+                "desc": "常識度 +40；血最少的隊友 🗿 身代地藏（這場戰鬥倒下時以 1 HP 撐住一次；一位角色一場戰鬥只能被救一次）"
+            }
+        }
+    }
+}

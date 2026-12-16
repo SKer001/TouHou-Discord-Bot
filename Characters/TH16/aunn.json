@@ -1,0 +1,62 @@
+{
+    "id": "aunn",
+    "name": "高麗野阿吽",
+    "emoji": "🦁",
+    "category": "th16",
+    "profile": {
+        "title": "醉心神佛的守護神獸",
+        "species": "狛犬",
+        "ability": "發現神佛程度的能力",
+        "description": "住在博麗神社的狛犬，一個人同時有獅子和狛犬兩種性質。喜歡找會聚集信仰的地方賴著守護，平時不現身，只有心懷敵意的人來了才出面，不過不太強，常常打輸。其實是隱岐奈創造出來、很年輕的妖怪。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th16-b6d76960-f7ab-9224",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "醉心神佛的守護神獸",
+            "SSR": "天真爛漫狛犬",
+            "UR": "單人式阿吽的呼吸"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 142,
+        "atk": 14.5,
+        "def": 21
+    },
+    "special_powers": {
+        "id": "aunn_SP",
+        "name": "狛符「單人式阿吽的呼吸」",
+        "levels": {
+            "SR": {
+                "id": "aunn_SP_I",
+                "name": "Easy・初陣・狛符「單人式阿吽的呼吸」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🔰 護盾（下一次受到的傷害少 25%）"
+            },
+            "SSR": {
+                "id": "aunn_SP_II",
+                "name": "Lunatic・瘋狂・狛符「單人式阿吽的呼吸」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🔰 護盾（下一次受到的傷害少 30%）"
+            },
+            "UR": {
+                "id": "aunn_SP_III",
+                "name": "Phantasm・幻象・狛符「單人式阿吽的呼吸」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🔰 護盾（下一次受到的傷害少 35%）"
+            }
+        }
+    }
+}

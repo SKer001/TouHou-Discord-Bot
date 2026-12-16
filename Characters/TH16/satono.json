@@ -1,0 +1,62 @@
+{
+    "id": "satono",
+    "name": "爾子田里乃",
+    "emoji": "💃",
+    "category": "th16",
+    "profile": {
+        "title": "過於危險的背景舞者",
+        "species": "人類（？）",
+        "ability": "在後方跳舞引出精神力程度的能力",
+        "description": "隱岐奈手下的兩位背景舞者之一，拿著茗荷，在別人背後跳舞就能引出對方的精神力。個性小心謹慎、表情不多，卻有點自信過頭，對冒冒失失的舞很不放心；受隱岐奈之命尋找同伴，不知道其實是在找自己的繼任者。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th16-ba35205d-4b4a-341a",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "過於危險的背景舞者",
+            "SSR": "謹慎的茗荷童子",
+            "UR": "引出精神力之舞"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 94,
+        "atk": 18.5,
+        "def": 11.4
+    },
+    "special_powers": {
+        "id": "satono_SP",
+        "name": "冥加「Behind You」",
+        "levels": {
+            "SR": {
+                "id": "satono_SP_I",
+                "name": "Easy・初陣・冥加「Behind You」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "常識度 +30；🙏 B 點 +2；💃 瘋狂的背景舞者：爾子田里乃、丁禮田舞都在隊上 (活著) 時，常識度、B 點的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "satono_SP_II",
+                "name": "Lunatic・瘋狂・冥加「Behind You」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "常識度 +40；🙏 B 點 +3；💃 瘋狂的背景舞者：爾子田里乃、丁禮田舞都在隊上 (活著) 時，常識度、B 點的數字 × 1.2"
+            },
+            "UR": {
+                "id": "satono_SP_III",
+                "name": "Phantasm・幻象・冥加「Behind You」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "常識度 +50；🙏 B 點 +4；💃 瘋狂的背景舞者：爾子田里乃、丁禮田舞都在隊上 (活著) 時，常識度、B 點的數字 × 1.2"
+            }
+        }
+    }
+}

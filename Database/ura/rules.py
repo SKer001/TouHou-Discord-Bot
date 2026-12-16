@@ -26,6 +26,7 @@ ENSEMBLES = {"prismriver": {"name": "🎻 騷靈合奏", "members": ("lunasa", "
              "eagle_rabbit": {"name": "🐰 月兔偵察隊", "members": ("seiran", "ringo"), "mult": 1.2},
              "yorigami": {"name": "💸 最凶最惡的雙子", "members": ("joon", "shion"), "mult": 1.2},
              "lunar_invasion": {"name": "🪐 月面侵攻軍", "members": ("junko", "hecatia", "clownpiece"), "mult": 1.2},
+             "backdancers": {"name": "💃 瘋狂的背景舞者", "members": ("satono", "teireida_mai"), "mult": 1.2},
              }
 # 🧠 想起 (TH11 古明地覺，2026-12-10 統整設計；使用者還沒決定，先照草案做)：重現這場戰鬥裡其他隊友最後放的一招，
 #    那一招的 $ 數字 × 想起倍率；RECALL_FIXED 這些欄位不放大 (回合數、次數、機率、下數、條件)；

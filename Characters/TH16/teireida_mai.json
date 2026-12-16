@@ -1,0 +1,62 @@
+{
+    "id": "teireida_mai",
+    "name": "丁禮田舞",
+    "emoji": "🎍",
+    "category": "th16",
+    "profile": {
+        "title": "過於危險的背景舞者",
+        "species": "人類（？）",
+        "ability": "在後方跳舞引出生命力程度的能力",
+        "description": "隱岐奈手下的兩位背景舞者之一，拿著細竹，在別人背後跳舞就能引出對方的生命力。冒冒失失卻很有行動力，表情變化很多，跟里乃正好相反；天空璋中忘了關上成美背後的門，主角們才一路闖進了後戶之國。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th16-ae3b64c6-30aa-00c7",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "過於危險的背景舞者",
+            "SSR": "冒失的竹葉童子",
+            "UR": "引出生命力之舞"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 96,
+        "atk": 19,
+        "def": 11.2
+    },
+    "special_powers": {
+        "id": "teireida_mai_SP",
+        "name": "鼓舞「Powerful Cheers」",
+        "levels": {
+            "SR": {
+                "id": "teireida_mai_SP_I",
+                "name": "Easy・初陣・鼓舞「Powerful Cheers」",
+                "type": "heal",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "一位隊友回最大 HP 的 30%；那位隊友 ⬆️ 強化・ATK 3 回合（ATK +15%）；💃 瘋狂的背景舞者：爾子田里乃、丁禮田舞都在隊上 (活著) 時，回血量、強化・ATK 的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "teireida_mai_SP_II",
+                "name": "Lunatic・瘋狂・鼓舞「Powerful Cheers」",
+                "type": "heal",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "一位隊友回最大 HP 的 35%；那位隊友 ⬆️ 強化・ATK 3 回合（ATK +20%）；💃 瘋狂的背景舞者：爾子田里乃、丁禮田舞都在隊上 (活著) 時，回血量、強化・ATK 的數字 × 1.2"
+            },
+            "UR": {
+                "id": "teireida_mai_SP_III",
+                "name": "Phantasm・幻象・鼓舞「Powerful Cheers」",
+                "type": "heal",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "一位隊友回最大 HP 的 40%；那位隊友 ⬆️ 強化・ATK 3 回合（ATK +25%）；💃 瘋狂的背景舞者：爾子田里乃、丁禮田舞都在隊上 (活著) 時，回血量、強化・ATK 的數字 × 1.2"
+            }
+        }
+    }
+}

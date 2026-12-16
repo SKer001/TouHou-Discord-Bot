@@ -1,0 +1,62 @@
+{
+    "id": "nemuno",
+    "name": "坂田合歡",
+    "emoji": "🔪",
+    "category": "th16",
+    "profile": {
+        "title": "跨越浮世門關的山姥",
+        "species": "山姥",
+        "ability": "製作聖域程度的能力",
+        "description": "一個人住在妖怪之山深處的山姥，拿著一把大菜刀，能把自己的地盤變成聖域。說話愛用恐怖的話嚇人，其實是爽朗又會照顧人的妖怪，嚇人只是想把人趕出地盤；跟天狗互不往來，連博麗巫女是誰都不知道。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th16-2e8fadc0-b287-72c0",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "跨越浮世門關的山姥",
+            "SR": "深山聖域的主人",
+            "SSR": "研磨鬼菜刀的山姥"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 138,
+        "atk": 16.5,
+        "def": 19
+    },
+    "special_powers": {
+        "id": "nemuno_SP",
+        "name": "刃符「山姥的菜刀研磨」",
+        "levels": {
+            "R": {
+                "id": "nemuno_SP_I",
+                "name": "Easy・初陣・刃符「山姥的菜刀研磨」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🛡️ 強化・DEF 2 回合（DEF +20%）；自己 🌀 反擊架式 2 回合（被打時反擊 ATK × 40%）"
+            },
+            "SR": {
+                "id": "nemuno_SP_II",
+                "name": "Lunatic・瘋狂・刃符「山姥的菜刀研磨」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🛡️ 強化・DEF 2 回合（DEF +25%）；自己 🌀 反擊架式 2 回合（被打時反擊 ATK × 50%）"
+            },
+            "SSR": {
+                "id": "nemuno_SP_III",
+                "name": "Phantasm・幻象・刃符「山姥的菜刀研磨」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🛡️ 強化・DEF 2 回合（DEF +30%）；自己 🌀 反擊架式 2 回合（被打時反擊 ATK × 60%）"
+            }
+        }
+    }
+}

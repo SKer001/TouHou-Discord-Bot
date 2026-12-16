@@ -1,0 +1,62 @@
+{
+    "id": "okina",
+    "name": "摩多羅隱岐奈",
+    "emoji": "🚪",
+    "category": "th16",
+    "profile": {
+        "title": "究極的絕對秘神",
+        "species": "秘神",
+        "ability": "在任何事物的背上做出門扉程度的能力",
+        "description": "創建幻想鄉的賢者之一，能在任何東西的背上開出門扉，掌管後戶之國。粗魯對待她就饒不了你，恭恭敬敬的話會賜下恩惠，是典型的神明；為了讓幻想鄉重新記起自己的存在，引發了四季錯亂的異變。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th16-592177bc-dfea-6601",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "究極的絕對秘神",
+            "UR": "威風堂堂的神秘",
+            "LR": "背面的暗黑猿樂"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 84,
+        "atk": 32,
+        "def": 8.6
+    },
+    "special_powers": {
+        "id": "okina_SP",
+        "name": "秘儀「後戶的狂言」",
+        "levels": {
+            "SSR": {
+                "id": "okina_SP_I",
+                "name": "Easy・初陣・秘儀「後戶的狂言」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.1 的傷害；讓敵人全體 ⬇️ 弱化・ATK 3 回合（ATK −10%）"
+            },
+            "UR": {
+                "id": "okina_SP_II",
+                "name": "Lunatic・瘋狂・秘儀「後戶的狂言」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.4 的傷害；讓敵人全體 ⬇️ 弱化・ATK 3 回合（ATK −15%）"
+            },
+            "LR": {
+                "id": "okina_SP_III",
+                "name": "Phantasm・幻象・秘儀「後戶的狂言」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.7 的傷害；讓敵人全體 ⬇️ 弱化・ATK 3 回合（ATK −20%）"
+            }
+        }
+    }
+}

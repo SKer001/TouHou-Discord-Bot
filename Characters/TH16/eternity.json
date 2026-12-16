@@ -1,0 +1,62 @@
+{
+    "id": "eternity",
+    "name": "愛塔妮緹拉爾瓦",
+    "emoji": "🌞",
+    "category": "th16",
+    "profile": {
+        "title": "接近神的蝴蝶妖精",
+        "species": "妖精（表）／秘神（常夜神，裡）",
+        "ability": "播撒鱗粉程度的能力",
+        "description": "住在太陽花田一帶的鳳蝶妖精，頭上有觸角、背著一對蝴蝶翅膀。平時很溫和、不喜歡打架，遇到危險才從觸角放出彈幕和臭味趕人；天空璋中受異變影響暴走，還以為自己要變成新世界的神。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th16-cef88c25-ecaf-fc46",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "接近神的蝴蝶妖精",
+            "SR": "仲夏的鳳蝶妖精",
+            "SSR": "播撒鱗粉的常夜神"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 88,
+        "atk": 20.5,
+        "def": 10.6
+    },
+    "special_powers": {
+        "id": "eternity_SP",
+        "name": "蝶符「Minute Scales」",
+        "levels": {
+            "R": {
+                "id": "eternity_SP_I",
+                "name": "Easy・初陣・蝶符「Minute Scales」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "敵人全體各有 25% 機率 💤 睡著 1 回合（跳過行動，被打就醒；BOSS 無效）"
+            },
+            "SR": {
+                "id": "eternity_SP_II",
+                "name": "Lunatic・瘋狂・蝶符「Minute Scales」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "敵人全體各有 30% 機率 💤 睡著 1 回合（跳過行動，被打就醒；BOSS 無效）"
+            },
+            "SSR": {
+                "id": "eternity_SP_III",
+                "name": "Phantasm・幻象・蝶符「Minute Scales」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "敵人全體各有 35% 機率 💤 睡著 1 回合（跳過行動，被打就醒；BOSS 無效）"
+            }
+        }
+    }
+}
