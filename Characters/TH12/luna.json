@@ -1,0 +1,62 @@
+{
+    "id": "luna",
+    "name": "露娜切露德",
+    "emoji": "🌛",
+    "category": "th12",
+    "profile": {
+        "title": "靜謐的月之光",
+        "species": "妖精",
+        "ability": "消除聲音程度的能力",
+        "description": "光之三妖精之一，能把周圍的聲音全部消掉，惡作劇和逃跑都很方便。很少見的愛喝咖啡的妖精，房間擺滿蕾絲和玩偶，常常是三人裡最倒楣的那個。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th12-0e063cf9-e816-84bb",
+        "rarities": [
+            "N",
+            "R",
+            "SR"
+        ],
+        "titles": {
+            "N": "靜謐的月之光",
+            "R": "最接近妖怪的妖精",
+            "SR": "寂靜風暴的月之妖精"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 94,
+        "atk": 20.5,
+        "def": 10.6
+    },
+    "special_powers": {
+        "id": "luna_SP",
+        "name": "月光「Silent Storm」",
+        "levels": {
+            "N": {
+                "id": "luna_SP_I",
+                "name": "Easy・初陣・月光「Silent Storm」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "敵人全體各有 20% 機率 🔒 封印 1 回合（跳過回合 (BOSS 無效)）；✨ 光之三妖精：桑尼米爾克、露娜切露德、斯塔薩菲雅都在隊上 (活著) 時，封印的數字 × 1.2"
+            },
+            "R": {
+                "id": "luna_SP_II",
+                "name": "Lunatic・瘋狂・月光「Silent Storm」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "敵人全體各有 25% 機率 🔒 封印 1 回合（跳過回合 (BOSS 無效)）；✨ 光之三妖精：桑尼米爾克、露娜切露德、斯塔薩菲雅都在隊上 (活著) 時，封印的數字 × 1.2"
+            },
+            "SR": {
+                "id": "luna_SP_III",
+                "name": "Phantasm・幻象・月光「Silent Storm」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "敵人全體各有 30% 機率 🔒 封印 1 回合（跳過回合 (BOSS 無效)）；✨ 光之三妖精：桑尼米爾克、露娜切露德、斯塔薩菲雅都在隊上 (活著) 時，封印的數字 × 1.2"
+            }
+        }
+    }
+}

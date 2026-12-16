@@ -1,0 +1,62 @@
+{
+    "id": "ichirin",
+    "name": "雲居一輪",
+    "emoji": "☁️",
+    "category": "th12",
+    "profile": {
+        "title": "守護與被守護的大輪",
+        "species": "妖怪 (入道使)",
+        "ability": "操縱入道程度的能力",
+        "description": "戴著頭巾的入道使，身邊總跟著雲變成的大叔「雲山」(見越入道)，打架都是雲山出拳。個性冷靜老實，卻也好戰又常破戒，宴會上會配著肉喝酒。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th12-14ab2b40-d6f1-a028",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "守護與被守護的大輪",
+            "SSR": "一蓮托生的妖怪僧侶",
+            "UR": "問答無用的入道使"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 134,
+        "atk": 16.5,
+        "def": 21
+    },
+    "special_powers": {
+        "id": "ichirin_SP",
+        "name": "拳符「天網Sandbag」",
+        "levels": {
+            "SR": {
+                "id": "ichirin_SP_I",
+                "name": "Easy・初陣・拳符「天網Sandbag」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🔰 護盾（下一次受到的傷害少 25%）；🚢 聖輦船：村紗水蜜、雲居一輪都在隊上 (活著) 時，護盾的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "ichirin_SP_II",
+                "name": "Lunatic・瘋狂・拳符「天網Sandbag」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🔰 護盾（下一次受到的傷害少 30%）；🚢 聖輦船：村紗水蜜、雲居一輪都在隊上 (活著) 時，護盾的數字 × 1.2"
+            },
+            "UR": {
+                "id": "ichirin_SP_III",
+                "name": "Phantasm・幻象・拳符「天網Sandbag」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🔰 護盾（下一次受到的傷害少 35%）；🚢 聖輦船：村紗水蜜、雲居一輪都在隊上 (活著) 時，護盾的數字 × 1.2"
+            }
+        }
+    }
+}

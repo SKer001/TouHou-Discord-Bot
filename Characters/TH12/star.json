@@ -1,0 +1,62 @@
+{
+    "id": "star",
+    "name": "斯塔薩菲雅",
+    "emoji": "🌟",
+    "category": "th12",
+    "profile": {
+        "title": "降臨的星光",
+        "species": "妖精",
+        "ability": "感應到活動事物程度的能力",
+        "description": "光之三妖精之一，能像雷達一樣感應遠處會動的東西。比另外兩位冷靜、有常識，很少親自出手；惡作劇被發現時，總是第一個不見的。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th12-879636c4-ec5f-af8a",
+        "rarities": [
+            "N",
+            "R",
+            "SR"
+        ],
+        "titles": {
+            "N": "降臨的星光",
+            "R": "第一個開溜的妖精",
+            "SR": "感知動靜的星之妖精"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 98,
+        "atk": 17,
+        "def": 12.8
+    },
+    "special_powers": {
+        "id": "star_SP",
+        "name": "星符「Starlight Rain」",
+        "levels": {
+            "N": {
+                "id": "star_SP_I",
+                "name": "Easy・初陣・星符「Starlight Rain」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +20；獲得 👀 千里眼 3 關（這幾關選門時都多看下下一關的門）；✨ 光之三妖精：桑尼米爾克、露娜切露德、斯塔薩菲雅都在隊上 (活著) 時，常識度的數字 × 1.2"
+            },
+            "R": {
+                "id": "star_SP_II",
+                "name": "Lunatic・瘋狂・星符「Starlight Rain」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +30；獲得 👀 千里眼 3 關（這幾關選門時都多看下下一關的門）；✨ 光之三妖精：桑尼米爾克、露娜切露德、斯塔薩菲雅都在隊上 (活著) 時，常識度的數字 × 1.2"
+            },
+            "SR": {
+                "id": "star_SP_III",
+                "name": "Phantasm・幻象・星符「Starlight Rain」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +40；獲得 👀 千里眼 3 關（這幾關選門時都多看下下一關的門）；✨ 光之三妖精：桑尼米爾克、露娜切露德、斯塔薩菲雅都在隊上 (活著) 時，常識度的數字 × 1.2"
+            }
+        }
+    }
+}

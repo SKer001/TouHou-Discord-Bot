@@ -1,0 +1,62 @@
+{
+    "id": "hatate",
+    "name": "姬海棠果",
+    "emoji": "📱",
+    "category": "th12",
+    "profile": {
+        "title": "當代的念寫記者",
+        "species": "鴉天狗",
+        "ability": "能夠使用念寫程度的能力",
+        "description": "辦《花果子念報》的鴉天狗，在河童做的手機相機輸入關鍵字就能「念寫」出照片，所以幾乎不出門。跟蹤文之後決定自己也出門取材，目標是做出連人類都愛看的新聞。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th12-e14270b7-95b9-5d27",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "當代的念寫記者",
+            "SSR": "未經世故的妨礙記者",
+            "UR": "足不出戶的狗仔隊"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 84,
+        "atk": 23,
+        "def": 9.6
+    },
+    "special_powers": {
+        "id": "hatate_SP",
+        "name": "連拍「Rapid Shot」",
+        "levels": {
+            "SR": {
+                "id": "hatate_SP_I",
+                "name": "Easy・初陣・連拍「Rapid Shot」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "連打 4 下，每下對隨機一隻敵人造成 ATK × 0.5 的傷害；打中的敵人 📸 取材（這場戰鬥受到的傷害 +10%）"
+            },
+            "SSR": {
+                "id": "hatate_SP_II",
+                "name": "Lunatic・瘋狂・連拍「Rapid Shot」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "連打 4 下，每下對隨機一隻敵人造成 ATK × 0.6 的傷害；打中的敵人 📸 取材（這場戰鬥受到的傷害 +12%）"
+            },
+            "UR": {
+                "id": "hatate_SP_III",
+                "name": "Phantasm・幻象・連拍「Rapid Shot」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "連打 4 下，每下對隨機一隻敵人造成 ATK × 0.7 的傷害；打中的敵人 📸 取材（這場戰鬥受到的傷害 +15%）"
+            }
+        }
+    }
+}

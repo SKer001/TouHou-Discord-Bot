@@ -1,0 +1,62 @@
+{
+    "id": "nazrin",
+    "name": "娜茲玲",
+    "emoji": "🐭",
+    "category": "th12",
+    "profile": {
+        "title": "探寶的小小大將",
+        "species": "妖怪鼠",
+        "ability": "去找東西就能找到的能力",
+        "description": "寅丸星的使魔，其實是毘沙門天派來幫忙兼監視星的。拿著兩根探寶棒、帶著一群老鼠到處找東西，態度很跩，一遇到麻煩卻溜得比誰都快。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th12-22321646-ec76-9a60",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "探寶的小小大將",
+            "SR": "一流的尋寶鼠",
+            "SSR": "尋寶靈擺的賢將"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 92,
+        "atk": 19.5,
+        "def": 11.6
+    },
+    "special_powers": {
+        "id": "nazrin_SP",
+        "name": "視符「娜茲玲靈擺」",
+        "levels": {
+            "R": {
+                "id": "nazrin_SP_I",
+                "name": "Easy・初陣・視符「娜茲玲靈擺」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +20；獲得 🧭 寶箱羅盤 1 次（下一個能選門的關卡一定有一扇寶箱門）"
+            },
+            "SR": {
+                "id": "nazrin_SP_II",
+                "name": "Lunatic・瘋狂・視符「娜茲玲靈擺」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +30；獲得 🧭 寶箱羅盤 2 次（下一個能選門的關卡一定有一扇寶箱門）"
+            },
+            "SSR": {
+                "id": "nazrin_SP_III",
+                "name": "Phantasm・幻象・視符「娜茲玲靈擺」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +40；獲得 🧭 寶箱羅盤 3 次（下一個能選門的關卡一定有一扇寶箱門）"
+            }
+        }
+    }
+}

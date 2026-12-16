@@ -1,0 +1,62 @@
+{
+    "id": "kogasa",
+    "name": "多多良小傘",
+    "emoji": "☔",
+    "category": "th12",
+    "profile": {
+        "title": "愉快的遺忘之傘",
+        "species": "付喪神 (唐傘妖怪)",
+        "ability": "驚嚇人類程度的能力",
+        "description": "被人遺忘的紫色唐傘變成的付喪神，最大的興趣就是嚇人。嚇到人就一臉滿足，被無視就會沮喪很久，所以遇到她最好假裝被嚇到。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th12-2f158bc5-3d04-c9db",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "愉快的遺忘之傘",
+            "SR": "驚天動地的唐傘妖怪",
+            "SSR": "雨夜怪談的付喪神"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 148,
+        "atk": 14,
+        "def": 20.5
+    },
+    "special_powers": {
+        "id": "kogasa_SP",
+        "name": "雨符「雨夜怪談」",
+        "levels": {
+            "R": {
+                "id": "kogasa_SP_I",
+                "name": "Easy・初陣・雨符「雨夜怪談」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；讓敵人全體 🦉 夜盲 2 回合（普攻、單體招有 15% 機率打空，全體招照樣打中）"
+            },
+            "SR": {
+                "id": "kogasa_SP_II",
+                "name": "Lunatic・瘋狂・雨符「雨夜怪談」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；讓敵人全體 🦉 夜盲 2 回合（普攻、單體招有 20% 機率打空，全體招照樣打中）"
+            },
+            "SSR": {
+                "id": "kogasa_SP_III",
+                "name": "Phantasm・幻象・雨符「雨夜怪談」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；讓敵人全體 🦉 夜盲 2 回合（普攻、單體招有 25% 機率打空，全體招照樣打中）"
+            }
+        }
+    }
+}

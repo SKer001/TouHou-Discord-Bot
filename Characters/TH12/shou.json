@@ -1,0 +1,62 @@
+{
+    "id": "shou",
+    "name": "寅丸星",
+    "emoji": "🐯",
+    "category": "th12",
+    "profile": {
+        "title": "毘沙門天的弟子",
+        "species": "妖怪 (曾經是妖獸)",
+        "ability": "收集財寶程度的能力",
+        "description": "被當成毘沙門天的替身供奉在命蓮寺，一手寶塔、一手長矛。平常溫和又有威嚴，白蓮不在時替她守寺；私底下其實很感性。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th12-21878349-b9ea-0ab5",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "毘沙門天的弟子",
+            "SSR": "升格的妖獸",
+            "UR": "光輝寶塔的虎將"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 86,
+        "atk": 30.5,
+        "def": 8.6
+    },
+    "special_powers": {
+        "id": "shou_SP",
+        "name": "寶塔「光輝之寶」",
+        "levels": {
+            "SR": {
+                "id": "shou_SP_I",
+                "name": "Easy・初陣・寶塔「光輝之寶」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 3,
+                "desc": "對一隻敵人造成 ATK × 2.5 的傷害；這場戰鬥的賽錢 × 1.2（不疊）"
+            },
+            "SSR": {
+                "id": "shou_SP_II",
+                "name": "Lunatic・瘋狂・寶塔「光輝之寶」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 3,
+                "desc": "對一隻敵人造成 ATK × 3 的傷害；這場戰鬥的賽錢 × 1.2（不疊）"
+            },
+            "UR": {
+                "id": "shou_SP_III",
+                "name": "Phantasm・幻象・寶塔「光輝之寶」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 3,
+                "desc": "對一隻敵人造成 ATK × 3.5 的傷害；這場戰鬥的賽錢 × 1.2（不疊）"
+            }
+        }
+    }
+}

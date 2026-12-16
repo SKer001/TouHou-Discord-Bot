@@ -1,0 +1,62 @@
+{
+    "id": "sunny",
+    "name": "桑尼米爾克",
+    "emoji": "☀️",
+    "category": "th12",
+    "profile": {
+        "title": "輝耀的日光",
+        "species": "妖精",
+        "ability": "折射光線程度的能力",
+        "description": "光之三妖精的隊長，能折射陽光讓自己隱形、讓人看到幻影。活潑又愛惡作劇，是三人裡最聰明的，惡作劇失敗的次數卻也最多。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th12-d7698f0c-1832-c640",
+        "rarities": [
+            "N",
+            "R",
+            "SR"
+        ],
+        "titles": {
+            "N": "輝耀的日光",
+            "R": "喜歡惡作劇的日之光",
+            "SR": "陽光直射的日之妖精"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 98,
+        "atk": 17.5,
+        "def": 11.4
+    },
+    "special_powers": {
+        "id": "sunny_SP",
+        "name": "日符「Direct Sunlight」",
+        "levels": {
+            "N": {
+                "id": "sunny_SP_I",
+                "name": "Easy・初陣・日符「Direct Sunlight」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 15%；自己 💨 疾風 2 回合（閃避 +30% (普攻、單體招；全體招必中)）；✨ 光之三妖精：桑尼米爾克、露娜切露德、斯塔薩菲雅都在隊上 (活著) 時，回血量的數字 × 1.2"
+            },
+            "R": {
+                "id": "sunny_SP_II",
+                "name": "Lunatic・瘋狂・日符「Direct Sunlight」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 20%；自己 💨 疾風 2 回合（閃避 +30% (普攻、單體招；全體招必中)）；✨ 光之三妖精：桑尼米爾克、露娜切露德、斯塔薩菲雅都在隊上 (活著) 時，回血量的數字 × 1.2"
+            },
+            "SR": {
+                "id": "sunny_SP_III",
+                "name": "Phantasm・幻象・日符「Direct Sunlight」",
+                "type": "heal",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "全隊回最大 HP 的 25%；自己 💨 疾風 2 回合（閃避 +30% (普攻、單體招；全體招必中)）；✨ 光之三妖精：桑尼米爾克、露娜切露德、斯塔薩菲雅都在隊上 (活著) 時，回血量的數字 × 1.2"
+            }
+        }
+    }
+}

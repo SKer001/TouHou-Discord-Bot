@@ -1,0 +1,62 @@
+{
+    "id": "murasa",
+    "name": "村紗水蜜",
+    "emoji": "⚓",
+    "category": "th12",
+    "profile": {
+        "title": "水難事故的念縛靈",
+        "species": "船幽靈",
+        "ability": "引發水難事故程度的能力",
+        "description": "聖輦船的船長，扛著巨大船錨、拿著舀子的船幽靈。以前會跟乘船的人借舀子把船弄沉，被聖白蓮救了之後改用自己的舀子。開朗健談，就是很怕孤單。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th12-e0187d52-e79e-0d83",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "水難事故的念縛靈",
+            "SSR": "悽慘的汪洋大海",
+            "UR": "傾覆之錨的幽靈船長"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 82,
+        "atk": 32,
+        "def": 8
+    },
+    "special_powers": {
+        "id": "murasa_SP",
+        "name": "傾覆「沉沒之錨」",
+        "levels": {
+            "SR": {
+                "id": "murasa_SP_I",
+                "name": "Easy・初陣・傾覆「沉沒之錨」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.5 的傷害；打中的敵人 💔 弱化・DEF 3 回合（DEF −15%）；🚢 聖輦船：村紗水蜜、雲居一輪都在隊上 (活著) 時，傷害倍率、弱化・DEF 的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "murasa_SP_II",
+                "name": "Lunatic・瘋狂・傾覆「沉沒之錨」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 3 的傷害；打中的敵人 💔 弱化・DEF 3 回合（DEF −20%）；🚢 聖輦船：村紗水蜜、雲居一輪都在隊上 (活著) 時，傷害倍率、弱化・DEF 的數字 × 1.2"
+            },
+            "UR": {
+                "id": "murasa_SP_III",
+                "name": "Phantasm・幻象・傾覆「沉沒之錨」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 3.5 的傷害；打中的敵人 💔 弱化・DEF 3 回合（DEF −25%）；🚢 聖輦船：村紗水蜜、雲居一輪都在隊上 (活著) 時，傷害倍率、弱化・DEF 的數字 × 1.2"
+            }
+        }
+    }
+}
