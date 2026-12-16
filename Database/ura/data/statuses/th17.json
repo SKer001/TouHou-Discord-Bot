@@ -1,0 +1,20 @@
+{
+    "_說明": "🌪️ TH17 鬼形獸 (+ TH17.5 饕餮尤魔) 的新狀態 (2026-12-10 統整設計，docs/dev/characters/th17.md「🎴 設計」)；格式同 statuses.json，phrase = 符卡說明裡的作用 ({v} = 那一檔的數字)",
+    "stone_baby": {"name": "石之嬰兒", "emoji": "👶", "good": false, "duration": "rounds", "default": 1, "max_stacks": 1,
+                   "flags": ["skip_turn", "boss_immune", "cleanse"], "phrase": "跳過行動，被打也不會放手",
+                   "desc": "抱著越來越重的石頭動不了 (跳過回合，被打也不會放手；BOSS 無效)"},
+    "lose_will": {"name": "失去鬥志", "emoji": "🏳️", "good": false, "duration": "rounds", "default": 3, "max_stacks": 1,
+                  "group": "spell", "mods": {"atk_pct": "-value"}, "flags": ["cleanse"], "phrase": "ATK −{v}",
+                  "desc": "ATK 大幅下降"},
+    "haniwa_repair": {"name": "埴輪修復", "emoji": "🔧", "good": true, "duration": "battle", "default": 1, "max_stacks": 1,
+                      "on": {"on_down": [{"do": "revive", "hp_pct": "value"}]},
+                      "phrase": "這場戰鬥倒下時以最大 HP 的 {v} 復活一次；一位角色一場戰鬥只能被救一次",
+                      "desc": "這場戰鬥倒下時復活一次"},
+    "haniwa_guard": {"name": "埴輪護衛", "emoji": "🪖", "good": true, "duration": "rounds", "default": 3, "max_stacks": 1,
+                     "group": "spell", "mods": {"def_pct": "value"}, "on": {"round_end": [{"do": "auto_attack", "mult": 0.3}]},
+                     "phrase": "DEF +{v}；每回合結束，每位隊友身邊的埴輪各幫忙打一隻敵人：那位隊友自己的 ATK × 0.3",
+                     "desc": "DEF 提升，身邊的埴輪每回合幫忙打一隻敵人 (用自己的 ATK)"},
+    "gluttony": {"name": "暴食", "emoji": "🍽️", "good": true, "duration": "rounds", "default": 3, "max_stacks": 1,
+                 "mods": {"lifesteal_pct": "value"}, "phrase": "造成的傷害有 {v} 回成自己的 HP",
+                 "desc": "打出的傷害有一部分回成自己的 HP"}
+}

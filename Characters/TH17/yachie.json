@@ -1,0 +1,62 @@
+{
+    "id": "yachie",
+    "name": "吉弔八千慧",
+    "emoji": "🐊",
+    "category": "th17",
+    "profile": {
+        "title": "鬼傑組組長",
+        "species": "吉弔（龍所生的龜形幻獸）",
+        "ability": "讓人失去反抗意志程度的能力",
+        "description": "畜生界鬼傑組的組長，整起鬼形獸事件的幕後黑手，想借人類的手毀掉靈長園。對誰都彬彬有禮，心裡卻瞧不起大部分的人；對方照她的意思做就很客氣，不然就直接用死亡威脅。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th17-dd7d0738-02da-9717",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "鬼傑組組長",
+            "SSR": "畜生界的幕後黑手",
+            "UR": "奪人鬥志的吉弔"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 88,
+        "atk": 23.5,
+        "def": 10.6
+    },
+    "special_powers": {
+        "id": "yachie_SP",
+        "name": "鬼符「搦手之畜生」",
+        "levels": {
+            "SR": {
+                "id": "yachie_SP_I",
+                "name": "Easy・初陣・鬼符「搦手之畜生」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓一隻敵人 🏳️ 失去鬥志 3 回合（ATK −35%）；🔱 畜生界三巨頭：吉弔八千慧、驪駒早鬼、饕餮尤魔都在隊上 (活著) 時，失去鬥志的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "yachie_SP_II",
+                "name": "Lunatic・瘋狂・鬼符「搦手之畜生」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓一隻敵人 🏳️ 失去鬥志 3 回合（ATK −40%）；🔱 畜生界三巨頭：吉弔八千慧、驪駒早鬼、饕餮尤魔都在隊上 (活著) 時，失去鬥志的數字 × 1.2"
+            },
+            "UR": {
+                "id": "yachie_SP_III",
+                "name": "Phantasm・幻象・鬼符「搦手之畜生」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓一隻敵人 🏳️ 失去鬥志 3 回合（ATK −45%）；🔱 畜生界三巨頭：吉弔八千慧、驪駒早鬼、饕餮尤魔都在隊上 (活著) 時，失去鬥志的數字 × 1.2"
+            }
+        }
+    }
+}

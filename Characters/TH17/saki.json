@@ -1,0 +1,62 @@
+{
+    "id": "saki",
+    "name": "驪駒早鬼",
+    "emoji": "🐎",
+    "category": "th17",
+    "profile": {
+        "title": "勁牙組組長",
+        "species": "驪駒（黑馬）",
+        "ability": "擁有無與倫比的腳力程度的能力",
+        "description": "畜生界勁牙組的組長，跑得比誰都快，一身牛仔女郎打扮。直來直往、什麼事都想用力量解決的肌肉笨蛋，但尊敬有實力的人、對部下也很有人情味；鬼形獸 EX 想跑到人間視察，還想拉魔理沙入組。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th17-533a6989-5669-a112",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "勁牙組組長",
+            "UR": "勁疾無雙的驪駒",
+            "LR": "黑天馬流星彈"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 84,
+        "atk": 32,
+        "def": 8
+    },
+    "special_powers": {
+        "id": "saki_SP",
+        "name": "勁疾技「Black Pegasus流星彈」",
+        "levels": {
+            "SSR": {
+                "id": "saki_SP_I",
+                "name": "Easy・初陣・勁疾技「Black Pegasus流星彈」",
+                "type": "damage",
+                "spent": 12,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2 的傷害；對全部敵人造成 ATK × 0.5 的傷害；🔱 畜生界三巨頭：吉弔八千慧、驪駒早鬼、饕餮尤魔都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            },
+            "UR": {
+                "id": "saki_SP_II",
+                "name": "Lunatic・瘋狂・勁疾技「Black Pegasus流星彈」",
+                "type": "damage",
+                "spent": 12,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.4 的傷害；對全部敵人造成 ATK × 0.6 的傷害；🔱 畜生界三巨頭：吉弔八千慧、驪駒早鬼、饕餮尤魔都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            },
+            "LR": {
+                "id": "saki_SP_III",
+                "name": "Phantasm・幻象・勁疾技「Black Pegasus流星彈」",
+                "type": "damage",
+                "spent": 12,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.8 的傷害；對全部敵人造成 ATK × 0.7 的傷害；🔱 畜生界三巨頭：吉弔八千慧、驪駒早鬼、饕餮尤魔都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            }
+        }
+    }
+}

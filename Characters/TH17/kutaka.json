@@ -1,0 +1,62 @@
+{
+    "id": "kutaka",
+    "name": "庭渡久侘歌",
+    "emoji": "🐔",
+    "category": "th17",
+    "profile": {
+        "title": "地獄口岸的守護神",
+        "species": "神明（二羽渡神，野生雞的神明）",
+        "ability": "治癒喉嚨疾病程度的能力",
+        "description": "在彼岸看守地獄關口的雞神，前額紅色的雞冠裡藏著一隻小黃雞。工作認真、彬彬有禮又很公正，對人類和雞都很關心，偷偷想替被當成食材的雞提升地位；就是有點健忘。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th17-fbdaf0ad-a398-5c1b",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "地獄口岸的守護神",
+            "SSR": "治癒喉疾的神明",
+            "UR": "瞭望試練的引路神"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 100,
+        "atk": 18.5,
+        "def": 12.4
+    },
+    "special_powers": {
+        "id": "kutaka_SP",
+        "name": "光符「瞭望的試練」",
+        "levels": {
+            "SR": {
+                "id": "kutaka_SP_I",
+                "name": "Easy・初陣・光符「瞭望的試練」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +20；獲得 🏮 提燈 2 關（斥候效果：看穿門後面）"
+            },
+            "SSR": {
+                "id": "kutaka_SP_II",
+                "name": "Lunatic・瘋狂・光符「瞭望的試練」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +30；獲得 🏮 提燈 3 關（斥候效果：看穿門後面）"
+            },
+            "UR": {
+                "id": "kutaka_SP_III",
+                "name": "Phantasm・幻象・光符「瞭望的試練」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +40；獲得 🏮 提燈 4 關（斥候效果：看穿門後面）"
+            }
+        }
+    }
+}

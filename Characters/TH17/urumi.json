@@ -1,0 +1,62 @@
+{
+    "id": "urumi",
+    "name": "牛崎潤美",
+    "emoji": "🐄",
+    "category": "th17",
+    "profile": {
+        "title": "古代魚的攜子護衛",
+        "species": "牛鬼",
+        "ability": "改變身邊物體重量程度的能力",
+        "description": "住在三途河的牛鬼，以前會利用人類的好心害人，幻想鄉禁止襲擊人類後就轉行養起了古代魚。現在個性豁達開朗，像個沉著的大姊姊，看到擅自渡河的人會勸他們回去；手上抱的石頭嬰兒，原本是拿來害人的道具。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th17-ad30e01c-d651-035d",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "古代魚的攜子護衛",
+            "SR": "多吃魚肉身體棒",
+            "SSR": "石之嬰兒的牛鬼"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 98,
+        "atk": 21,
+        "def": 10.8
+    },
+    "special_powers": {
+        "id": "urumi_SP",
+        "name": "石符「Stone Baby」",
+        "levels": {
+            "R": {
+                "id": "urumi_SP_I",
+                "name": "Easy・初陣・石符「Stone Baby」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "讓一隻敵人 👶 石之嬰兒 1 回合（跳過行動，被打也不會放手；BOSS 無效）"
+            },
+            "SR": {
+                "id": "urumi_SP_II",
+                "name": "Lunatic・瘋狂・石符「Stone Baby」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "讓一隻敵人 👶 石之嬰兒 1～2 回合（1、2 回合各一半機率；跳過行動，被打也不會放手；BOSS 無效）"
+            },
+            "SSR": {
+                "id": "urumi_SP_III",
+                "name": "Phantasm・幻象・石符「Stone Baby」",
+                "type": "control",
+                "spent": 10,
+                "cooldown": 5,
+                "desc": "讓一隻敵人 👶 石之嬰兒 2 回合（跳過行動，被打也不會放手；BOSS 無效）"
+            }
+        }
+    }
+}

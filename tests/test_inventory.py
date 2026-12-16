@@ -67,7 +67,7 @@ async def main():
     cmd = next(c for c in cog.walk_app_commands() if c.name == "inventory")
     it = Interaction(); await cmd.callback(cog, it)
     v = it.view
-    total_stacks = 112 * 3 + 1   # 🌕 永夜抄 +8、🌻 花映塚 +5、🍁 風神錄 +8 與萃香、🌋 地靈殿 +10、🛸 星蓮船 +11、🏛️ 神靈廟 +8、🏯 輝針城 +10、🌏 紺珠傳 +9、⭐ 天空璋 +7
+    total_stacks = 120 * 3 + 1   # 🌕 永夜抄 +8、🌻 花映塚 +5、🍁 風神錄 +8 與萃香、🌋 地靈殿 +10、🛸 星蓮船 +11、🏛️ 神靈廟 +8、🏯 輝針城 +10、🌏 紺珠傳 +9、⭐ 天空璋 +7、🌪️ 鬼形獸 +8
     check("stacks", len(v.all_stacks) == total_stacks)
     check("header", f"`{len(cards)}` 張" in texts(v) and f"`{total_stacks}` 疊" in texts(v))
     reimu_sr = v.get_stack("reimu|SR")

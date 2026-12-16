@@ -1,0 +1,62 @@
+{
+    "id": "eika",
+    "name": "戎瓔花",
+    "emoji": "🪨",
+    "category": "th17",
+    "profile": {
+        "title": "河原的偶像水子",
+        "species": "水子之靈",
+        "ability": "擅長壘石頭程度的能力",
+        "description": "賽之河原水子們的偶像，常坐在壘起來的石堆上，帶大家一起壘石頭。再單調的工作到她手上都會變得好玩，樂觀開朗、嘴巴有點毒；鬼形獸中壘石大賽被動物靈搞砸，才跟主角們吵了起來。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th17-b33db9db-893b-6410",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "河原的偶像水子",
+            "SR": "苦中作樂的福神",
+            "SSR": "壘起石林的水子之靈"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 96,
+        "atk": 17.5,
+        "def": 12
+    },
+    "special_powers": {
+        "id": "eika_SP",
+        "name": "石符「Stone Woods」",
+        "levels": {
+            "R": {
+                "id": "eika_SP_I",
+                "name": "Easy・初陣・石符「Stone Woods」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "常識度 +30；全隊 🔰 護盾（下一次受到的傷害少 20%）"
+            },
+            "SR": {
+                "id": "eika_SP_II",
+                "name": "Lunatic・瘋狂・石符「Stone Woods」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "常識度 +40；全隊 🔰 護盾（下一次受到的傷害少 25%）"
+            },
+            "SSR": {
+                "id": "eika_SP_III",
+                "name": "Phantasm・幻象・石符「Stone Woods」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "常識度 +50；全隊 🔰 護盾（下一次受到的傷害少 30%）"
+            }
+        }
+    }
+}
