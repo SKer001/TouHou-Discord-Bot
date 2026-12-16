@@ -1,0 +1,15 @@
+{
+    "_說明": "🐗 TH19 東方獸王園 (孫美天、三頭慧之子、豫母都日狹美) 符卡用到的新狀態；格式同 statuses.json (phrase = 符卡說明裡的作用，{v} = 那一檔的數字)。嘲諷、波長錯亂用現有的",
+    "monkey_troop": {"name": "猴群", "emoji": "🐒", "good": true, "duration": "rounds", "default": 3, "max_stacks": 1,
+                     "on": {"round_end": [{"do": "auto_attack", "mult": "value"}]},
+                     "phrase": "每回合結束，每位隊友身邊的猴子各打一隻隨機敵人：那位隊友自己的 ATK × {v}",
+                     "desc": "每回合結束，猴子用這位角色自己的 ATK 幫忙打一隻敵人"},
+    "bear_trap": {"name": "捕獸夾", "emoji": "🪤", "good": false, "duration": "rounds", "default": 1, "max_stacks": 1,
+                  "flags": ["skip_turn", "boss_immune", "cleanse"],
+                  "phrase": "跳過行動",
+                  "desc": "被夾住，跳過回合 (BOSS 無效)"},
+    "no_escape": {"name": "無處可逃", "emoji": "👣", "good": false, "duration": "battle", "default": 1, "max_stacks": 1,
+                  "mods": {"dmg_taken_pct": "value", "dodge_pct": -1},
+                  "phrase": "這場戰鬥受到的傷害 +{v}、閃避歸零",
+                  "desc": "這場戰鬥受到的傷害提升、閃避歸零"}
+}

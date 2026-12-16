@@ -1,0 +1,62 @@
+{
+    "id": "biten",
+    "name": "孫美天",
+    "emoji": "🐒",
+    "category": "th19",
+    "profile": {
+        "title": "小小聖域的大聖",
+        "species": "猿神",
+        "ability": "操縱野生猿猴程度的能力",
+        "description": "住在妖怪之山山麓山姥聖域的猿神，聽信別人的話，深信自己是孫悟空轉世，自稱「幻想鄉的齊天大聖」。表面上是鬼傑組的游擊隊員，其實是日白殘無派去的間諜。手上那根細長的試管，就是她的如意金箍棒。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th19-a9f2b374-a1e8-d0d6",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "小小聖域的大聖",
+            "SR": "幻想鄉的齊天大聖",
+            "SSR": "仙猴神通的猿神"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 96,
+        "atk": 19,
+        "def": 11.6
+    },
+    "special_powers": {
+        "id": "biten_SP",
+        "name": "猿擊「Monkey Magic」",
+        "levels": {
+            "R": {
+                "id": "biten_SP_I",
+                "name": "Easy・初陣・猿擊「Monkey Magic」",
+                "type": "buff",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "全隊 🐒 猴群 3 回合（每回合結束，每位隊友身邊的猴子各打一隻隨機敵人：那位隊友自己的 ATK × 20%）"
+            },
+            "SR": {
+                "id": "biten_SP_II",
+                "name": "Lunatic・瘋狂・猿擊「Monkey Magic」",
+                "type": "buff",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "全隊 🐒 猴群 3 回合（每回合結束，每位隊友身邊的猴子各打一隻隨機敵人：那位隊友自己的 ATK × 25%）"
+            },
+            "SSR": {
+                "id": "biten_SP_III",
+                "name": "Phantasm・幻象・猿擊「Monkey Magic」",
+                "type": "buff",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "全隊 🐒 猴群 3 回合（每回合結束，每位隊友身邊的猴子各打一隻隨機敵人：那位隊友自己的 ATK × 30%）"
+            }
+        }
+    }
+}

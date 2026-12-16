@@ -35,6 +35,7 @@ CATEGORY_INFO = {
     "TH16": ("⭐ 東方天空璋 (TH16)", "Hidden Star in Four Seasons"),
     "TH17": ("🌪️ 東方鬼形獸 (TH17)", "Wily Beast and Weakest Creature"),
     "TH18": ("🐲 東方虹龍洞 (TH18)", "Unconnected Marketeers"),
+    "TH19": ("🐗 東方獸王園 (TH19)", "Unfinished Dream of All Living Ghost"),
 }
 
 REQUIRED_KEYS = ("id", "name", "emoji", "category", "profile", "gacha", "base_stats", "special_powers")

@@ -1,0 +1,62 @@
+{
+    "id": "chiyari",
+    "name": "天火人血槍",
+    "emoji": "💉",
+    "category": "th19",
+    "profile": {
+        "title": "污穢有機物的怪物",
+        "species": "天火人",
+        "ability": "操縱血與火程度的能力",
+        "description": "住在舊血池地獄遺址、靠吸血過活的被詛咒妖怪，地上的人叫她卓柏卡布拉，但她本人很討厭這個名字。覺得血池地獄是樂園、不愛出門；表面上是剛欲同盟的地上隊員，其實是日白殘無派去的間諜。跟饕餮尤魔一見如故，也是火焰貓燐的老朋友。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th19-56a98ce5-6835-7f1d",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "污穢有機物的怪物",
+            "SSR": "舊血池地獄的宅女",
+            "UR": "操縱血與火的天火人"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 134,
+        "atk": 16.5,
+        "def": 19
+    },
+    "special_powers": {
+        "id": "chiyari_SP",
+        "name": "咒血「Cursed Devil」",
+        "levels": {
+            "SR": {
+                "id": "chiyari_SP_I",
+                "name": "Easy・初陣・咒血「Cursed Devil」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 1.4 的傷害，回自己造成傷害的 100% HP；之後自己 📣 嘲諷 2 回合（敵人全部打這位）"
+            },
+            "SSR": {
+                "id": "chiyari_SP_II",
+                "name": "Lunatic・瘋狂・咒血「Cursed Devil」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 1.7 的傷害，回自己造成傷害的 100% HP；之後自己 📣 嘲諷 2 回合（敵人全部打這位）"
+            },
+            "UR": {
+                "id": "chiyari_SP_III",
+                "name": "Phantasm・幻象・咒血「Cursed Devil」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2 的傷害，回自己造成傷害的 100% HP；之後自己 📣 嘲諷 2 回合（敵人全部打這位）"
+            }
+        }
+    }
+}

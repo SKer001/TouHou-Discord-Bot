@@ -30,6 +30,7 @@ ENSEMBLES = {"prismriver": {"name": "🎻 騷靈合奏", "members": ("lunasa", "
              "haniwa": {"name": "🏺 埴輪兵團", "members": ("keiki", "mayumi"), "mult": 1.2},
              "beast_realm": {"name": "🔱 畜生界三巨頭", "members": ("yachie", "saki", "yuuma"), "mult": 1.2},
              "rainbow_market": {"name": "🌈 月虹市場", "members": ("megumu", "chimata", "momoyo"), "mult": 1.2},
+             "hell_master": {"name": "🌑 地獄的主從", "members": ("zanmu", "hisami"), "mult": 1.2},
              }
 # 🧠 想起 (TH11 古明地覺，2026-12-10 統整設計；使用者還沒決定，先照草案做)：重現這場戰鬥裡其他隊友最後放的一招，
 #    那一招的 $ 數字 × 想起倍率；RECALL_FIXED 這些欄位不放大 (回合數、次數、機率、下數、條件)；
