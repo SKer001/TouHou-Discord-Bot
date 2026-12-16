@@ -18,7 +18,7 @@ ALL_GACHA_POOLS = {
     "classic": {"name": "📜 舊作卡池", "desc": "主要主角 + TH01 ~ TH05", "folders": ["Main", "TH01", "TH02", "TH03", "TH04", "TH05"]},
     "th06":    {"name": "🔴 紅魔鄉卡池", "desc": "TH06 東方紅魔鄉", "folders": ["TH06"], "event_only": True},   # 紅霧異變期間開放
     "th07":    {"name": "🌸 妖妖夢卡池", "desc": "TH07 東方妖妖夢 (+ TH07.5 萃香)", "folders": ["TH07"], "event_only": True, "released": False},   # 春雪異變期間開放 (活動之後再設計)
-    "th08":    {"name": "🌕 永夜抄卡池", "desc": "TH08 東方永夜抄", "folders": ["TH08"], "event_only": True, "released": False},   # 永夜抄的活動期間開放 (活動之後再設計)
+    "th08":    {"name": "🌕 永夜抄卡池", "desc": "TH08 東方永夜抄", "folders": ["TH08"], "event_only": True, "released": False},   # 🌙 永夜異變期間開放 (Events/th08_endless_night.json)
     "th09":    {"name": "🌻 花映塚卡池", "desc": "TH09 東方花映塚", "folders": ["TH09"], "event_only": True, "released": False},   # 花映塚的活動期間開放 (活動之後再設計)
     "th10":    {"name": "🍁 風神錄卡池", "desc": "TH10 東方風神錄 (+ TH10.5 衣玖、天子)", "folders": ["TH10"], "event_only": True, "released": False},   # 風神錄的活動期間開放 (活動之後再設計)
     # TH11～TH19 (2026-12-10 統整設計、使用者授權；照代數排 = 每週輪換的順序)：各代的活動期間開放 (活動之後再設計)

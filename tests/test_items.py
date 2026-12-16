@@ -42,13 +42,13 @@ def buttons(v): return {i.label: i for i in v.walk_children() if isinstance(i, d
 
 async def main():
     await udm.init_db()
-    # 預設道具 = 4 + 2 個體力道具 + 28 道招待料理 + 27 種素材 + 紅霧異變、春雪異變活動各 8 個 (素材 5 + 料理 3)
+    # 預設道具 = 4 + 2 個體力道具 + 28 道招待料理 + 27 種素材 + 紅霧異變、春雪異變、永夜異變活動各 8 個 (素材 5 + 料理 3)
     items = await idm.get_all_items()
     check(f"default items {len(items)}", {"yuyuko_dango", "sakuya_scone_tea", "marisa_mushroom_soup", "reimu_onigiri",
-                                          "onsen_zosui", "hell_nabe"} <= set(items) and len(items) == 77)
+                                          "onsen_zosui", "hell_nabe"} <= set(items) and len(items) == 85)
     serve = [v["effect"].get("serve") for v in items.values() if v["category"] == "cuisine"]
-    check("cuisine food 11 / drink 12 / dessert 11 (含兩個活動各 1)",
-          (serve.count("food"), serve.count("drink"), serve.count("dessert")) == (11, 12, 11))
+    check("cuisine food 12 / drink 13 / dessert 12 (含三個活動各 1)",
+          (serve.count("food"), serve.count("drink"), serve.count("dessert")) == (12, 13, 12))
     check("new stamina dishes", [items[k]["effect"]["stamina"] for k in ("onsen_zosui", "hell_nabe")] == [60, 150]
           and all(items[k]["category"] == "consumable" for k in ("onsen_zosui", "hell_nabe")))
     check("effects", [items[k]["effect"]["stamina"] for k in ("yuyuko_dango", "sakuya_scone_tea", "marisa_mushroom_soup", "reimu_onigiri")] == [120, 120, 67, 60])

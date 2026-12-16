@@ -1,0 +1,673 @@
+{
+    "id": "th08_endless_night",
+    "name": "永夜異變",
+    "emoji": "🌙",
+    "series": "TH08 東方永夜抄",
+    "description": "中秋的滿月夜，月亮卻怪怪的——夜晚停在半空，怎麼等都不天亮。迷途竹林深處的永遠亭趁著長夜辦起了賞月宴，兔子們的杵聲一整晚沒停過，宴席的人手缺得厲害。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "eientei_moon_party",
+        "name": "永遠亭的賞月宴",
+        "emoji": "🎑",
+        "desc": "迷途竹林深處的永遠亭，庭院裡的賞月宴一直散不了。兔子們搗年糕、端盤子忙成一團，去幫忙的話，多少能分到一點食材。",
+        "drops": [
+            "evt_carrot",
+            "evt_taro",
+            "evt_lunar_peach",
+            "evt_night_dew",
+            "evt_apricot_kernel"
+        ],
+        "good": {
+            "text": "因幡帝說今天是「兔子的幸運日」，硬塞了一把胡蘿蔔和里芋給你——回頭一看，她正在帳本上記你的名字。",
+            "effect": {
+                "add": {
+                    "evt_carrot": 2,
+                    "evt_taro": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "不小心跟鈴仙對上了眼，在走廊裡繞了好久都走不到廚房……回過神來，籃子裡少了東西。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "賞月宴的搗杵手",
+                "desc": "去永遠亭的賞月宴幫忙了 {n} 次，兔子們搗年糕時開始把杵交給你了。"
+            },
+            "ur": {
+                "name": "永遠亭的榮譽兔子",
+                "desc": "去永遠亭的賞月宴幫忙了 {n} 次，輝夜幫你取了一個兔子名字，因幡帝則幫你開了一個帳戶。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "連迷途竹林深處的永遠亭都找得到路——兔子們懷疑你身上帶著幸運。"
+    },
+    "recipe_title": {
+        "desc": "賞月宴上的每一道菜你都做過了。輝夜說宴會還沒結束，請再來一輪。"
+    },
+    "bestiary_title": {
+        "desc": "永夜裡出現的怪物你全都打倒過了——連月之頭腦也是。"
+    },
+    "items": [
+        {
+            "id": "evt_carrot",
+            "name": "胡蘿蔔",
+            "emoji": "🥕",
+            "category": "material",
+            "desc": "地上兔們在竹林空地種的胡蘿蔔，又甜又脆。因幡帝說拿多少都可以——只是每一根都記在帳上。"
+        },
+        {
+            "id": "evt_taro",
+            "name": "里芋",
+            "emoji": "🥔",
+            "category": "material",
+            "desc": "十五夜又叫「芋名月」，賞月一定要供里芋。永遠亭的芋頭堆得比兔子還高，因為這個晚上一直不結束。"
+        },
+        {
+            "id": "evt_lunar_peach",
+            "name": "月都的桃子",
+            "emoji": "🍑",
+            "category": "material",
+            "desc": "據說是從月之都的桃樹接枝種出來的，香得讓兔子們都忘了搗年糕。永琳嚐了一口說：「跟那邊的比起來還差得遠。」"
+        },
+        {
+            "id": "evt_night_dew",
+            "name": "永夜的夜露",
+            "emoji": "🫧",
+            "category": "material",
+            "desc": "夜晚一直不結束，竹葉上的露水也一直積下去。拿來調飲料很清甜，喝多了好像會分不清現在是幾點。"
+        },
+        {
+            "id": "evt_apricot_kernel",
+            "name": "杏仁",
+            "emoji": "🥜",
+            "category": "material",
+            "desc": "永琳藥櫃裡的杏仁，本來是止咳的藥材。磨成粉做成甜點之後，來拿藥的兔子突然變多了。"
+        },
+        {
+            "id": "evt_taro_stew",
+            "name": "兔子們的十五夜芋煮",
+            "emoji": "🥘",
+            "category": "cuisine",
+            "desc": "里芋和胡蘿蔔燉得軟爛，加一點竹林的藥草提味。地上兔們一人一碗，吃完又回去搗年糕——今晚的十五夜還很長。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_peach_nectar",
+            "name": "輝夜公主的桃子甘露",
+            "emoji": "🧃",
+            "category": "cuisine",
+            "desc": "月都的桃子加上永夜的夜露調成的甘露，甜得清清淡淡。輝夜說這是「難題」的獎品，可惜到現在還沒有人答對過。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_almond_tofu",
+            "name": "月之頭腦的杏仁豆腐",
+            "emoji": "🍮",
+            "category": "cuisine",
+            "desc": "永琳照著藥方的比例做的杏仁豆腐，口感滑得像月光。配方精準到小數點後三位，所以每一碗都一模一樣。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_taro_stew": {
+            "evt_taro": 1,
+            "evt_carrot": 1,
+            "mat_herb": 1,
+            "mat_seasoning": 1
+        },
+        "evt_peach_nectar": {
+            "evt_lunar_peach": 1,
+            "evt_night_dew": 1
+        },
+        "evt_almond_tofu": {
+            "evt_apricot_kernel": 1,
+            "mat_milk": 1,
+            "mat_sugar": 1
+        }
+    },
+    "guests": {
+        "eientei_rabbit": {
+            "name": "永遠亭的兔子",
+            "emoji": "🐇",
+            "favorite": "evt_taro_stew",
+            "hint": "牠們說搗了一整晚的年糕，手都酸了，想吃點有胡蘿蔔的熱食……",
+            "lines": {
+                "high": "（耳朵豎得直直的）公主說今晚放假！我要{order}！",
+                "mid": "{order}。快一點，帝大人在數兔子了……",
+                "low": "{order}……（耳朵垂下來）年糕搗不完，夜晚也過不完……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "兔子們的宵夜鋪",
+                    "desc": "招待了 {n} 次永遠亭的兔子，神社的院子裡多了好幾個兔子洞。"
+                },
+                "ur": {
+                    "name": "永遠亭兔子的恩人",
+                    "desc": "端了 {n} 次芋煮給永遠亭的兔子，因幡帝說要把你的名字刻在幸運兔的石碑上 (收費另計)。"
+                }
+            }
+        },
+        "terakoya_kid": {
+            "name": "寺子屋的孩子",
+            "emoji": "🎒",
+            "favorite": "evt_almond_tofu",
+            "hint": "孩子說慧音老師講的歷史好長好長，想吃點甜甜滑滑的東西……",
+            "lines": {
+                "high": "今天的夜好長，慧音老師說不用上課！我要{order}！",
+                "mid": "{order}……吃完還要回去寫作業。",
+                "low": "{order}……天一直不亮，作業也一直寫不完……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "寺子屋的課後點心鋪",
+                    "desc": "招待了 {n} 次寺子屋的孩子，神社開始被當成下課後的集合地點。"
+                },
+                "ur": {
+                    "name": "比慧音老師更受歡迎",
+                    "desc": "端了 {n} 次杏仁豆腐給寺子屋的孩子，慧音老師說要找你談談「偏食」的問題。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th08"
+        }
+    },
+    "quests": [
+        {
+            "id": "moon_party_help",
+            "name": "賞月宴的幫手",
+            "type": "explore_location",
+            "target": "eientei_moon_party",
+            "count": 10,
+            "desc": "夜晚一直不結束，永遠亭的賞月宴也一直散不了。去幫兔子們搗搗年糕、端端盤子吧——順便看看永遠亭的廚房有什麼。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "eirin_menu",
+            "name": "永琳的宴席菜單",
+            "type": "cook_each",
+            "target": [
+                "evt_taro_stew",
+                "evt_peach_nectar",
+                "evt_almond_tofu"
+            ],
+            "count": 1,
+            "desc": "永琳開了一張宴席菜單，比例精準到小數點後三位。照著每道都做一次吧。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_eientei_rabbit",
+            "name": "款待永遠亭的兔子",
+            "type": "serve_guest",
+            "target": "eientei_rabbit",
+            "count": 5,
+            "desc": "搗了一整晚年糕的兔子溜來神社偷懶。給牠們一頓熱飯，帝大人不會發現的——大概。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_terakoya_kid",
+            "name": "寺子屋的下課時間",
+            "type": "serve_guest",
+            "target": "terakoya_kid",
+            "count": 5,
+            "desc": "天一直不亮，寺子屋的孩子們跑來神社玩。招待得好，慧音老師說不定會來道謝。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "endless_banquet",
+            "name": "散不了的賞月宴",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "在神社重現永遠亭的宴席。夜晚還很長，端出再多活動料理都不嫌多。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "eientei_service",
+            "name": "永遠亭級的款待",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "像永琳替病人配藥那樣，在客人開口之前就端上他心裡最想吃的那一道。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "night_prayer",
+            "name": "永夜中的祈願",
+            "type": "gacha_pool",
+            "target": "th08",
+            "count": 50,
+            "desc": "天一直不亮，賽錢箱倒是一直有人投。向永夜抄卡池祈願，說不定能遇見竹林深處的住人。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "night_watch",
+            "name": "找回真正的月亮",
+            "type": "daily",
+            "count": 5,
+            "desc": "異變期間到神社報到 5 天。靈夢說這叫「守夜」，其實是在等天自己亮。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_night_small",
+            "name": "永夜裡的小騷動",
+            "type": "ura_kill",
+            "target": [
+                "night_firefly_swarm",
+                "stopped_clock",
+                "moon_starved_beast"
+            ],
+            "count": 15,
+            "desc": "裏世界的長夜裡跑出了螢火蟲群、停擺的座鐘和渴望滿月的妖獸。在 🎪 活動關卡把牠們打回去吧——勸走的也算。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_fake_resolvers",
+            "name": "識破冒牌的解決者",
+            "type": "ura_kill",
+            "target": "fake_resolver_duo",
+            "count": 3,
+            "desc": "一人一妖的冒牌組合到處「解決異變」，打錯人打得特別起勁。打倒他們三次，讓他們知道真正的解決者是誰。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_night_eirin",
+            "name": "揪出換掉月亮的人",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "把滿月換成假月亮的，是永遠亭的月之頭腦。在天亮之前打倒她——雖然天本來就不會亮。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_eientei_vault",
+            "name": "永遠亭的寶物庫",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "歷史書、羽衣、歌本……從裏世界帶回三件永夜異變的東西。因幡帝說要收保管費。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_out_of_night",
+            "name": "平安走出永夜",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "在沒有盡頭的夜裡待太久，會連自己是什麼時候出門的都忘了。成功撤離三次吧。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "永夜中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "天一直不亮，依然提著燈走上了博麗神社的石階。"
+        },
+        {
+            "id": "resolver",
+            "name": "永夜異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "在天亮之前，你見證了整場異變的始末。"
+        },
+        {
+            "id": "true_moon",
+            "name": "找回滿月的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "從神社的廚房到永遠亭的深處，你把真正的滿月找了回來，讓夜晚終於可以結束。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)。🔍 斥候不受永夜影響 = 另一個環境狀態 −10% 打空抵銷 (同一類 env 相加)；🦉 夜盲、🌀 波長錯亂沿用現有狀態",
+        "environment": {
+            "name": "永夜",
+            "emoji": "🌃",
+            "desc": "我方普攻、單體招 10% 打空 (🔍 斥候不受影響)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_endless_night"
+            ],
+            "class_statuses": {
+                "scout": [
+                    "fest_night_eyes"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "night_firefly_swarm",
+            "stopped_clock",
+            "moon_starved_beast"
+        ],
+        "elite": "fake_resolver_duo",
+        "boss": "night_eirin",
+        "statuses": {
+            "fest_endless_night": {
+                "name": "永夜",
+                "emoji": "🌃",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "miss_pct": 0.1
+                },
+                "desc": "普攻、單體招 10% 打空 (🎪 活動環境；🔍 斥候另外 −10% 抵銷)"
+            },
+            "fest_night_eyes": {
+                "name": "習慣夜路",
+                "emoji": "🌠",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "miss_pct": -0.1
+                },
+                "desc": "斥候不受永夜影響：抵銷 10% 打空 (🎪 活動環境)"
+            },
+            "fest_eternity": {
+                "name": "永遠之術",
+                "emoji": "♾️",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "dmg_taken_pct": "-value"
+                },
+                "desc": "受到的傷害降低 (法具)"
+            }
+        },
+        "enemies": {
+            "night_firefly_swarm": {
+                "name": "永夜的螢火蟲群",
+                "emoji": "🪲",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "firefly_dance",
+                        "name": "螢光亂舞",
+                        "do": "attack_one",
+                        "mult": 1,
+                        "status": "night_blind",
+                        "status_value": 0.2,
+                        "turns": 2,
+                        "cd": 3
+                    }
+                ],
+                "desc": "被不會結束的夜晚引出來的螢火蟲，一閃一閃地很難打中。15% 閃避普攻和單體招；螢光亂舞打中會夜盲 2 回合。"
+            },
+            "stopped_clock": {
+                "name": "停擺的老座鐘",
+                "emoji": "🕰️",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "endless_hour",
+                        "name": "永夜之刻",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "夜晚停住之後，這座成了付喪神的老座鐘也跟著不走了，硬得像一塊鐵。"
+            },
+            "moon_starved_beast": {
+                "name": "渴望滿月的妖獸",
+                "emoji": "🐾",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "drink_moonlight",
+                        "name": "吸取月光",
+                        "do": "heal_self",
+                        "value": 0.15,
+                        "when_hp_below": 0.7
+                    }
+                ],
+                "desc": "月亮被換成假的，靠滿月長力氣的妖獸餓得發狂。受傷了就吸月光回血。"
+            },
+            "fake_resolver_duo": {
+                "name": "冒牌的異變解決組",
+                "emoji": "🎭",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "duo_combo",
+                        "name": "雙人連攜",
+                        "do": "attack_one",
+                        "mult": 0.6,
+                        "hits": 3
+                    },
+                    {
+                        "id": "human_youkai_combo",
+                        "name": "人妖合體技",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    }
+                ],
+                "desc": "看到永夜異變也跑出來「解決」的一人一妖，打得比誰都起勁，就是搞錯了對象。雙人連攜會連打三下。"
+            },
+            "night_eirin": {
+                "name": "永夜・八意永琳",
+                "emoji": "🏹",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "apollo_13",
+                        "name": "天呪「阿波羅 13」",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "astronomic_burial",
+                        "name": "秘術「天文密葬法」",
+                        "do": "attack_one",
+                        "mult": 1.5,
+                        "status": "night_blind",
+                        "status_value": 0.2,
+                        "turns": 2
+                    },
+                    {
+                        "id": "hourai_drug",
+                        "name": "禁藥「蓬萊之藥」",
+                        "do": "heal_self",
+                        "value": 0.1,
+                        "when_hp_below": 0.5,
+                        "cd": 8
+                    },
+                    {
+                        "id": "heaven_spider_net",
+                        "name": "天網蛛網捕蝶之法",
+                        "do": "attack_all",
+                        "mult": 1.3,
+                        "phase2": true
+                    }
+                ],
+                "desc": "把滿月換成假月亮的月之頭腦。血少時會喝下蓬萊之藥回血，第二階段張開天網打全體。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_wriggle_light",
+                    "莉格露的螢火",
+                    "💡",
+                    "莉格露放出來照路的螢火，裝在紙燈籠裡一整晚都不會熄。螢火蟲們說這是借的，天亮了要還——可是天一直不亮。"
+                ],
+                [
+                    "fest_mystia_songbook",
+                    "夜雀的歌本",
+                    "🎤",
+                    "米斯蒂婭在路邊攤唱的歌全抄在這本子上，歌詞大多是「八目鰻好好吃」。翻開來讀的人，眼前會暗一下。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_keine_history",
+                    "慧音的歷史書",
+                    "📘",
+                    "上白澤慧音寫的幻想鄉歷史，有幾頁是空白的——那是永夜那晚被她「吃掉」、藏起來保護人里的那一段。"
+                ],
+                [
+                    "fest_celestial_robe",
+                    "天之羽衣",
+                    "🥻",
+                    "竹取物語裡，月之使者帶來接走輝夜的羽衣，穿上就會忘記地上的一切。永遠亭把它收在最深的箱子裡，輝夜說：「我才不要穿。」"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_true_full_moon",
+                    "真正的滿月",
+                    "🌕",
+                    "被永琳藏起來的那一輪真正的滿月。捧在手裡的時候，竹林、人里和整個幻想鄉都亮了起來——夜晚終於可以結束了。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_eternity_relic": {
+                "name": "永遠之術",
+                "emoji": "♾️",
+                "type": "blessing",
+                "passive": "fest_eternity",
+                "values": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "class": "guard",
+                "class_bonus": {
+                    "add": 0.05
+                },
+                "desc": "輝夜操縱永遠的能力，讓身上的東西不再改變。受到的傷害 −10／15／20%，🛡️ 守護者再 −5% (🎪 永夜異變)"
+            },
+            "fest_mind_shaker_relic": {
+                "name": "赤眼催眠",
+                "emoji": "🎯",
+                "type": "ofuda",
+                "uses": [
+                    1,
+                    2,
+                    3
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "wave_confusion",
+                    "target": "enemy_one",
+                    "turns": 1
+                },
+                "class": "scout",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "用鈴仙的狂氣之瞳看一眼，讓一隻敵人的波長錯亂，下一次行動改打自己的同伴 (🎪 永夜異變)"
+            }
+        },
+        "events": {
+            "fest_moon_party_leftovers": {
+                "type": "good",
+                "name": "賞月宴的剩菜",
+                "emoji": "🥘",
+                "effect": {
+                    "do": "heal_all",
+                    "pct": 0.3
+                },
+                "text": "搗完年糕的兔子們分了你們一鍋芋煮：「公主說客人要好好招待，剩菜不吃也是浪費。」全隊回 30% HP。"
+            },
+            "fest_night_without_end": {
+                "type": "bad",
+                "name": "天一直不亮",
+                "emoji": "🌑",
+                "effect": {
+                    "do": "sanity",
+                    "floor_mult": -3
+                },
+                "text": "走了好久好久，天空還是一樣黑，月亮還是一樣假。大家越走越不安，開始懷疑自己是不是在原地打轉。"
+            },
+            "fest_tewi_sale": {
+                "type": "special",
+                "name": "因幡帝的推銷",
+                "emoji": "🐇",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "因幡帝笑咪咪地湊過來：「這是永遠亭倉庫裡的寶貝，今天是兔子的幸運日，算你便宜一點～」(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

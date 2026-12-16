@@ -1,4 +1,4 @@
-"""🎪 活動關卡模擬 (2026-12-07，春雪異變建檔用)：活動進行中出發，一局能做多少裏世界活動任務、活動關卡跟紅霧異變比強度
+"""🎪 活動關卡模擬 (2026-12-07 春雪異變建檔用；2026-12-17 加永夜異變)：活動進行中出發，一局能做多少裏世界活動任務、活動關卡跟紅霧異變比強度
 
 用法 (在專案根目錄)：python tools/ura_sim/fest/fest_sim.py [每格局數，預設 300] [輸出前綴]
 輸出 tools/ura_sim/fest/out/<前綴>_out.txt / .json (不要 commit)。
@@ -165,20 +165,30 @@ CASES = [   # (名稱, 隊伍, 背包, 活動, 打完第幾區撤離, 有 🎪 �
     ("紅霧 一般隊 一般背包 第3區撤離 刷活動", A, "一般", "th06_scarlet_mist", 3, True),
     ("紅霧 一般隊 一般背包 第5區撤離 刷活動", A, "一般", "th06_scarlet_mist", 5, True),
     ("紅霧 強隊 重裝 第5區撤離 刷活動", D, "重裝", "th06_scarlet_mist", 5, True),
+    ("永夜 一般隊 一般背包 第3區撤離", A, "一般", "th08_endless_night", 3, False),
+    ("永夜 一般隊 一般背包 第3區撤離 刷活動", A, "一般", "th08_endless_night", 3, True),
+    ("永夜 一般隊 一般背包 第5區撤離 刷活動", A, "一般", "th08_endless_night", 5, True),
+    ("永夜 強隊 重裝 第5區撤離 刷活動", D, "重裝", "th08_endless_night", 5, True),
 ]
 KEEP = [   # 背包滿了也撿活動寶物 (驗證「帶出寶物」偏少是不是背包的關係)
     ("一般隊 一般背包 第3區撤離 刷活動 留寶物", A, "一般", "th07_spring_snow", 3, True),
     ("一般隊 一般背包 第5區撤離 刷活動 留寶物", A, "一般", "th07_spring_snow", 5, True),
     ("強隊 重裝 第5區撤離 刷活動 留寶物", D, "重裝", "th07_spring_snow", 5, True),
+    ("紅霧 一般隊 一般背包 第3區撤離 刷活動 留寶物", A, "一般", "th06_scarlet_mist", 3, True),
+    ("紅霧 一般隊 一般背包 第5區撤離 刷活動 留寶物", A, "一般", "th06_scarlet_mist", 5, True),
+    ("紅霧 強隊 重裝 第5區撤離 刷活動 留寶物", D, "重裝", "th06_scarlet_mist", 5, True),
+    ("永夜 一般隊 一般背包 第3區撤離 刷活動 留寶物", A, "一般", "th08_endless_night", 3, True),
+    ("永夜 一般隊 一般背包 第5區撤離 刷活動 留寶物", A, "一般", "th08_endless_night", 5, True),
+    ("永夜 強隊 重裝 第5區撤離 刷活動 留寶物", D, "重裝", "th08_endless_night", 5, True),
 ]
 
 ONLY = sys.argv[3] if len(sys.argv) > 3 else ""   # 只跑名稱有這幾個字的
 
 if __name__ == "__main__":
     jobs = [(n, t, b, f, z, p, 9000 + (i % 4)) for i, (n, t, b, f, z, p) in enumerate(CASES) if not ONLY or ONLY in n]
-    jobs += [(n, t, b, f, z, p, 9001 + i, True) for i, (n, t, b, f, z, p) in enumerate(KEEP) if not ONLY or ONLY in n]   # 春雪 / 紅霧同一組 seed
+    jobs += [(n, t, b, f, z, p, 9001 + i % 3, True) for i, (n, t, b, f, z, p) in enumerate(KEEP) if not ONLY or ONLY in n]   # 春雪 / 紅霧 / 永夜同一組 seed
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    with ProcessPoolExecutor(max_workers=8, max_tasks_per_child=1) as ex:
+    with ProcessPoolExecutor(max_workers=int(os.environ.get("SIM_WORKERS", 8)), max_tasks_per_child=1) as ex:
         res = list(ex.map(job, jobs))
     json.dump(res, open(os.path.join(HERE, "out", f"{PREFIX}_out.json"), "w", encoding="utf-8"), ensure_ascii=False)
     lines = []

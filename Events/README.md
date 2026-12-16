@@ -58,7 +58,7 @@
 - **活動檔只放內容** (程式 `Database/ura/fest.py`、讀取 `Database/ura/data.fests()`)：
   | 欄位 | 內容 |
   |---|---|
-  | `environment {name, emoji, desc, statuses: [狀態], class_statuses: {職業: [狀態]}, money_mult}` | 🎪 房間的戰鬥裡全隊套用 `statuses`，那個職業再加 `class_statuses`，打倒敵人的錢 × `money_mult`；狀態用 `duration: "battle"` (打完就消失)。`desc` 寫在門上和戰鬥畫面。「某職業不受影響」= `class_statuses` 給那個職業一個反向的狀態 (同一類 `group: "env"` 相加抵銷；春雪異變的 ATK −10% / 攻擊手 +10%) |
+  | `environment {name, emoji, desc, statuses: [狀態], class_statuses: {職業: [狀態]}, money_mult}` | 🎪 房間的戰鬥裡全隊套用 `statuses`，那個職業再加 `class_statuses`，打倒敵人的錢 × `money_mult`；狀態用 `duration: "battle"` (打完就消失)。`desc` 寫在門上和戰鬥畫面。「某職業不受影響」= `class_statuses` 給那個職業一個反向的狀態 (同一類 `group: "env"` 相加抵銷；春雪異變的 ATK −10% / 攻擊手 +10%、永夜異變的打空 10% / 斥候 −10%) |
   | `normals [敵人]`、`elite`、`boss` | 🎪 戰鬥的敵人從 `normals` 抽 (隻數照原本的門)；🎪 精英 = `elite` + `normals` 小弟；🎪 精英門 25% 換成 `boss` (一局最多一次，數值 HP ×6、ATK ×1.5、DEF ×1.4，當成 BOSS 戰：不能逃、有第二階段、不狂暴)；🎪 寶箱怪也用 `elite` |
   | `enemies {id: {...}}` | 格式同 `Database/ura/data/enemies.json`；招式施加的狀態要數值時寫 `status_value` (例 `debuff_atk` 0.15 = ATK −15%) |
   | `statuses {id: {...}}` | 格式同 `statuses.json`；新的修正：`dodge_pct` 閃避 (只閃單體)、`lifesteal_pct` 打出的傷害回成 HP |
@@ -67,6 +67,7 @@
   | `events {id: {...}}` | 格式同 `events.json` (`type` good / bad / special)；🎪 事件門照 40 / 30 / 30 抽這裡的事件；`effect.do` 多一種 `buy_fest_treasure` (`cost` × 區域數換 1 個活動寶物，`choice: true`) |
 - id 不要跟一般資料撞名 (紅霧異變全部用 `fest_` 開頭或自己的名字)；測試會檢查招式用到的狀態都存在。
 - 敵人招式施加 `skip_turn` 的狀態 (例 `freeze` 凍住) 給我方 ➔ 那位隊友那回合不能動；還沒動的人全被凍住就自動跳過我方回合 (`combat.can_act`，2026-12-07 春雪異變的冬之妖精)。
+- 敵人招式施加 🦉 夜盲 (`night_blind`，`status_value` = 打空機率) 給我方 ➔ 普攻、單體招有機率打空，跟環境的 `miss_pct` 相加 (全體招照樣打中；2026-12-17 永夜異變的螢火蟲群、永琳)。御札 `active.do: apply` 給敵人 🌀 波長錯亂 (`wave_confusion`) ➔ 那隻下一次行動改普攻自己的同伴，沒有同伴 (例如單獨出場的活動 BOSS) 就照常行動。
 
 ## 📜 活動任務 (`quests` / `quest_titles`)
 | `type` | `target` | 進度怎麼算 |
@@ -88,7 +89,7 @@
 - **只在活動進行中計數**。一輪 = 「活動 id + 這次開始時間」：活動結束後再用 `/admin-event start` 開一次 ➔ 新的一輪，進度與領取都從 0 開始 (勾到本來就在進行中的活動只會改結束時間，那一輪不變) (auto_start 沒有紀錄時那一輪叫 `<id>:auto`)。
 - 🗓️ **每週輪換開始後**：一輪 = 「活動 id + 那個週一」，**每週一是新的一輪** (下週還是同一個活動也一樣)，獎勵可以再領全額；同一週被手動活動暫停再接回、或延長，都還是同一輪。
 - 領取：完成 + 這一輪沒領過 + 活動進行中才能領；**活動 (或這一輪) 結束後沒領的就沒了**。結束前 24 小時內還有完成沒領的任務會私訊提醒一次 (`/notify` 的「⏰ 活動任務快結束」；輪換後每一輪一次 = 每週日)。
-- 🗓️ 次數要在**一週內做得完** (每週一歸零，稱號跨週累積幫不了一週做不完的任務)：`daily` 簽到最多 5 (一週可以漏 2 天；2026-12-10 使用者定案，紅霧、春雪都是 5)。
+- 🗓️ 次數要在**一週內做得完** (每週一歸零，稱號跨週累積幫不了一週做不完的任務)：`daily` 簽到最多 5 (一週可以漏 2 天；2026-12-10 使用者定案，紅霧、春雪、永夜都是 5)。
 - 活動稱號的 id = `event_<活動 id>_<稱號 id>` (放在 `/profile` 稱號分組「🎪 活動」)；`min_quests` 算的是**這個活動所有輪加總領過幾種不同的任務** (同一個任務在不同輪各領一次只算一種)。
 - 格式檢查：`Database/events.validate_quests(活動)` (測試會檢查所有活動檔)。
 

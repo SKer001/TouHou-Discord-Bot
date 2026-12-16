@@ -79,14 +79,15 @@ check("treasure_info desc", len(data.treasure_info("fest_gungnir_shard")["desc"]
 # 📖 怪物圖鑑 (Database/ura/bestiary.py)
 from Database.ura import bestiary as BX
 secs = BX.sections()
-check("bestiary sections", [x["key"] for x in secs] == ["zone:bamboo", "zone:makai", "zone:mountain", "zone:netherworld", "zone:higan", "fest:th06_scarlet_mist", "fest:th07_spring_snow"]   # ❄️ 春雪異變 (2026-12-07)
+check("bestiary sections", [x["key"] for x in secs] == ["zone:bamboo", "zone:makai", "zone:mountain", "zone:netherworld", "zone:higan", "fest:th06_scarlet_mist", "fest:th07_spring_snow",
+                                                     "fest:th08_endless_night"]   # ❄️ 春雪異變 (2026-12-07)、🌙 永夜異變 (2026-12-17)
       and all(len(x["enemies"]) == 5 for x in secs))
 eids = [e for x in secs for e, _ in x["enemies"]]
-check("bestiary no duplicates", len(eids) == len(set(eids)) == 35)
+check("bestiary no duplicates", len(eids) == len(set(eids)) == 40)
 check("roles", [r for _, r in secs[0]["enemies"]] == ["normal", "normal", "normal", "elite", "boss"] and secs[-1]["enemies"][-1][1] == "fest_boss")
 kz = {e: 1 for e, _ in secs[0]["enemies"]}
 pg = BX.progress(kz)
-check("progress", pg["base"] == (5, 25) and pg["sections"]["zone:bamboo"] == (5, 5) and pg["fest"] == {"th06_scarlet_mist": (0, 5), "th07_spring_snow": (0, 5)})
+check("progress", pg["base"] == (5, 25) and pg["sections"]["zone:bamboo"] == (5, 5) and pg["fest"] == {"th06_scarlet_mist": (0, 5), "th07_spring_snow": (0, 5), "th08_endless_night": (0, 5)})
 check("reward ready", BX.reward_ready(kz, "zone:bamboo") and not BX.reward_ready(kz, "zone:makai") and not BX.reward_ready(kz, "all"))
 check("all ready", BX.reward_ready({e: 1 for x in secs[:5] for e, _ in x["enemies"]}, "all"))
 check("reward amounts", BX.reward_info("zone:bamboo")["money"] == 200000 and BX.reward_info("all")["exp"] == 750
@@ -1317,6 +1318,60 @@ hp0 = ma["hp"]
 check("gap ofuda on boss", combat.use_ofuda(b, "p0", "e0", Rng()) is None and status.has(boss, "fest_yukari_gap"))
 combat.enemy_phase(b, Rng())
 check("boss skipped by gap", ma["hp"] == hp0 and any("動不了" in x for x in b["battle"]["log"]) and not status.has(boss, "fest_yukari_gap"))
+
+# 🌙 永夜異變 (2026-12-17)：🌃 永夜 我方普攻、單體招 10% 打空，🔍 斥候另外 −10% 抵銷 (同一類 env 相加)；錢 × 1.5
+b = battle(team=(("marisa", "SR"), ("koakuma", "SR")), foes=("night_firefly_swarm",))
+ma, ko, ff = b["party"][0], b["party"][1], b["battle"]["foes"][0]
+mult0 = b["battle"]["money_mult"]
+FEST.apply_environment(b, b["battle"], "th08_endless_night")
+check("endless night env", abs(status.mod(ma, "miss_pct") - 0.1) < 1e-9 and abs(status.mod(ko, "miss_pct")) < 1e-9
+      and status.has(ko, "fest_night_eyes") and not status.has(ma, "fest_night_eyes") and b["battle"]["money_mult"] == mult0 * 1.5)
+# 🪲 螢光亂舞：打一位，打中 🦉 夜盲 20% 2 回合 (沿用米斯蒂婭的夜盲)，冷卻 3 ➔ 跟永夜疊起來 30%；斥候只剩夜盲 20%
+status.apply(ma, "taunt")
+combat._foe_act(b, ff, Rng([0.0]))   # 0.0 ➔ 放招，嘲諷 ➔ 打魔理沙
+check("firefly blinds ally", status.has(ma, "night_blind") and abs(status.mod(ma, "miss_pct") - 0.3) < 1e-9
+      and ff["cds"].get("firefly_dance", 0) > 0)
+status.apply(ko, "night_blind", turns=2, value=0.2, fresh=True)
+check("scout only blind", abs(status.mod(ko, "miss_pct") - 0.2) < 1e-9)
+ff["hp"] = 9999
+check("miss under 30%", combat.deal(b, ma, ff, 1.0, Rng([0.25]), single=True) == 0 and any("打空了" in x for x in b["battle"]["log"]))
+check("hit over 30%", combat.deal(b, ma, ff, 1.0, Rng([0.35, 0.99]), single=True) > 0)   # 0.99 ➔ 沒被閃開
+check("aoe ignores miss", combat.deal(b, ma, ff, 1.0, Rng([0.0])) > 0)
+combat.finish(b)
+check("endless night ends with battle", not any(status.has(m, s) for m in b["party"] for s in ("fest_endless_night", "fest_night_eyes")))
+# ♾️ 永遠之術 (被動)：受到的傷害 −10 / 15 / 20%，🛡️ 守護者再 −5%
+b = battle(team=(("marisa", "SR"), ("meiling", "SR")), foes=("stopped_clock",))
+ma, me, sc = b["party"][0], b["party"][1], b["battle"]["foes"][0]
+d0 = combat.deal(b, sc, ma, 3.0, Rng([0.99]), single=True)
+ma["hp"] = combat.max_hp(ma)
+R._equip(ma, {"rid": "fest_eternity_relic", "tier": 2})
+R._equip(me, {"rid": "fest_eternity_relic", "tier": 2})
+d1 = combat.deal(b, sc, ma, 3.0, Rng([0.99]), single=True)
+check(f"eternity -20% ({d0} ➔ {d1})", abs(status.mod(ma, "dmg_taken_pct") + 0.2) < 1e-9 and abs(d1 - d0 * 0.8) <= 1)
+check("eternity guard -25%", abs(status.mod(me, "dmg_taken_pct") + 0.25) < 1e-9)
+# 🎯 赤眼催眠 (御札)：一隻敵人 🌀 波長錯亂，下一次行動改打自己的同伴 (沿用鈴仙的波長錯亂)；🔍 斥候 +1 次
+b = battle(team=(("koakuma", "SR"),), foes=("stopped_clock", "moon_starved_beast"))
+ko, c1, c2 = b["party"][0], b["battle"]["foes"][0], b["battle"]["foes"][1]
+rel = {"rid": "fest_mind_shaker_relic", "tier": 0, "left": 1}
+R._equip(ko, rel)
+check("eye scout +1", rel["left"] == 2)
+hp_ko, hp_c1 = ko["hp"], c1["hp"]
+check("eye ofuda", combat.use_ofuda(b, ko["uid"], c2["uid"], Rng()) is None and status.has(c2, "wave_confusion") and rel["left"] == 1)
+combat._foe_act(b, c2, Rng([0.99]))
+check("confused foe hits its ally", c1["hp"] < hp_c1 and ko["hp"] == hp_ko and not status.has(c2, "wave_confusion"))
+# 活動 BOSS 是單獨出場：錯亂沒有同伴可以打 ➔ 照常行動 (御札次數照扣；設計寫明「沒有同伴就照常行動」)
+b = battle(team=(("koakuma", "SR"),), foes=("night_eirin",), kind="boss", floor=10)
+ko, boss = b["party"][0], b["battle"]["foes"][0]
+ko["relic"] = {"rid": "fest_mind_shaker_relic", "tier": 0, "left": 1}
+check("eye on solo boss", combat.use_ofuda(b, ko["uid"], boss["uid"], Rng()) is None and status.has(boss, "wave_confusion"))
+hp0 = ko["hp"]
+combat._foe_act(b, boss, Rng([0.99]))
+check("solo boss acts normally", ko["hp"] < hp0)
+# 🏹 永夜・八意永琳：阿波羅 13 全體、天文密葬法 單體 ×1.8 + 夜盲、蓬萊之藥 血少回血、第二階段天網全體 ×1.3
+ei = data.enemies()["night_eirin"]
+check("eirin skills", [(s["id"], s["do"]) for s in ei["skills"]] == [("apollo_13", "attack_all"), ("astronomic_burial", "attack_one"),
+                                                                      ("hourai_drug", "heal_self"), ("heaven_spider_net", "attack_all")]
+      and ei["skills"][1]["status"] == "night_blind" and ei["skills"][3].get("phase2") and not ei["skills"][0].get("phase2"))
 
 # ---------------- 決定性：同一個進度 + 同一個動作 = 同一個結果 ----------------
 a = new(seed="det"); b2 = json.loads(json.dumps(a))

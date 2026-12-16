@@ -1,4 +1,4 @@
-"""🎪 活動戰鬥難度比較 (2026-12-07)：同一隊、滿血、同一區，打一場活動戰鬥 (小怪 / 精英 / 活動 BOSS)，比兩個活動的勝率和剩下的血
+"""🎪 活動戰鬥難度比較 (2026-12-07；2026-12-17 加永夜異變)：同一隊、滿血、同一區，打一場活動戰鬥 (小怪 / 精英 / 活動 BOSS)，比各活動的勝率和剩下的血
 
 用法 (在專案根目錄)：python tools/ura_sim/fest/fest_battle.py [每格場數，預設 400]
 自動玩家照 tools/ura_sim/spells.py 的 battle_turn (會放符卡、用道具)；戰鬥在 🎪 房間裡打，環境效果照活動。
@@ -56,20 +56,21 @@ def job(args):
 M, S = 0.65, 0.9
 A = [("marisa", "SR", M), ("meiling", "SR", M), ("daiyousei", "SR", M)]
 D = [("flandre", "UR", S), ("yumeko", "SSR", S), ("daiyousei", "SR", S)]
+AS = [("marisa", "SR", M), ("koakuma", "SR", M), ("daiyousei", "SR", M)]   # 🔍 有斥候 (小惡魔) 的一般隊：永夜的打空斥候不受影響
 KINDS = {"battle": "小怪", "elite": "精英", "boss": "活動 BOSS"}
+FESTS = {"th06_scarlet_mist": "紅霧", "th07_spring_snow": "春雪", "th08_endless_night": "永夜"}
 
 if __name__ == "__main__":
     jobs = []
-    for team_name, team, zones in (("一般隊 SR 0.65", A, (1, 3, 5)), ("強隊 UR 0.9", D, (5, 7))):
+    for team_name, team, zones in (("一般隊 SR 0.65", A, (1, 3, 5)), ("斥候隊 SR 0.65", AS, (3, 5)), ("強隊 UR 0.9", D, (5, 7))):
         for zone in zones:
             for kind in KINDS:
-                for fest in ("th06_scarlet_mist", "th07_spring_snow"):
-                    jobs.append((team_name, team, fest, zone, kind, 100 * zone + len(kind)))   # 兩個活動同一個 seed
+                for fest in FESTS:
+                    jobs.append((team_name, team, fest, zone, kind, 100 * zone + len(kind)))   # 各活動同一個 seed
     with ProcessPoolExecutor(max_workers=10, max_tasks_per_child=1) as ex:
         res = list(ex.map(job, jobs))
     by = {}
     for r in res:
         by.setdefault((r["label"], r["zone"], r["kind"]), {})[r["fest"]] = r
     for (label, zone, kind), d in by.items():
-        a, b = d["th06_scarlet_mist"], d["th07_spring_snow"]
-        print(f"{label} 第 {zone} 區 {KINDS[kind]:<6}：紅霧 勝 {a['win']:.0%}・剩血 {a['hp']:.0%} ／ 春雪 勝 {b['win']:.0%}・剩血 {b['hp']:.0%}")
+        print(f"{label} 第 {zone} 區 {KINDS[kind]:<6}：" + " ／ ".join(f"{FESTS[f]} 勝 {d[f]['win']:.0%}・剩血 {d[f]['hp']:.0%}" for f in FESTS))

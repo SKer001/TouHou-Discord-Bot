@@ -164,6 +164,23 @@ async def main():
           == "在「🎪 🔴 紅魔鄉卡池・紅霧異變限定」祈願 {p} 抽")   # 2026-11-24 起 from 開的一般卡池也算這個活動的卡池
     check("goal event pool warns", "還沒有活動限定卡池" in events.quest_goal({"type": "gacha_event_pool", "count": 5},
                                                                      {**ev, "gacha": {}}, items))
+    # 🌙 永夜異變 (2026-12-17)：13 個任務的類型、次數、獎勵跟春雪異變一一對應；稱號門檻同紅霧、春雪
+    allev = events.load_events()
+    if "th08_endless_night" in allev:
+        yn, ss = allev["th08_endless_night"], allev["th07_spring_snow"]
+        shape = lambda e: [(q["type"], events.quest_need(q), q["reward"]["money"], q["reward"]["exp"]) for q in e["quests"]]
+        check("th08 quests mirror th07", shape(yn) == shape(ss) and len({q["id"] for q in yn["quests"]}) == 13)
+        check("th08 titles", [(t["rarity"], t["name"], t["min_quests"]) for t in yn["quest_titles"]]
+              == [("R", "永夜中的參拜者", 4), ("SSR", "永夜異變的解決者", 8), ("UR", "找回滿月的人", 13)])
+        yq = {q["id"]: q for q in yn["quests"]}
+        check("th08 ura_kill targets exist", all(set(events._as_list(q["target"])) <= set(yn["ura"]["enemies"])
+                                                 for q in yn["quests"] if q["type"] == "ura_kill"))
+        check("th08 goals", events.quest_goal(yq["ura_night_eirin"], yn, items) == "🌀 在裏世界打倒活動 BOSS 🏹永夜・八意永琳 {p} 次"
+              and events.quest_goal(yq["night_prayer"], yn, items) == "在「🌕 永夜抄卡池」祈願 {p} 抽"
+              and "兔子們的十五夜芋煮" in events.quest_goal(yq["eirin_menu"], yn, items)
+              and "永遠亭的兔子" in events.quest_goal(yq["serve_eientei_rabbit"], yn, items))
+        check("th08 economy same as th07", all(yn[k] == ss[k] for k in ("duration_days", "auto_start", "order_event_chance", "event_dish_bonus"))
+              and yn["gacha"] == {"pool": {"from": "th08"}})
 
     # 稱號資料
     check("event titles in TITLES", td.TITLES[VISITOR]["name"] == "紅霧中的參拜者" and td.TITLES[RESOLVER]["rarity"] == "SSR")
