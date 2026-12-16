@@ -1,0 +1,62 @@
+{
+    "id": "tsukasa",
+    "name": "菅牧典",
+    "emoji": "👂",
+    "category": "th18",
+    "profile": {
+        "title": "耳邊低語的邪惡白狐",
+        "species": "管狐",
+        "ability": "抓住靈魂弱點乘虛而入程度的能力",
+        "description": "飯綱丸龍養的管狐，表面上是可靠的助手。最喜歡在別人耳邊說悄悄話、挑撥離間，虹龍洞異變中在千亦、百百世和主角之間到處煽風點火；說是為了替龍賺錢，是不是真心就沒人知道了。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th18-35dcf4b9-d892-a947",
+        "rarities": [
+            "N",
+            "R",
+            "SR"
+        ],
+        "titles": {
+            "N": "耳邊低語的邪惡白狐",
+            "R": "飯綱丸的得力助手",
+            "SR": "乘虛而入的管狐"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 86,
+        "atk": 23,
+        "def": 9.4
+    },
+    "special_powers": {
+        "id": "tsukasa_SP",
+        "name": "管狐「Cylinder Fox」",
+        "levels": {
+            "N": {
+                "id": "tsukasa_SP_I",
+                "name": "Easy・初陣・管狐「Cylinder Fox」",
+                "type": "control",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓一隻敵人 💔 弱化・DEF 3 回合（DEF −10%）；50% 機率讓那隻敵人 🌀 波長錯亂 1 回合（下一次行動改成普攻自己的同伴，沒有同伴就照常行動；BOSS 機率減半）"
+            },
+            "R": {
+                "id": "tsukasa_SP_II",
+                "name": "Lunatic・瘋狂・管狐「Cylinder Fox」",
+                "type": "control",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓一隻敵人 💔 弱化・DEF 3 回合（DEF −15%）；60% 機率讓那隻敵人 🌀 波長錯亂 1 回合（下一次行動改成普攻自己的同伴，沒有同伴就照常行動；BOSS 機率減半）"
+            },
+            "SR": {
+                "id": "tsukasa_SP_III",
+                "name": "Phantasm・幻象・管狐「Cylinder Fox」",
+                "type": "control",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓一隻敵人 💔 弱化・DEF 3 回合（DEF −20%）；70% 機率讓那隻敵人 🌀 波長錯亂 1 回合（下一次行動改成普攻自己的同伴，沒有同伴就照常行動；BOSS 機率減半）"
+            }
+        }
+    }
+}

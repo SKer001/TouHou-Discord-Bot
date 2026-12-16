@@ -1,0 +1,62 @@
+{
+    "id": "megumu",
+    "name": "飯綱丸龍",
+    "emoji": "🌠",
+    "category": "th18",
+    "profile": {
+        "title": "鴉天狗的首領",
+        "species": "大天狗",
+        "ability": "操縱星空程度的能力",
+        "description": "統率鴉天狗的大天狗，射命丸文和姬海棠果的上司。肩負維繫天狗社會的責任，卻也是卡牌生意的幕後主使；確認賺夠了就爽快收手，還把主角們引向了市場之神千亦。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th18-755b2280-ab31-9dae",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "鴉天狗的首領",
+            "SSR": "最愛祭典的大天狗",
+            "UR": "星火燎原的天狗大將"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 104,
+        "atk": 19.5,
+        "def": 12.6
+    },
+    "special_powers": {
+        "id": "megumu_SP",
+        "name": "光馬「天馬行空之舞」",
+        "levels": {
+            "SR": {
+                "id": "megumu_SP_I",
+                "name": "Easy・初陣・光馬「天馬行空之舞」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +30；獲得 👀 千里眼 3 關（這幾關選門時都多看下下一關的門）；🌈 月虹市場：飯綱丸龍、天弓千亦、姬蟲百百世都在隊上 (活著) 時，常識度的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "megumu_SP_II",
+                "name": "Lunatic・瘋狂・光馬「天馬行空之舞」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +40；獲得 👀 千里眼 3 關（這幾關選門時都多看下下一關的門）；🌈 月虹市場：飯綱丸龍、天弓千亦、姬蟲百百世都在隊上 (活著) 時，常識度的數字 × 1.2"
+            },
+            "UR": {
+                "id": "megumu_SP_III",
+                "name": "Phantasm・幻象・光馬「天馬行空之舞」",
+                "type": "explore",
+                "spent": 8,
+                "cooldown": 6,
+                "desc": "常識度 +50；獲得 👀 千里眼 3 關（這幾關選門時都多看下下一關的門）；🌈 月虹市場：飯綱丸龍、天弓千亦、姬蟲百百世都在隊上 (活著) 時，常識度的數字 × 1.2"
+            }
+        }
+    }
+}

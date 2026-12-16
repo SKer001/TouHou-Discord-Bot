@@ -1,0 +1,62 @@
+{
+    "id": "chimata",
+    "name": "天弓千亦",
+    "emoji": "🌈",
+    "category": "th18",
+    "profile": {
+        "title": "無主物之神",
+        "species": "神明",
+        "ability": "剝奪所有權程度的能力",
+        "description": "掌管市場的神明，能讓東西失去所有權，變成誰都能買賣的「無主物」。外界的市場消失後一度衰弱，靠卡牌流通才恢復力量。很有自信又有點中二，知道自己被利用，也懂得反過來利用對方。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th18-f440d0e0-c31d-022c",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "無主物之神",
+            "UR": "月虹市場的女神",
+            "LR": "剝奪所有權的神明"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 86,
+        "atk": 30,
+        "def": 8.8
+    },
+    "special_powers": {
+        "id": "chimata_SP",
+        "name": "「Bullet Market」",
+        "levels": {
+            "SSR": {
+                "id": "chimata_SP_I",
+                "name": "Easy・初陣・「Bullet Market」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.1 的傷害；讓敵人全體 💔 弱化・DEF 3 回合（DEF −15%）；🌈 月虹市場：飯綱丸龍、天弓千亦、姬蟲百百世都在隊上 (活著) 時，傷害倍率、弱化・DEF 的數字 × 1.2"
+            },
+            "UR": {
+                "id": "chimata_SP_II",
+                "name": "Lunatic・瘋狂・「Bullet Market」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.4 的傷害；讓敵人全體 💔 弱化・DEF 3 回合（DEF −20%）；🌈 月虹市場：飯綱丸龍、天弓千亦、姬蟲百百世都在隊上 (活著) 時，傷害倍率、弱化・DEF 的數字 × 1.2"
+            },
+            "LR": {
+                "id": "chimata_SP_III",
+                "name": "Phantasm・幻象・「Bullet Market」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.7 的傷害；讓敵人全體 💔 弱化・DEF 3 回合（DEF −25%）；🌈 月虹市場：飯綱丸龍、天弓千亦、姬蟲百百世都在隊上 (活著) 時，傷害倍率、弱化・DEF 的數字 × 1.2"
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "id": "sannyo",
+    "name": "駒草山如",
+    "emoji": "🎲",
+    "category": "th18",
+    "profile": {
+        "title": "棲息於高地的山女郎",
+        "species": "山女郎",
+        "ability": "以菸草的煙操縱精神程度的能力",
+        "description": "在妖怪之山開賭場的山女郎，客人是天狗、山童和河童。會用菸草的煙讓人平靜或激動，免得有人在賭場鬧事。虹龍洞異變中擺出兇相守在洞口，其實是怕有人誤闖危險的礦洞。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th18-99f5b857-e2ea-2c42",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "棲息於高地的山女郎",
+            "SSR": "坐莊賭場的一枝花",
+            "UR": "殺戮的山之女王"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 102,
+        "atk": 18.5,
+        "def": 12
+    },
+    "special_powers": {
+        "id": "sannyo_SP",
+        "name": "山花「殺戮的駒草」",
+        "levels": {
+            "SR": {
+                "id": "sannyo_SP_I",
+                "name": "Easy・初陣・山花「殺戮的駒草」",
+                "type": "buff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "全隊 ⬆️ 強化・ATK 3 回合（ATK +15%）；敵人全體各有 20% 機率 💤 睡著 1 回合（跳過行動，被打就醒；BOSS 無效）"
+            },
+            "SSR": {
+                "id": "sannyo_SP_II",
+                "name": "Lunatic・瘋狂・山花「殺戮的駒草」",
+                "type": "buff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "全隊 ⬆️ 強化・ATK 3 回合（ATK +20%）；敵人全體各有 25% 機率 💤 睡著 1 回合（跳過行動，被打就醒；BOSS 無效）"
+            },
+            "UR": {
+                "id": "sannyo_SP_III",
+                "name": "Phantasm・幻象・山花「殺戮的駒草」",
+                "type": "buff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "全隊 ⬆️ 強化・ATK 3 回合（ATK +25%）；敵人全體各有 30% 機率 💤 睡著 1 回合（跳過行動，被打就醒；BOSS 無效）"
+            }
+        }
+    }
+}

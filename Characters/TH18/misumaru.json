@@ -1,0 +1,62 @@
+{
+    "id": "misumaru",
+    "name": "玉造魅須丸",
+    "emoji": "📿",
+    "category": "th18",
+    "profile": {
+        "title": "真正的勾玉匠人",
+        "species": "神明",
+        "ability": "製造勾玉程度的能力",
+        "description": "製作勾玉的神明，博麗神社的陰陽玉也是她做的。沉穩威嚴，又像熱心的老媽子，擔心主角們在缺氧的礦洞裡窒息，一直勸她們回去；很反對為了賺錢大量挖掘龍珠、破壞環境。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th18-a34db3ff-a305-be7f",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "真正的勾玉匠人",
+            "SSR": "博麗陰陽玉的製作者",
+            "UR": "虹龍陰陽玉的女王"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 144,
+        "atk": 15.5,
+        "def": 21.5
+    },
+    "special_powers": {
+        "id": "misumaru_SP",
+        "name": "玉符「虹龍陰陽玉」",
+        "levels": {
+            "SR": {
+                "id": "misumaru_SP_I",
+                "name": "Easy・初陣・玉符「虹龍陰陽玉」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🔰 護盾（下一次受到的傷害少 25%）"
+            },
+            "SSR": {
+                "id": "misumaru_SP_II",
+                "name": "Lunatic・瘋狂・玉符「虹龍陰陽玉」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🔰 護盾（下一次受到的傷害少 30%）"
+            },
+            "UR": {
+                "id": "misumaru_SP_III",
+                "name": "Phantasm・幻象・玉符「虹龍陰陽玉」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；全隊 🔰 護盾（下一次受到的傷害少 35%）"
+            }
+        }
+    }
+}

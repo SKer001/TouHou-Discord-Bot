@@ -35,7 +35,7 @@ def texts(v): return "\n".join(i.content for i in v.walk_children() if isinstanc
 async def main():
     await udm.init_db()
     pool = gacha.GACHA_POOL
-    check("120 chars", len(pool) == 120)   # 🌕 永夜抄 +8、🌻 花映塚 +5 (2026-11-30)、🍁 風神錄 +8 與萃香 (2026-12-03)
+    check("128 chars", len(pool) == 128)   # 🌕 永夜抄 +8、🌻 花映塚 +5 (2026-11-30)、🍁 風神錄 +8 與萃香 (2026-12-03)
     check("pool fields", all(set(v) == {"name", "emoji", "uuid", "rarities", "titles", "pool", "profile_title"} and len(v["rarities"]) == 3 for v in pool.values()))
     classic = {k for k, v in pool.items() if v["pool"] == "classic"}
     th06 = {k for k, v in pool.items() if v["pool"] == "th06"}

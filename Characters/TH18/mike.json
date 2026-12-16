@@ -1,0 +1,62 @@
+{
+    "id": "mike",
+    "name": "豪德寺三花",
+    "emoji": "🐱",
+    "category": "th18",
+    "profile": {
+        "title": "生意興隆的吉祥物",
+        "species": "招財貓",
+        "ability": "招財或者招客程度的能力",
+        "description": "在妖怪之山過著悠閒日子的招財貓，因為是三花貓，被豪德寺的招財貓們排擠才離開。個性樂觀、想到就做；能力一次只能招來財或客其中一樣。虹龍洞異變中忙著向主角們推銷能力卡，打輸了還堅持卡要用買的，不能白拿。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th18-ac46ab15-c30a-6c60",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "生意興隆的吉祥物",
+            "SR": "在黑市也是招財貓",
+            "SSR": "彈幕萬來的三花"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 146,
+        "atk": 15,
+        "def": 21
+    },
+    "special_powers": {
+        "id": "mike_SP",
+        "name": "招符「彈災招福」",
+        "levels": {
+            "R": {
+                "id": "mike_SP_I",
+                "name": "Easy・初陣・招符「彈災招福」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🛡️ 強化・DEF 2 回合（DEF +20%）；這場戰鬥的賽錢 × 1.3（不疊）"
+            },
+            "SR": {
+                "id": "mike_SP_II",
+                "name": "Lunatic・瘋狂・招符「彈災招福」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🛡️ 強化・DEF 2 回合（DEF +25%）；這場戰鬥的賽錢 × 1.3（不疊）"
+            },
+            "SSR": {
+                "id": "mike_SP_III",
+                "name": "Phantasm・幻象・招符「彈災招福」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🛡️ 強化・DEF 2 回合（DEF +30%）；這場戰鬥的賽錢 × 1.3（不疊）"
+            }
+        }
+    }
+}

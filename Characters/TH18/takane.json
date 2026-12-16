@@ -1,0 +1,62 @@
+{
+    "id": "takane",
+    "name": "山城高嶺",
+    "emoji": "🌲",
+    "category": "th18",
+    "profile": {
+        "title": "深山的經商妖怪",
+        "species": "山童",
+        "ability": "操縱森林的氣程度的能力",
+        "description": "山童一族的領袖，跟河童是互相競爭、又互相合作的對手。說話比其他山童斯文，其實是出於敬業的推銷精神：一聽到卡牌就先開打，一聽說要買卡，馬上變得畢恭畢敬。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th18-536209d5-9314-adab",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "深山的經商妖怪",
+            "SR": "黑市的開設者",
+            "SSR": "操縱森林之氣的山童"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 98,
+        "atk": 18.5,
+        "def": 12.4
+    },
+    "special_powers": {
+        "id": "takane_SP",
+        "name": "森符「木隱的技術」",
+        "levels": {
+            "R": {
+                "id": "takane_SP_I",
+                "name": "Easy・初陣・森符「木隱的技術」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +20；獲得 🧭 寶箱羅盤 1 次（下一個能選門的關卡一定有一扇寶箱門）"
+            },
+            "SR": {
+                "id": "takane_SP_II",
+                "name": "Lunatic・瘋狂・森符「木隱的技術」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +30；獲得 🧭 寶箱羅盤 1 次（下一個能選門的關卡一定有一扇寶箱門）"
+            },
+            "SSR": {
+                "id": "takane_SP_III",
+                "name": "Phantasm・幻象・森符「木隱的技術」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +40；獲得 🧭 寶箱羅盤 1 次（下一個能選門的關卡一定有一扇寶箱門）"
+            }
+        }
+    }
+}
