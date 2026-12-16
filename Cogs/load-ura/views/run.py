@@ -218,7 +218,7 @@ class RunView(ui.LayoutView):
             self.add_item(ui.ActionRow(*doors))
         self._pending_row()
         self._peek_row()
-        casters = [m for m in combat.living(st["party"]) if data.spells()[m["cid"]].get("outside")]   # 千百合、荷取 (TH10)、高嶺 (TH18)…
+        casters = [m for m in combat.living(st["party"]) if data.spells()[m["cid"]].get("outside")]   # 千百合、荷取、娜茲玲、斯塔薩菲雅、久侘歌 (spells 的 outside)
         spells = [_btn(f"✨ {m['name']}的符卡", SUCCESS, self._outside_cb(m["uid"]),
                        disabled=bool(combat.spell_ready(st, m, in_battle=False))) for m in casters]
         tools = [_btn("📖 狀態表", SECONDARY, self.on_status_table), _btn("🏳️ 放棄", DANGER, self.on_abandon)]

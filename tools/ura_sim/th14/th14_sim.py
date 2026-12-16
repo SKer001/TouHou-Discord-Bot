@@ -4,7 +4,7 @@
 結果印在畫面上，另存 tools/ura_sim/th14/out/<前綴>_out.json / .txt (不要 commit)。
 每格：打完第 N 區 BOSS 的機率、平均第幾關、錢中位、每位一局放幾次符卡、觸發幾次 (若鷺姬閃開、改打同伴、合奏)。
 
-⚠️ 自動玩家 (tools/ura_sim/spells.py 的 try_spell) 有 3 位不會放 / 放錯 (共用檔，子代理不改)，這裡換成 try_spell_th14：
+⚠️ 建檔時自動玩家 (tools/ura_sim/spells.py 的 try_spell) 有 3 位不會放 / 放錯，這裡換成 try_spell_th14 (1.05.000 起共用的也會放了，這份留著對得上當時的數字)：
   - 茨木華扇 (shield + 選一隻敵人)：原本不給目標 ➔ 2 隻以上敵人時放失敗，這一輪其他人也不放了 ➔ 打 ATK 最高的那隻
   - 少名針妙丸 (buff + 選一位隊友)：原本給敵人的 uid ➔ 放失敗 ➔ 給 ATK 最高、身上還沒有變大的隊友
   - 九十九弁弁 (heal 但只有施加鐘聲)：原本 heal_kind 是 None、第二輪也沒有 heal 的分支 ➔ 永遠不放
