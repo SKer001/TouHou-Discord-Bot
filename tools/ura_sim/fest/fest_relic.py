@@ -2,7 +2,7 @@
 
 用法 (在專案根目錄)：python tools/ura_sim/fest/fest_relic.py [每格場數，預設 300] [活動 th07 / th08，預設 th08]
 - 自動玩家照 tools/ura_sim/spells.py 的 battle_turn；另外每回合一開始用御札 (用到次數沒了)：
-  BOSS 戰對 BOSS 用；多隻敵人的戰鬥對 ATK 最高的那隻用 (🎯 赤眼催眠要有 2 隻以上活著才用，不然改打同伴沒有對象)。
+  BOSS 戰對 BOSS 用；多隻敵人的戰鬥對 ATK 最高的那隻用 (🎯 赤眼催眠 2026-12-17 改成「幻覺」：身上還有幻覺的敵人不重複用)。
   2026-12-07 春雪那次只在 BOSS 戰用御札。
 - 被動法具 (春度的加護 / 吸血鬼的契約 / 永遠之術) 直接裝在指定的隊友身上。
 """
@@ -18,14 +18,16 @@ N = int(sys.argv[1]) if len(sys.argv) > 1 else 300
 
 
 def job(args):
-    label, team, fest, zone, kind, relics, seed, multi_ofuda = args
+    label, team, fest, zone, kind, relics, seed, multi_ofuda, patch = args
     sys.path.insert(0, ROOT)
     os.chdir(ROOT)
     os.environ.setdefault("SHOW_UNRELEASED", "1")
     spec = importlib.util.spec_from_file_location("ura_sim_spells", os.path.join(ROOT, "tools", "ura_sim", "spells.py"))
     s = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(s)
-    from Database.ura import combat, data, run as R
+    from Database.ura import combat, data, run as R, status
+    for sid, mods in (patch or {}).items():   # 只改這個行程裡的資料 (data 有快取)
+        data.statuses()[sid]["mods"].update(mods)
     f = data.fests()[fest]
     rng = random.Random(seed)
     wins, hp_left = 0, []
@@ -60,8 +62,12 @@ def job(args):
                     rel = m.get("relic")
                     if rel and data.relics()[rel["rid"]]["type"] == "ofuda" and rel.get("left", 0) > 0:
                         tgt = sorted(combat.living(b["foes"]), key=lambda x: -combat.eff_atk(x, b))
-                        confuse = data.relics()[rel["rid"]]["active"].get("status") == "wave_confusion"
-                        if not tgt or (confuse and not boss and len(tgt) < 2):
+                        sid = data.relics()[rel["rid"]]["active"].get("status")
+                        if sid == "wave_confusion" and not boss and len(tgt) < 2:
+                            continue
+                        if sid == "fest_red_eyes":   # 🎯 幻覺還在的敵人不重複用
+                            tgt = [t for t in tgt if not status.has(t, sid)]
+                        if not tgt:
                             continue
                         if not combat.use_ofuda(run, m["uid"], tgt[0]["uid"], rng):
                             break
@@ -91,6 +97,7 @@ SETUPS = {   # 名稱 ➔ [(隊友位置, 法具, 等級 0/1/2, 御札次數)]�
         "赤眼催眠 1 次": [(1, EYE, 0, 1)],
         "赤眼催眠 3 次": [(1, EYE, 2, 3)],
         "赤眼催眠 4 次 (斥候 +1)": [(1, EYE, 2, 4)],
+        "赤眼催眠 3 次 (打空降到 40%)": [(1, EYE, 2, 3)],
         "永遠之術 20% (攻擊手)": [(0, ETER, 2, None)],
         "永遠之術 25% (守護者 +5%)": [(1, ETER, 2, None)],
         "永遠之術 全隊 3 個 (20 / 25 / 20%)": [(0, ETER, 2, None), (1, ETER, 2, None), (2, ETER, 2, None)],
@@ -98,6 +105,7 @@ SETUPS = {   # 名稱 ➔ [(隊友位置, 法具, 等級 0/1/2, 御札次數)]�
         "吸血鬼的契約 25% (紅霧，攻擊手)": [(0, VAMP, 2, None)],
     },
 }
+PATCHES = {"赤眼催眠 3 次 (打空降到 40%)": {"fest_red_eyes": {"miss_pct": 0.4}}}   # 名稱 ➔ {狀態 id: {mods 欄位: 值}}，只改這個模擬
 FEST = {"th07": "th07_spring_snow", "th08": "th08_endless_night"}
 WHICH = sys.argv[2] if len(sys.argv) > 2 else "th08"
 
@@ -112,7 +120,7 @@ if __name__ == "__main__":
             if WHICH == "th07" and kind == "battle" and "隙間" in sname:
                 continue
             jobs.append((f"{team_name} 第 {zone} 區 {names[kind]}｜{sname}", team, FEST[WHICH], zone, kind, setup, 500 + zone,
-                         WHICH == "th08"))
+                         WHICH == "th08", PATCHES.get(sname)))
     with ProcessPoolExecutor(max_workers=10, max_tasks_per_child=1) as ex:
         res = list(ex.map(job, jobs))
     for r in res:

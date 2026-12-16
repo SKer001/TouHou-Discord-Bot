@@ -67,7 +67,7 @@
   | `events {id: {...}}` | 格式同 `events.json` (`type` good / bad / special)；🎪 事件門照 40 / 30 / 30 抽這裡的事件；`effect.do` 多一種 `buy_fest_treasure` (`cost` × 區域數換 1 個活動寶物，`choice: true`) |
 - id 不要跟一般資料撞名 (紅霧異變全部用 `fest_` 開頭或自己的名字)；測試會檢查招式用到的狀態都存在。
 - 敵人招式施加 `skip_turn` 的狀態 (例 `freeze` 凍住) 給我方 ➔ 那位隊友那回合不能動；還沒動的人全被凍住就自動跳過我方回合 (`combat.can_act`，2026-12-07 春雪異變的冬之妖精)。
-- 敵人招式施加 🦉 夜盲 (`night_blind`，`status_value` = 打空機率) 給我方 ➔ 普攻、單體招有機率打空，跟環境的 `miss_pct` 相加 (全體招照樣打中；2026-12-17 永夜異變的螢火蟲群、永琳)。御札 `active.do: apply` 給敵人 🌀 波長錯亂 (`wave_confusion`) ➔ 那隻下一次行動改普攻自己的同伴，沒有同伴 (例如單獨出場的活動 BOSS) 就照常行動。
+- 敵人招式施加 🦉 夜盲 (`night_blind`，`status_value` = 打空機率) 給我方 ➔ 普攻、單體招有機率打空，跟環境的 `miss_pct` 相加 (全體招照樣打中；2026-12-17 永夜異變的螢火蟲群、永琳)。御札 `active.do: apply`、`target: enemy_one` 給敵人狀態時**不傳 `value`** ➔ 狀態的 `mods` 要寫固定數字、回合數寫在 `active.turns` (例：永夜異變 🎯 赤眼催眠給的 🎯 幻覺 `fest_red_eyes`，`miss_pct: 0.5`，敵人的普攻、單體招 50% 打空，BOSS 也有效)。不要用 🌀 波長錯亂 (`wave_confusion`)：活動 BOSS 單獨出場，沒有同伴可以打就照常行動，等於沒用 (統整 2026-12-17)。
 
 ## 📜 活動任務 (`quests` / `quest_titles`)
 | `type` | `target` | 進度怎麼算 |

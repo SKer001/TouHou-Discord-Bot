@@ -433,6 +433,21 @@
                     "dmg_taken_pct": "-value"
                 },
                 "desc": "受到的傷害降低 (法具)"
+            },
+            "fest_red_eyes": {
+                "name": "幻覺",
+                "emoji": "🎯",
+                "good": false,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "mods": {
+                    "miss_pct": 0.5
+                },
+                "flags": [
+                    "cleanse"
+                ],
+                "desc": "看到幻覺，普攻、單體招 50% 打空 (全體招照樣打中)"
             }
         },
         "enemies": {
@@ -624,15 +639,15 @@
                 ],
                 "active": {
                     "do": "apply",
-                    "status": "wave_confusion",
+                    "status": "fest_red_eyes",
                     "target": "enemy_one",
-                    "turns": 1
+                    "turns": 2
                 },
                 "class": "scout",
                 "class_bonus": {
                     "uses": 1
                 },
-                "desc": "用鈴仙的狂氣之瞳看一眼，讓一隻敵人的波長錯亂，下一次行動改打自己的同伴 (🎪 永夜異變)"
+                "desc": "用鈴仙的狂氣之瞳看一眼，讓一隻敵人看到幻覺：2 回合內普攻、單體招 50% 打空 (全體招照樣打中；🎪 永夜異變)"
             }
         },
         "events": {

@@ -1349,25 +1349,25 @@ R._equip(me, {"rid": "fest_eternity_relic", "tier": 2})
 d1 = combat.deal(b, sc, ma, 3.0, Rng([0.99]), single=True)
 check(f"eternity -20% ({d0} ➔ {d1})", abs(status.mod(ma, "dmg_taken_pct") + 0.2) < 1e-9 and abs(d1 - d0 * 0.8) <= 1)
 check("eternity guard -25%", abs(status.mod(me, "dmg_taken_pct") + 0.25) < 1e-9)
-# 🎯 赤眼催眠 (御札)：一隻敵人 🌀 波長錯亂，下一次行動改打自己的同伴 (沿用鈴仙的波長錯亂)；🔍 斥候 +1 次
-b = battle(team=(("koakuma", "SR"),), foes=("stopped_clock", "moon_starved_beast"))
-ko, c1, c2 = b["party"][0], b["battle"]["foes"][0], b["battle"]["foes"][1]
+# 🎯 赤眼催眠 (御札)：一隻敵人 🎯 幻覺 2 回合，普攻、單體招 50% 打空 (全體招照樣打中)；BOSS 也有效；🔍 斥候 +1 次
+# (統整 2026-12-17 定案：原本的波長錯亂對單獨出場的活動 BOSS 沒用，改成幻覺)
+b = battle(team=(("koakuma", "SR"), ("meiling", "SR")), foes=("night_eirin",), kind="boss", floor=10)
+ko, me, boss = b["party"][0], b["party"][1], b["battle"]["foes"][0]
 rel = {"rid": "fest_mind_shaker_relic", "tier": 0, "left": 1}
 R._equip(ko, rel)
 check("eye scout +1", rel["left"] == 2)
-hp_ko, hp_c1 = ko["hp"], c1["hp"]
-check("eye ofuda", combat.use_ofuda(b, ko["uid"], c2["uid"], Rng()) is None and status.has(c2, "wave_confusion") and rel["left"] == 1)
-combat._foe_act(b, c2, Rng([0.99]))
-check("confused foe hits its ally", c1["hp"] < hp_c1 and ko["hp"] == hp_ko and not status.has(c2, "wave_confusion"))
-# 活動 BOSS 是單獨出場：錯亂沒有同伴可以打 ➔ 照常行動 (御札次數照扣；設計寫明「沒有同伴就照常行動」)
-b = battle(team=(("koakuma", "SR"),), foes=("night_eirin",), kind="boss", floor=10)
-ko, boss = b["party"][0], b["battle"]["foes"][0]
-ko["relic"] = {"rid": "fest_mind_shaker_relic", "tier": 0, "left": 1}
-check("eye on solo boss", combat.use_ofuda(b, ko["uid"], boss["uid"], Rng()) is None and status.has(boss, "wave_confusion"))
-hp0 = ko["hp"]
-combat._foe_act(b, boss, Rng([0.99]))
-check("solo boss acts normally", ko["hp"] < hp0)
-# 🏹 永夜・八意永琳：阿波羅 13 全體、天文密葬法 單體 ×1.8 + 夜盲、蓬萊之藥 血少回血、第二階段天網全體 ×1.3
+check("eye ofuda on boss", combat.use_ofuda(b, ko["uid"], boss["uid"], Rng()) is None and rel["left"] == 1
+      and status.find(boss, "fest_red_eyes")["left"] == 2 and abs(status.mod(boss, "miss_pct") - 0.5) < 1e-9
+      and "boss_immune" not in status.info("fest_red_eyes").get("flags", []))
+me["hp"] = 99999
+check("illusion miss under 50%", combat.deal(b, boss, me, 1.0, Rng([0.49]), single=True) == 0)
+check("illusion hit at 50%", combat.deal(b, boss, me, 1.0, Rng([0.5, 0.99]), single=True) > 0)
+check("illusion aoe still hits", combat.deal(b, boss, me, 1.0, Rng([0.0])) > 0)
+status.tick(boss, "rounds")
+check("illusion lasts 2 rounds", status.has(boss, "fest_red_eyes"))
+status.tick(boss, "rounds")
+check("illusion gone after 2", not status.has(boss, "fest_red_eyes"))
+# 🏹 永夜・八意永琳：阿波羅 13 全體、天文密葬法 單體 ×1.5 + 夜盲、蓬萊之藥 血少回血、第二階段天網全體 ×1.3
 ei = data.enemies()["night_eirin"]
 check("eirin skills", [(s["id"], s["do"]) for s in ei["skills"]] == [("apollo_13", "attack_all"), ("astronomic_burial", "attack_one"),
                                                                       ("hourai_drug", "heal_self"), ("heaven_spider_net", "attack_all")]
