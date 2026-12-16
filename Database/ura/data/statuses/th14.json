@@ -1,0 +1,18 @@
+{
+    "_說明": "🏯 TH14 輝針城 + TH14.5 深秘錄的新狀態 (格式同 statuses.json；設計 docs/dev/characters/th14.md「🎴 設計」)。phrase = 符卡說明裡的作用，{v} = 那一檔的數字",
+    "scale_wave": {"name": "鱗之波", "emoji": "🐟", "good": true, "duration": "rounds", "default": 2, "max_stacks": 1,
+                   "mods": {"dodge_pct": "value"}, "phrase": "閃避 +{v}，普攻、單體招才閃得掉",
+                   "desc": "閃避提升 (普攻、單體招；全體招必中)"},
+    "bell_toll": {"name": "鐘聲", "emoji": "🔔", "good": true, "duration": "rounds", "default": 3, "max_stacks": 1,
+                  "on": {"round_end": [{"do": "heal_lowest_pct", "value": "value"}]},
+                  "phrase": "每回合結束，血最少 (HP 比例) 的隊友回最大 HP 的 {v}；自己倒下就停",
+                  "desc": "每回合結束，幫血最少的隊友回血"},
+    "impermanence": {"name": "無常", "emoji": "🎐", "good": false, "duration": "rounds", "default": 3, "max_stacks": 1,
+                     "mods": {"dmg_taken_pct": "value"}, "flags": ["cleanse"], "phrase": "受到的傷害 +{v}",
+                     "desc": "受到的傷害提升"},
+    "mallet_grow": {"name": "變大", "emoji": "🔨", "good": true, "duration": "rounds", "default": 3, "max_stacks": 1,
+                    "group": "spell", "mods": {"atk_pct": "value", "def_pct": "value"}, "phrase": "ATK、DEF 各 +{v}",
+                    "desc": "ATK、DEF 提升"},
+    "drum_beat": {"name": "鼓動", "emoji": "🥁", "good": true, "duration": "rounds", "default": 3, "max_stacks": 1,
+                  "group": "spell", "mods": {"atk_pct": 0.1}, "phrase": "ATK +10%", "desc": "ATK +10%"}
+}

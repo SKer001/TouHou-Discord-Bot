@@ -1,0 +1,62 @@
+{
+    "id": "kagerou",
+    "name": "今泉影狼",
+    "emoji": "🐾",
+    "category": "th14",
+    "profile": {
+        "title": "竹林的狼人",
+        "species": "狼女",
+        "ability": "在滿月之夜變身為狼程度的能力",
+        "description": "住在迷途竹林的狼女，是外界已經絕跡的日本狼。個性溫順沉穩，滿月的晚上會變身成狼，很在意那時候體毛變多，平常都遮著皮膚一個人生活。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th14-de3e9f18-fabf-4670",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "竹林的狼人",
+            "SSR": "外界絕跡的日本狼",
+            "UR": "高速猛撲的滿月天狼"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 86,
+        "atk": 30,
+        "def": 8.6
+    },
+    "special_powers": {
+        "id": "kagerou_SP",
+        "name": "天狼「High-Speed Pounce」",
+        "levels": {
+            "SR": {
+                "id": "kagerou_SP_I",
+                "name": "Easy・初陣・天狼「High-Speed Pounce」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.3 的傷害；讓敵人全體 ⬇️ 弱化・ATK 2 回合（ATK −10%）；🌿 草根妖怪網路：若鷺姬、今泉影狼都在隊上 (活著) 時，傷害倍率、弱化・ATK 的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "kagerou_SP_II",
+                "name": "Lunatic・瘋狂・天狼「High-Speed Pounce」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2.8 的傷害；讓敵人全體 ⬇️ 弱化・ATK 2 回合（ATK −15%）；🌿 草根妖怪網路：若鷺姬、今泉影狼都在隊上 (活著) 時，傷害倍率、弱化・ATK 的數字 × 1.2"
+            },
+            "UR": {
+                "id": "kagerou_SP_III",
+                "name": "Phantasm・幻象・天狼「High-Speed Pounce」",
+                "type": "damage",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 3.3 的傷害；讓敵人全體 ⬇️ 弱化・ATK 2 回合（ATK −20%）；🌿 草根妖怪網路：若鷺姬、今泉影狼都在隊上 (活著) 時，傷害倍率、弱化・ATK 的數字 × 1.2"
+            }
+        }
+    }
+}

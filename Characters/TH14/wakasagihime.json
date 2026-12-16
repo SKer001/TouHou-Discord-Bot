@@ -1,0 +1,62 @@
+{
+    "id": "wakasagihime",
+    "name": "若鷺姬",
+    "emoji": "🧜‍♀️",
+    "category": "th14",
+    "profile": {
+        "title": "棲息於淡水的人魚",
+        "species": "人魚",
+        "ability": "在水中力量會增加程度的能力",
+        "description": "住在霧之湖的淡水人魚，個性穩重，平常唱唱歌、撿撿漂亮的石頭過日子。輝針城異變時被萬寶槌的魔力影響變得激動，被打敗之後又變回連蟲子都不敢殺的溫順個性；跟影狼是草根妖怪網路上認識的朋友。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th14-bcabc1da-71b7-430d",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "棲息於淡水的人魚",
+            "SR": "需保護的漁業資源",
+            "SSR": "掀起逆鱗驚濤的人魚"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 146,
+        "atk": 14,
+        "def": 20.5
+    },
+    "special_powers": {
+        "id": "wakasagihime_SP",
+        "name": "鱗符「逆鱗的大驚濤」",
+        "levels": {
+            "R": {
+                "id": "wakasagihime_SP_I",
+                "name": "Easy・初陣・鱗符「逆鱗的大驚濤」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🐟 鱗之波 2 回合（閃避 +30%，普攻、單體招才閃得掉）；🌿 草根妖怪網路：若鷺姬、今泉影狼都在隊上 (活著) 時，鱗之波的數字 × 1.2"
+            },
+            "SR": {
+                "id": "wakasagihime_SP_II",
+                "name": "Lunatic・瘋狂・鱗符「逆鱗的大驚濤」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🐟 鱗之波 2 回合（閃避 +35%，普攻、單體招才閃得掉）；🌿 草根妖怪網路：若鷺姬、今泉影狼都在隊上 (活著) 時，鱗之波的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "wakasagihime_SP_III",
+                "name": "Phantasm・幻象・鱗符「逆鱗的大驚濤」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🐟 鱗之波 2 回合（閃避 +40%，普攻、單體招才閃得掉）；🌿 草根妖怪網路：若鷺姬、今泉影狼都在隊上 (活著) 時，鱗之波的數字 × 1.2"
+            }
+        }
+    }
+}

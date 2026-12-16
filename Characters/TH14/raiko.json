@@ -1,0 +1,62 @@
+{
+    "id": "raiko",
+    "name": "堀川雷鼓",
+    "emoji": "🥁",
+    "category": "th14",
+    "profile": {
+        "title": "夢幻的打擊樂手",
+        "species": "付喪神",
+        "ability": "什麼都能配合上節奏程度的能力",
+        "description": "原本是和太鼓的付喪神，看出萬寶槌的魔力遲早會被收回，乾脆換掉本體，從外界找來電子鼓當新的魔力來源。現在是堀茲姆利巴樂團的隊長兼鼓手，還教了九十九姊妹不變回道具的方法。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th14-204bda15-e89a-4fdd",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "夢幻的打擊樂手",
+            "UR": "堀茲姆利巴樂團隊長",
+            "LR": "敲響原初節拍的鼓手"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 82,
+        "atk": 32.5,
+        "def": 8.2
+    },
+    "special_powers": {
+        "id": "raiko_SP",
+        "name": "「Pristine beat」",
+        "levels": {
+            "SSR": {
+                "id": "raiko_SP_I",
+                "name": "Easy・初陣・「Pristine beat」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.2 的傷害；全隊 🥁 鼓動 3 回合（ATK +10%）"
+            },
+            "UR": {
+                "id": "raiko_SP_II",
+                "name": "Lunatic・瘋狂・「Pristine beat」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.5 的傷害；全隊 🥁 鼓動 3 回合（ATK +10%）"
+            },
+            "LR": {
+                "id": "raiko_SP_III",
+                "name": "Phantasm・幻象・「Pristine beat」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.8 的傷害；全隊 🥁 鼓動 3 回合（ATK +10%）"
+            }
+        }
+    }
+}

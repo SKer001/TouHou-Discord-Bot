@@ -1,0 +1,62 @@
+{
+    "id": "kasen",
+    "name": "茨木華扇",
+    "emoji": "🦅",
+    "category": "th14",
+    "profile": {
+        "title": "聆聽願望的仙人",
+        "species": "仙人（自稱）／鬼",
+        "ability": "引導動物的能力",
+        "description": "住在妖怪之山華扇邸的仙人，能引導動物，連龍和大鵬都使喚得動。溫和又愛吃，常常跑去博麗神社對靈夢說教；纏滿繃帶的右手裡面是空的，真實身分其實是鬼。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th14-c2187aa3-a6cd-4735",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "聆聽願望的仙人",
+            "SSR": "獨臂有角的仙人",
+            "UR": "使役幻獸的茨華仙"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 150,
+        "atk": 15.5,
+        "def": 19.5
+    },
+    "special_powers": {
+        "id": "kasen_SP",
+        "name": "「猿之手啊！捏碎敵人！」",
+        "levels": {
+            "SR": {
+                "id": "kasen_SP_I",
+                "name": "Easy・初陣・「猿之手啊！捏碎敵人！」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；對一隻敵人造成 ATK × 1.5 的傷害；打中的敵人 ⬇️ 弱化・ATK 2 回合（ATK −20%）"
+            },
+            "SSR": {
+                "id": "kasen_SP_II",
+                "name": "Lunatic・瘋狂・「猿之手啊！捏碎敵人！」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；對一隻敵人造成 ATK × 1.8 的傷害；打中的敵人 ⬇️ 弱化・ATK 2 回合（ATK −25%）"
+            },
+            "UR": {
+                "id": "kasen_SP_III",
+                "name": "Phantasm・幻象・「猿之手啊！捏碎敵人！」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；對一隻敵人造成 ATK × 2.1 的傷害；打中的敵人 ⬇️ 弱化・ATK 2 回合（ATK −30%）"
+            }
+        }
+    }
+}

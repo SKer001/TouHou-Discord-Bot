@@ -1,0 +1,62 @@
+{
+    "id": "benben",
+    "name": "九十九弁弁",
+    "emoji": "🪕",
+    "category": "th14",
+    "profile": {
+        "title": "古舊琵琶的付喪神",
+        "species": "付喪神",
+        "ability": "能夠自己發出聲音進行演奏程度的能力",
+        "description": "古琵琶變成的付喪神，跟妹妹八橋組成弦樂二重奏，在幻想鄉人氣很高。個性冷靜成熟，夢想讓道具也能自由行動、盡情發揮力量。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th14-49d629ef-d6d6-4c6d",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "古舊琵琶的付喪神",
+            "SSR": "女子二樂坊的姐姐",
+            "UR": "祇園精舍的琵琶女"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 102,
+        "atk": 17.5,
+        "def": 12.6
+    },
+    "special_powers": {
+        "id": "benben_SP",
+        "name": "平曲「祇園精舍的鐘聲」",
+        "levels": {
+            "SR": {
+                "id": "benben_SP_I",
+                "name": "Easy・初陣・平曲「祇園精舍的鐘聲」",
+                "type": "heal",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "自己 🔔 鐘聲 3 回合（每回合結束，血最少 (HP 比例) 的隊友回最大 HP 的 12%；自己倒下就停）；🪕 九十九姊妹：九十九弁弁、九十九八橋都在隊上 (活著) 時，鐘聲的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "benben_SP_II",
+                "name": "Lunatic・瘋狂・平曲「祇園精舍的鐘聲」",
+                "type": "heal",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "自己 🔔 鐘聲 3 回合（每回合結束，血最少 (HP 比例) 的隊友回最大 HP 的 14%；自己倒下就停）；🪕 九十九姊妹：九十九弁弁、九十九八橋都在隊上 (活著) 時，鐘聲的數字 × 1.2"
+            },
+            "UR": {
+                "id": "benben_SP_III",
+                "name": "Phantasm・幻象・平曲「祇園精舍的鐘聲」",
+                "type": "heal",
+                "spent": 8,
+                "cooldown": 5,
+                "desc": "自己 🔔 鐘聲 3 回合（每回合結束，血最少 (HP 比例) 的隊友回最大 HP 的 16%；自己倒下就停）；🪕 九十九姊妹：九十九弁弁、九十九八橋都在隊上 (活著) 時，鐘聲的數字 × 1.2"
+            }
+        }
+    }
+}

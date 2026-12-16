@@ -20,6 +20,9 @@ ENSEMBLES = {"prismriver": {"name": "🎻 騷靈合奏", "members": ("lunasa", "
              "palanquin": {"name": "🚢 聖輦船", "members": ("murasa", "ichirin"), "mult": 1.2},
              "gouzoku": {"name": "⚡ 豪族亂舞", "members": ("miko", "futo", "tojiko"), "mult": 1.2},
              "jiangshi": {"name": "🧟 邪仙與殭屍", "members": ("seiga", "yoshika"), "mult": 1.2},
+             "grassroots": {"name": "🌿 草根妖怪網路", "members": ("wakasagihime", "kagerou"), "mult": 1.2},
+             "tsukumo": {"name": "🪕 九十九姊妹", "members": ("benben", "yatsuhashi"), "mult": 1.2},
+             "gekokujou": {"name": "🔨 小人族的下克上", "members": ("seija", "shinmyoumaru"), "mult": 1.2},
              }
 # 🧠 想起 (TH11 古明地覺，2026-12-10 統整設計；使用者還沒決定，先照草案做)：重現這場戰鬥裡其他隊友最後放的一招，
 #    那一招的 $ 數字 × 想起倍率；RECALL_FIXED 這些欄位不放大 (回合數、次數、機率、下數、條件)；

@@ -1,0 +1,62 @@
+{
+    "id": "shinmyoumaru",
+    "name": "少名針妙丸",
+    "emoji": "🪡",
+    "category": "th14",
+    "profile": {
+        "title": "小人的末裔",
+        "species": "小人",
+        "ability": "使用萬寶槌程度的能力",
+        "description": "一寸法師的末裔，掌心大小的小人，頭上戴著碗、手拿輝針劍。被正邪騙去用萬寶槌發動下克上，知道自己錯了之後就乾脆收手；之後暫住在博麗神社。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th14-d6a26b97-264f-442f",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "小人的末裔",
+            "UR": "輝光之針的利立浦特",
+            "LR": "揮舞萬寶槌的城主"
+        }
+    },
+    "ura_class": "sup",
+    "base_stats": {
+        "hp": 92,
+        "atk": 19,
+        "def": 11.6
+    },
+    "special_powers": {
+        "id": "shinmyoumaru_SP",
+        "name": "小槌「你給我變大吧」",
+        "levels": {
+            "SSR": {
+                "id": "shinmyoumaru_SP_I",
+                "name": "Easy・初陣・小槌「你給我變大吧」",
+                "type": "buff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "一位隊友 🔨 變大 3 回合（ATK、DEF 各 +40%）；🔨 小人族的下克上：鬼人正邪、少名針妙丸都在隊上 (活著) 時，變大的數字 × 1.2"
+            },
+            "UR": {
+                "id": "shinmyoumaru_SP_II",
+                "name": "Lunatic・瘋狂・小槌「你給我變大吧」",
+                "type": "buff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "一位隊友 🔨 變大 3 回合（ATK、DEF 各 +50%）；🔨 小人族的下克上：鬼人正邪、少名針妙丸都在隊上 (活著) 時，變大的數字 × 1.2"
+            },
+            "LR": {
+                "id": "shinmyoumaru_SP_III",
+                "name": "Phantasm・幻象・小槌「你給我變大吧」",
+                "type": "buff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "一位隊友 🔨 變大 3 回合（ATK、DEF 各 +60%）；🔨 小人族的下克上：鬼人正邪、少名針妙丸都在隊上 (活著) 時，變大的數字 × 1.2"
+            }
+        }
+    }
+}

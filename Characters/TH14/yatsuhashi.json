@@ -1,0 +1,62 @@
+{
+    "id": "yatsuhashi",
+    "name": "九十九八橋",
+    "emoji": "🎶",
+    "category": "th14",
+    "profile": {
+        "title": "古舊的琴的付喪神",
+        "species": "付喪神",
+        "ability": "自己發出聲音演奏程度的能力",
+        "description": "古琴變成的付喪神，跟姐姐弁弁沒有血緣，只是同時變成付喪神。個性好強又有點少根筋，元氣十足、做事不顧後果；跟雷鼓學會了不變回道具的方法。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th14-bc0f8806-3d0e-4ba7",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "古舊的琴的付喪神",
+            "SSR": "女子二樂坊的妹妹",
+            "UR": "諸行無常的琴女"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 88,
+        "atk": 23.5,
+        "def": 9.2
+    },
+    "special_powers": {
+        "id": "yatsuhashi_SP",
+        "name": "琴符「諸行無常的琴聲」",
+        "levels": {
+            "SR": {
+                "id": "yatsuhashi_SP_I",
+                "name": "Easy・初陣・琴符「諸行無常的琴聲」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "對全部敵人造成 ATK × 0.5 的傷害；讓敵人全體 🎐 無常 3 回合（受到的傷害 +10%）；🪕 九十九姊妹：九十九弁弁、九十九八橋都在隊上 (活著) 時，傷害倍率、無常的數字 × 1.2"
+            },
+            "SSR": {
+                "id": "yatsuhashi_SP_II",
+                "name": "Lunatic・瘋狂・琴符「諸行無常的琴聲」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "對全部敵人造成 ATK × 0.6 的傷害；讓敵人全體 🎐 無常 3 回合（受到的傷害 +15%）；🪕 九十九姊妹：九十九弁弁、九十九八橋都在隊上 (活著) 時，傷害倍率、無常的數字 × 1.2"
+            },
+            "UR": {
+                "id": "yatsuhashi_SP_III",
+                "name": "Phantasm・幻象・琴符「諸行無常的琴聲」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "對全部敵人造成 ATK × 0.7 的傷害；讓敵人全體 🎐 無常 3 回合（受到的傷害 +20%）；🪕 九十九姊妹：九十九弁弁、九十九八橋都在隊上 (活著) 時，傷害倍率、無常的數字 × 1.2"
+            }
+        }
+    }
+}

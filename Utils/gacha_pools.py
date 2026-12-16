@@ -25,6 +25,7 @@ ALL_GACHA_POOLS = {
     "th11":    {"name": "🌋 地靈殿卡池", "desc": "TH11 東方地靈殿", "folders": ["TH11"], "event_only": True, "released": False},
     "th12":    {"name": "🛸 星蓮船卡池", "desc": "TH12 東方星蓮船 (+ TH12.5 姬海棠果、TH12.8 光之三妖精)", "folders": ["TH12"], "event_only": True, "released": False},
     "th13":    {"name": "🏛️ 神靈廟卡池", "desc": "TH13 東方神靈廟 (+ TH13.5 秦心)", "folders": ["TH13"], "event_only": True, "released": False},
+    "th14":    {"name": "🏯 輝針城卡池", "desc": "TH14 東方輝針城 + TH14.5 東方深秘錄", "folders": ["TH14"], "event_only": True, "released": False},
 }
 
 # 對外一律用這個：公開的卡池 (開了 SHOW_UNRELEASED 就是全部)。完整定義只有判斷「哪些資料夾要藏」時才看 ALL_GACHA_POOLS

@@ -1,0 +1,62 @@
+{
+    "id": "sekibanki",
+    "name": "赤蠻奇",
+    "emoji": "🧣",
+    "category": "th14",
+    "profile": {
+        "title": "轆轤首的怪奇",
+        "species": "轆轤首",
+        "ability": "讓頭飛出去程度的能力",
+        "description": "混在人類村落裡生活的轆轤首，頭可以從身體飛出去，還能分裂成好幾個一起攻擊。個性孤傲又有點中二，用斗篷遮住脖子上的接縫，跟人類和妖怪都處不太好。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th14-bd47cdb4-be3b-4f39",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "轆轤首的怪奇",
+            "SR": "柳樹下的杜拉罕",
+            "SSR": "九頭齊發的飛頭蠻"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 86,
+        "atk": 24,
+        "def": 9.4
+    },
+    "special_powers": {
+        "id": "sekibanki_SP",
+        "name": "飛頭「Ninth Head」",
+        "levels": {
+            "R": {
+                "id": "sekibanki_SP_I",
+                "name": "Easy・初陣・飛頭「Ninth Head」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "連打 5 下，每下對隨機一隻敵人造成 ATK × 0.35 的傷害"
+            },
+            "SR": {
+                "id": "sekibanki_SP_II",
+                "name": "Lunatic・瘋狂・飛頭「Ninth Head」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "連打 7 下，每下對隨機一隻敵人造成 ATK × 0.35 的傷害"
+            },
+            "SSR": {
+                "id": "sekibanki_SP_III",
+                "name": "Phantasm・幻象・飛頭「Ninth Head」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "連打 9 下，每下對隨機一隻敵人造成 ATK × 0.35 的傷害"
+            }
+        }
+    }
+}
