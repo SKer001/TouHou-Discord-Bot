@@ -41,7 +41,7 @@ SPELLS = {
     "wakasagihime": ("shield", 8, 4, "self", [{"v": 0.3}, {"v": 0.35}, {"v": 0.4}], "grassroots"),
     "sekibanki": ("damage", 8, 4, "none", [{"h": [5, 5]}, {"h": [7, 7]}, {"h": [9, 9]}], None),
     "kagerou": ("damage", 10, 4, "enemy_one", [{"m": 2.3, "a": 0.1}, {"m": 2.8, "a": 0.15}, {"m": 3.3, "a": 0.2}], "grassroots"),
-    "benben": ("heal", 8, 5, "self", [{"h": 0.12}, {"h": 0.14}, {"h": 0.16}], "tsukumo"),
+    "benben": ("heal", 8, 5, "self", [{"h": 0.13}, {"h": 0.14}, {"h": 0.15}], "tsukumo"),   # 使用者 2026-12-16：〔12・14・16%〕➔〔13・14・15%〕
     "yatsuhashi": ("debuff", 8, 4, "enemy_all", [{"m": 0.5, "v": 0.1}, {"m": 0.6, "v": 0.15}, {"m": 0.7, "v": 0.2}], "tsukumo"),
     "seija": ("control", 8, 5, "enemy_one", [{"s": 30}, {"s": 40}, {"s": 50}], "gekokujou"),
     "shinmyoumaru": ("buff", 8, 4, "ally_one", [{"v": 0.4}, {"v": 0.5}, {"v": 0.6}], "gekokujou"),
@@ -140,7 +140,7 @@ for key, members in ENSEMBLES.items():
 check("sekibanki text 5/7/9 hits", [f"連打 {n} 下" in describe.spell_text("sekibanki", k) for k, n in enumerate((5, 7, 9))] == [True] * 3
       and "〔R 5・SR 7・SSR 9〕" in describe.spell_text("sekibanki"))
 check("shinmyoumaru text 一位隊友", describe.spell_text("shinmyoumaru", 0).startswith("一位隊友 🔨 變大 3 回合（ATK、DEF 各 +40%）"))
-check("benben phrase", "血最少 (HP 比例) 的隊友回最大 HP 的 16%" in describe.spell_text("benben", 2))
+check("benben phrase", "血最少 (HP 比例) 的隊友回最大 HP 的 15%" in describe.spell_text("benben", 2))
 check("yatsuhashi phrase", "受到的傷害 +20%" in describe.spell_text("yatsuhashi", 2))
 check("wakasagihime phrase", "閃避 +40%" in describe.spell_text("wakasagihime", 2))
 check("raiko phrase", "全隊 🥁 鼓動 3 回合（ATK +10%）" in describe.spell_text("raiko", 0))
@@ -224,11 +224,11 @@ def bell_team(team=(("benben", "SR"), ("marisa", "SR"))):
 b = bell_team()
 be, ma = b["party"]
 ma["hp"] = 10
-check("benben cast", cast(b) is None and abs(val(be, "bell_toll") - 0.12) < 1e-9)
+check("benben cast", cast(b) is None and abs(val(be, "bell_toll") - 0.13) < 1e-9)
 heals = []
 for _ in range(4):
     h0 = ma["hp"]; combat.enemy_phase(b, Rng()); heals.append(ma["hp"] - h0)
-step = max(1, rules.round_half(combat.max_hp(ma) * 0.12))
+step = max(1, rules.round_half(combat.max_hp(ma) * 0.13))
 check(f"bell_toll heals 3 round ends {heals}", heals == [step, step, step, 0] and not status.has(be, "bell_toll"))
 b = bell_team()
 be, ma = b["party"]
@@ -241,7 +241,7 @@ ma["hp"] = 10; cast(b); be["alive"] = False
 h0 = ma["hp"]; combat.enemy_phase(b, Rng())
 check("bell_toll stops when benben is down", ma["hp"] == h0)
 b = bell_team((("benben", "UR"), ("yatsuhashi", "SR")))
-check("tsukumo: bell 0.16 × 1.2", cast(b) is None and abs(val(b["party"][0], "bell_toll") - 0.192) < 1e-9)
+check("tsukumo: bell 0.15 × 1.2", cast(b) is None and abs(val(b["party"][0], "bell_toll") - 0.18) < 1e-9)
 
 # 🎶 九十九八橋：全體傷害 + 無常 (受到的傷害 +)，算有罪；九十九姊妹 × 1.2
 b = boss((("yatsuhashi", "UR"), ("marisa", "SR")))

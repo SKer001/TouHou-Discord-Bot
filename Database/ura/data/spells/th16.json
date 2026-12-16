@@ -24,7 +24,7 @@
                "tiers": [{"s": 30, "b": 2}, {"s": 40, "b": 3}, {"s": 50, "b": 4}],
                "effects": [{"do": "sanity", "value": "$s"}, {"do": "b_point", "value": "$b"}],
                "desc": "便宜的常識度，順便回一點 B 點 (戰鬥中才能放)"},
-    "teireida_mai": {"kind": "heal", "b": 8, "cd": 4, "target": "ally_one", "ensemble": "backdancers",
+    "teireida_mai": {"kind": "heal", "b": 6, "cd": 3, "target": "ally_one", "ensemble": "backdancers",
                      "tiers": [{"h": 0.3, "a": 0.15}, {"h": 0.35, "a": 0.2}, {"h": 0.4, "a": 0.25}],
                      "effects": [{"do": "heal", "pct": "$h"},
                                  {"do": "apply", "status": "buff_atk", "to": "target", "value": "$a", "turns": 3}],

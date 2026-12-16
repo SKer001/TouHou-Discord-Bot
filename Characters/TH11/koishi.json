@@ -25,9 +25,9 @@
     },
     "ura_class": "atk",
     "base_stats": {
-        "hp": 78,
+        "hp": 84,
         "atk": 31,
-        "def": 8
+        "def": 8.4
     },
     "special_powers": {
         "id": "koishi_SP",

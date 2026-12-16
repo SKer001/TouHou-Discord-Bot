@@ -10,7 +10,7 @@
                 "effects": [{"do": "apply", "status": "taunt", "to": "self", "turns": 2},
                             {"do": "damage", "mult": "$m", "drain": 1.0}],
                 "desc": "嘲諷之後咬一口回血，隊上有人加 ATK 時補得更多"},
-    "seiga": {"kind": "heal", "b": 8, "cd": 5, "target": "ally_one", "ensemble": "jiangshi",
+    "seiga": {"kind": "heal", "b": 6, "cd": 3, "target": "ally_one", "ensemble": "jiangshi",
               "tiers": [{"h": 0.2}, {"h": 0.25}, {"h": 0.3}],
               "effects": [{"do": "heal", "pct": "$h"},
                           {"do": "apply", "status": "jiangshi_rise", "to": "target"}],

@@ -37,24 +37,24 @@
                 "id": "teireida_mai_SP_I",
                 "name": "Easy・初陣・鼓舞「Powerful Cheers」",
                 "type": "heal",
-                "spent": 8,
-                "cooldown": 4,
+                "spent": 6,
+                "cooldown": 3,
                 "desc": "一位隊友回最大 HP 的 30%；那位隊友 ⬆️ 強化・ATK 3 回合（ATK +15%）；💃 瘋狂的背景舞者：爾子田里乃、丁禮田舞都在隊上 (活著) 時，回血量、強化・ATK 的數字 × 1.2"
             },
             "SSR": {
                 "id": "teireida_mai_SP_II",
                 "name": "Lunatic・瘋狂・鼓舞「Powerful Cheers」",
                 "type": "heal",
-                "spent": 8,
-                "cooldown": 4,
+                "spent": 6,
+                "cooldown": 3,
                 "desc": "一位隊友回最大 HP 的 35%；那位隊友 ⬆️ 強化・ATK 3 回合（ATK +20%）；💃 瘋狂的背景舞者：爾子田里乃、丁禮田舞都在隊上 (活著) 時，回血量、強化・ATK 的數字 × 1.2"
             },
             "UR": {
                 "id": "teireida_mai_SP_III",
                 "name": "Phantasm・幻象・鼓舞「Powerful Cheers」",
                 "type": "heal",
-                "spent": 8,
-                "cooldown": 4,
+                "spent": 6,
+                "cooldown": 3,
                 "desc": "一位隊友回最大 HP 的 40%；那位隊友 ⬆️ 強化・ATK 3 回合（ATK +25%）；💃 瘋狂的背景舞者：爾子田里乃、丁禮田舞都在隊上 (活著) 時，回血量、強化・ATK 的數字 × 1.2"
             }
         }

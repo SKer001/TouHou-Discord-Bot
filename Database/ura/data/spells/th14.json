@@ -16,7 +16,7 @@
                             {"do": "apply", "status": "debuff_atk", "to": "enemies", "value": "$a", "turns": 2}],
                 "desc": "撲上去咬一隻，順便嚇住整群敵人，讓牠們打得輕一點"},
     "benben": {"kind": "heal", "b": 8, "cd": 5, "target": "self", "ensemble": "tsukumo",
-               "tiers": [{"h": 0.12}, {"h": 0.14}, {"h": 0.16}],
+               "tiers": [{"h": 0.13}, {"h": 0.14}, {"h": 0.15}],
                "effects": [{"do": "apply", "status": "bell_toll", "to": "self", "value": "$h", "turns": 3}],
                "desc": "分三回合補當下最危險的人，不用等大家一起掉血"},
     "yatsuhashi": {"kind": "debuff", "b": 8, "cd": 4, "target": "enemy_all", "ensemble": "tsukumo",

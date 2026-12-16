@@ -39,7 +39,7 @@ SPELLS = {   # id: (kind, b, cd, target, tiers)
     "aunn": ("shield", 8, 4, "self", [{"s": 0.25}, {"s": 0.3}, {"s": 0.35}]),
     "narumi": ("explore", 10, 6, "none", [{"s": 20}, {"s": 30}, {"s": 40}]),
     "satono": ("explore", 8, 5, "none", [{"s": 30, "b": 2}, {"s": 40, "b": 3}, {"s": 50, "b": 4}]),
-    "teireida_mai": ("heal", 8, 4, "ally_one", [{"h": 0.3, "a": 0.15}, {"h": 0.35, "a": 0.2}, {"h": 0.4, "a": 0.25}]),
+    "teireida_mai": ("heal", 6, 3, "ally_one", [{"h": 0.3, "a": 0.15}, {"h": 0.35, "a": 0.2}, {"h": 0.4, "a": 0.25}]),
     "okina": ("damage", 15, 5, "enemy_all", [{"m": 1.1, "v": 0.1}, {"m": 1.4, "v": 0.15}, {"m": 1.7, "v": 0.2}]),
 }
 CLASS_BASE = {"atk": (80, 30, 8), "guard": (140, 15, 20), "sup": (100, 18, 12), "scout": (90, 22, 10), "guide": (100, 18, 12)}
