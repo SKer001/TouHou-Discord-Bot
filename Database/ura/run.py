@@ -545,7 +545,7 @@ def target_kind(run: dict, action: str, uid: str | None = None, item: str | None
         return need("enemy")
     u = combat.find_unit(run, uid) if uid else None
     if action == "spell" and u:
-        t = data.spells()[u["cid"]]["target"]
+        t = combat.spell_target(run, u)   # 🧠 想起 = 被想起那一招的目標
         return need("enemy") if t == "enemy_one" else need("ally") if t == "ally_one" else None
     if action == "ofuda" and u and u.get("relic"):
         act = data.relics()[u["relic"]["rid"]].get("active") or {}

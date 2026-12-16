@@ -296,6 +296,35 @@ async def main():
     st["doors"] = [{"type": "battle", "foes": ["lost_spirit"] * 3}, {"type": "elite", "foes": ["mad_rabbit"]},
                    {"type": "chest", "locked": True, "mimic": False}, {"type": "chest", "hidden": True, "locked": False, "mimic": True}]
     render_all(st, "worst doors")
+    # 選門時的符卡 (千百合、荷取…)：兩位以下跟背包同一排；三位 ➔ 符卡自己一排，三顆都按得到
+    def door_rows(cids):
+        for m, cid in zip(st["party"], cids):
+            m["cid"], m["name"] = cid, chars[cid]["name"]
+        v = cogmod.RunView(StubCog(), types.SimpleNamespace(id=1), {"rev": 0, "state": st})
+        limits(v, f"doors casters {cids}")
+        rows = [i for i in v.walk_children() if isinstance(i, ui.ActionRow)]
+        return [[b.label for b in r.children if isinstance(b, ui.Button) and "的符卡" in (b.label or "")] for r in rows], rows
+    saved = [(m["cid"], m["name"]) for m in st["party"]]
+    sp_all = data.spells()
+    third = st["party"][2]["cid"]
+    old_outside = sp_all[third].get("outside")
+    try:
+        got, rows = door_rows(["chiyuri", "nitori", third])
+        row = next(r for r in got if r)
+        check(f"2 door casters share bag row {got}", len(row) == 2 and any("🎒 背包" in (b.label or "") for r in rows
+              for b in r.children if isinstance(b, ui.Button) and r is rows[got.index(row)]))
+        sp_all[third]["outside"] = True
+        got, rows = door_rows(["chiyuri", "nitori", third])
+        row = next(r for r in got if r)
+        check(f"3 door casters own row {got}", len(row) == 3 and len([r for r in got if r]) == 1
+              and not any("🎒 背包" in (b.label or "") for b in rows[got.index(row)].children if isinstance(b, ui.Button)))
+    finally:
+        if old_outside is None:
+            sp_all[third].pop("outside", None)
+        else:
+            sp_all[third]["outside"] = old_outside
+        for m, (cid, name) in zip(st["party"], saved):
+            m["cid"], m["name"] = cid, name
     st["phase"], st["room"] = "merchant", {"type": "merchant", "stock": R._merchant_stock(st, rng)}
     render_all(st, "worst merchant")
     for eid, ev in data.events().items():

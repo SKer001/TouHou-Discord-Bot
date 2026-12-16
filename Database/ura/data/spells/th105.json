@@ -1,0 +1,13 @@
+{
+    "_說明": "☁️ TH10.5 東方緋想天 2 位 (併進 th10 風神錄卡池) 的符卡；格式同 spells.json (設計：docs/dev/characters/th105.md「🎴 設計」)。☁️ 緋想天二人組只有衣玖的符卡掛 ensemble (天子的要石不放大)",
+    "iku": {"kind": "buff", "b": 8, "cd": 4, "target": "ally_all", "ensemble": "hisou",
+            "tiers": [{"c": 0.3}, {"c": 0.4}, {"c": 0.5}],
+            "effects": [{"do": "apply", "status": "dragon_palace", "to": "allies", "value": "$c", "turns": 2}],
+            "desc": "全隊被打都會電回去，攻擊手被打到反擊最痛；敵人多、出手多的時候最划算"},
+    "tenshi": {"kind": "shield", "b": 10, "cd": 4, "target": "enemy_all",
+               "tiers": [{"v": 0.3, "m": 0.6}, {"v": 0.4, "m": 0.8}, {"v": 0.5, "m": 1.0}],
+               "effects": [{"do": "apply", "status": "taunt", "to": "self", "turns": 2},
+                           {"do": "apply", "status": "keystone", "to": "self", "value": "$v", "turns": 2},
+                           {"do": "damage_all", "mult": "$m"}],
+               "desc": "要石壓住傷害、自己扛下攻擊，一放就先震全體一次"}
+}

@@ -11,7 +11,17 @@ CLASS_EMOJI = {"atk": "⚔️", "guard": "🛡️", "sup": "💚", "scout": "�
 #    members 全部在隊上而且活著時，那招的數字 ($ 參數：弱化 / 強化 / 常識度) × mult；固定的數字 (賽錢 × 1.2、回合數) 不變
 ENSEMBLES = {"prismriver": {"name": "🎻 騷靈合奏", "members": ("lunasa", "merlin", "lyrica"), "mult": 1.2},
              "autumn": {"name": "🍂 秋之姊妹", "members": ("shizuha", "minoriko"), "mult": 1.2},          # TH10 (使用者 2026-12-03)
-             "moriya": {"name": "⛩️ 守矢一家", "members": ("sanae", "kanako", "suwako"), "mult": 1.2}}   # TH10：傷害倍率也放大
+             "moriya": {"name": "⛩️ 守矢一家", "members": ("sanae", "kanako", "suwako"), "mult": 1.2},   # TH10：傷害倍率也放大
+             # TH10.5～TH19 (2026-12-10 統整設計；數值表給使用者確認)。只有符卡寫了 ensemble 的才放大 (緋想天二人組只放大衣玖)
+             "hisou": {"name": "☁️ 緋想天二人組", "members": ("iku", "tenshi"), "mult": 1.2},
+             "komeiji": {"name": "💞 古明地姊妹", "members": ("satori", "koishi"), "mult": 1.2},
+             "hell_friends": {"name": "🔥 灼熱地獄的好友", "members": ("orin", "utsuho"), "mult": 1.2},
+             }
+# 🧠 想起 (TH11 古明地覺，2026-12-10 統整設計；使用者還沒決定，先照草案做)：重現這場戰鬥裡其他隊友最後放的一招，
+#    那一招的 $ 數字 × 想起倍率；RECALL_FIXED 這些欄位不放大 (回合數、次數、機率、下數、條件)；
+#    效果裡有 RECALL_SKIP 的符卡不記錄 (= 不能想起：咲夜的時間停止、千百合的重抽門 / 跳過戰鬥、覺自己)
+RECALL_FIXED = ("turns", "turns_choice", "chance", "boss_chance", "hits", "if")
+RECALL_SKIP = ("time_stop", "reroll_doors", "skip_battle", "recall")
 # ⏳ 延長狀態 (TH08 輝夜「永夜歸返」)：我方好狀態、敵人壞狀態的回合數 +N，只算 duration = rounds 的；
 #    有這些 flag 的不延長 (凍住 / 睡著這類跳過行動的、無敵) ➔ 2026-11-30 建檔時定的，使用者看過模擬「都照建議」
 EXTEND_SKIP_FLAGS = ("skip_turn", "invuln")

@@ -1,0 +1,62 @@
+{
+    "id": "utsuho",
+    "name": "靈烏路空",
+    "emoji": "⚛️",
+    "category": "th11",
+    "profile": {
+        "title": "難以駕馭的神之火",
+        "species": "地獄鴉（寄宿八咫烏）",
+        "ability": "操控核融合程度的能力",
+        "description": "負責看管灼熱地獄火力的地獄鴉，被神奈子賦予八咫烏的力量之後能操控核融合。腦袋不太靈光、記性又差，拿到力量就得意忘形，想把地上也變成灼熱地獄。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th11-68e587b7-2776-4ee0",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "難以駕馭的神之火",
+            "UR": "地底的太陽",
+            "LR": "操控核融合的地獄鴉"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 84,
+        "atk": 32,
+        "def": 7.6
+    },
+    "special_powers": {
+        "id": "utsuho_SP",
+        "name": "核熱「Nuclear Fusion」",
+        "levels": {
+            "SSR": {
+                "id": "utsuho_SP_I",
+                "name": "Easy・初陣・核熱「Nuclear Fusion」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1 的傷害；打中的敵人 🔥 燒傷 2 回合（回合結束扣 5% 最大 HP）；🔥 灼熱地獄的好友：火焰貓燐、靈烏路空都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            },
+            "UR": {
+                "id": "utsuho_SP_II",
+                "name": "Lunatic・瘋狂・核熱「Nuclear Fusion」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.3 的傷害；打中的敵人 🔥 燒傷 2 回合（回合結束扣 5% 最大 HP）；🔥 灼熱地獄的好友：火焰貓燐、靈烏路空都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            },
+            "LR": {
+                "id": "utsuho_SP_III",
+                "name": "Phantasm・幻象・核熱「Nuclear Fusion」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.6 的傷害；打中的敵人 🔥 燒傷 2 回合（回合結束扣 5% 最大 HP）；🔥 灼熱地獄的好友：火焰貓燐、靈烏路空都在隊上 (活著) 時，傷害倍率的數字 × 1.2"
+            }
+        }
+    }
+}

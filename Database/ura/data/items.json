@@ -33,7 +33,7 @@
         "reroll_dice": {"name": "重擲骰子", "emoji": "🎲", "price": 5000, "max": 3, "stack": 3, "use": "doors",
                         "effect": {"do": "reroll_doors"}, "desc": "重新抽這一關的門"},
         "chest_compass": {"name": "寶箱羅盤", "emoji": "🧭", "price": 10000, "max": 3, "stack": 3, "use": "doors",
-                          "effect": {"do": "team_status", "status": "compass"}, "desc": "下一關一定有一扇寶箱門"},
+                          "effect": {"do": "team_status", "status": "compass"}, "desc": "下一個能選門的關卡一定有一扇寶箱門"},
         "challenge_horn": {"name": "挑戰號角", "emoji": "📯", "price": 5000, "max": 3, "stack": 3, "use": "doors",
                            "effect": {"do": "team_status", "status": "horn"}, "desc": "下一關一定有一扇精英門"},
         "sukima": {"name": "隙間", "emoji": "🌀", "price": 5000, "max": 2, "stack": 2, "use": "doors",

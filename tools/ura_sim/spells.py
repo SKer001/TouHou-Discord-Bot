@@ -18,6 +18,18 @@ from Database.ura import combat, data, rules, status, run as R   # noqa: E402
 # ---------------- 自動玩家 ----------------
 HEAL_KINDS = {"daiyousei": "heal1", "yuki_mai": "healall", "lily_white": "healall", "eirin": "healall",
               "minoriko": "healall", "sanae": "healall"}
+
+
+def heal_kind(cid: str) -> str | None:
+    """補師怎麼放：上面的表優先；沒列的 (TH10.5 起的新角色) 看符卡有沒有 heal_all / heal；
+    治療符卡只給自己掛狀態 (TH14 弁弁的鐘聲，之後幾回合補人) ➔ bell"""
+    if cid in HEAL_KINDS:
+        return HEAL_KINDS[cid]
+    sp = data.spells().get(cid) or {}
+    dos = [e["do"] for e in sp.get("effects", [])]
+    if sp.get("kind") == "heal" and dos and set(dos) == {"apply"}:
+        return "bell"
+    return "healall" if "heal_all" in dos else "heal1" if "heal" in dos else None
 AOE_SOLO = False   # --aoe-solo：只剩一隻精英 / BOSS 時也放全體 / 連打的傷害符卡 (預設照舊：2 隻以上才放)
 DOOR_PRIORITY = {"chest": 0, "event": 1, "battle": 2, "trap": 3, "elite": 4, "merchant": 0, "boss": 0}
 
@@ -71,11 +83,15 @@ def heal_items(run, rng):
         return R.battle_action(run, "item", rng, item="eirin_elixir")
 
 
+def kind_of(m) -> str | None:
+    return heal_kind(m["cid"])
+
+
 def try_spell(run, actors, rng):
     b = run["battle"]
     foes = combat.living(b["foes"])
     alive = combat.living(run["party"])
-    healer = any(m["cid"] in HEAL_KINDS for m in alive)
+    healer = any(heal_kind(m["cid"]) for m in alive)
     strong = any(f["kind"] in ("boss", "elite", "mimic") for f in foes)
     danger = len(foes) >= 2 or strong
 
@@ -84,24 +100,37 @@ def try_spell(run, actors, rng):
         return combat.spell_ready(run, m) is None and run["b"] >= m["b_cost"] + reserve
 
     for m in actors:
-        kind = HEAL_KINDS.get(m["cid"])
+        kind = heal_kind(m["cid"])
         if kind == "healall" and ready(m, True) and sum(x["hp"] < combat.max_hp(x) * 0.6 for x in alive) >= 2:
             return R.battle_action(run, "spell", rng, uid=m["uid"]) is None
         if kind == "heal1" and ready(m, True):
             low = min(alive, key=lambda x: x["hp"] / combat.max_hp(x))
             if low["hp"] < combat.max_hp(low) * 0.45:
                 return R.battle_action(run, "spell", rng, uid=m["uid"], target=low["uid"]) is None
+        if kind == "bell" and ready(m, True) and any(x["hp"] < combat.max_hp(x) * 0.7 for x in alive) \
+                and not any(status.has(m, e["status"]) for e in data.spells()[m["cid"]]["effects"]):   # 🔔 弁弁：鐘聲沒在響、有人掉到 70%
+            return R.battle_action(run, "spell", rng, uid=m["uid"]) is None
     for m in actors:
-        if not ready(m):
+        if not ready(m) or kind_of(m) == "bell":
             continue
         sp = data.spells()[m["cid"]]
         k = sp["kind"]
+        if combat.is_recall(sp):   # 🧠 想起 (TH11 覺)：有得想起就放，目標照被想起那一招
+            t = combat.spell_target(run, m)
+            tgt = (max(foes, key=lambda f: f["hp"])["uid"] if t == "enemy_one"
+                   else min(alive, key=lambda x: x["hp"] / combat.max_hp(x))["uid"] if t == "ally_one" else None)
+            return R.battle_action(run, "spell", rng, uid=m["uid"], target=tgt) is None
         if m["cid"] == "reimu" and danger and any(x["hp"] < combat.max_hp(x) * 0.5 for x in alive):
             return R.battle_action(run, "spell", rng, uid=m["uid"]) is None
-        if k == "shield" and m["cid"] != "reimu" and danger:
-            return R.battle_action(run, "spell", rng, uid=m["uid"]) is None
+        if k == "shield" and m["cid"] != "reimu" and danger:   # 要選一隻敵人的守護招 (TH13 芳香、TH14 華扇) 打血最多的
+            tgt = max(foes, key=lambda f: f["hp"])["uid"] if sp["target"] == "enemy_one" else None
+            return R.battle_action(run, "spell", rng, uid=m["uid"], target=tgt) is None
         if k in ("debuff", "buff", "control") and danger:
-            tgt = max(foes, key=lambda f: f["hp"])["uid"]
+            if sp["target"] == "ally_one":   # 只給一位隊友的強化 (TH14 針妙丸)：給 ATK 最高的
+                tgt = max(alive, key=lambda x: combat.eff_atk(x))["uid"]
+            else:   # 控制招先丟不是 BOSS 的 (BOSS 常常無效，TH17 潤美)
+                pool = [f for f in foes if f["kind"] != "boss"] if k == "control" else []
+                tgt = max(pool or foes, key=lambda f: f["hp"])["uid"]
             return R.battle_action(run, "spell", rng, uid=m["uid"], target=tgt) is None
         if sp["target"] in ("enemy_all", "none") and k == "damage" and (len(foes) >= 2 or (AOE_SOLO and strong)):
             return R.battle_action(run, "spell", rng, uid=m["uid"]) is None

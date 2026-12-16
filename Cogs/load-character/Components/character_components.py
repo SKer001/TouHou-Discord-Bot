@@ -31,6 +31,7 @@ SP_TYPE_NAMES = {
     "shield": "🛡️ 守護",
     "control": "⛓️ 控制",
     "action": "⏱️ 加行動",
+    "recall": "🧠 想起",   # TH11 古明地覺 (2026-12-16 統整定)
     "explore": "🧭 探索",
 }
 

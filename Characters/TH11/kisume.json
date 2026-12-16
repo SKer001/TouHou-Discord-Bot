@@ -1,0 +1,62 @@
+{
+    "id": "kisume",
+    "name": "琪斯美",
+    "emoji": "🪣",
+    "category": "th11",
+    "profile": {
+        "title": "可怕的水井妖怪",
+        "species": "釣瓶落（吊瓶妖）",
+        "ability": "降下鬼火程度的能力",
+        "description": "整個人縮在木桶裡的釣瓶落，喜歡狹窄的地方，幾乎不開口說話。看起來小小一隻，其實會突然連人帶桶從天而降，砸在路人頭上，是很危險的妖怪。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th11-12ea8647-0e7c-62ba",
+        "rarities": [
+            "N",
+            "R",
+            "SR"
+        ],
+        "titles": {
+            "N": "可怕的水井妖怪",
+            "R": "秋日的食人妖",
+            "SR": "降下鬼火的釣瓶落"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 84,
+        "atk": 24,
+        "def": 10
+    },
+    "special_powers": {
+        "id": "kisume_SP",
+        "name": "怪奇「釣瓶落之怪」",
+        "levels": {
+            "N": {
+                "id": "kisume_SP_I",
+                "name": "Easy・初陣・怪奇「釣瓶落之怪」",
+                "type": "damage",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 1.4 的傷害；打中的那一隻有 30% 機率 💫 暈眩 1 回合（跳過行動；BOSS 無效）"
+            },
+            "R": {
+                "id": "kisume_SP_II",
+                "name": "Lunatic・瘋狂・怪奇「釣瓶落之怪」",
+                "type": "damage",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 1.7 的傷害；打中的那一隻有 40% 機率 💫 暈眩 1 回合（跳過行動；BOSS 無效）"
+            },
+            "SR": {
+                "id": "kisume_SP_III",
+                "name": "Phantasm・幻象・怪奇「釣瓶落之怪」",
+                "type": "damage",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "對一隻敵人造成 ATK × 2 的傷害；打中的那一隻有 50% 機率 💫 暈眩 1 回合（跳過行動；BOSS 無效）"
+            }
+        }
+    }
+}

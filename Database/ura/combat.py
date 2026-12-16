@@ -339,7 +339,29 @@ def spell_ready(run: dict, u: dict, in_battle: bool = True) -> str | None:
         return "只能在戰鬥中用"
     if in_battle and u["cid"] == "chiyuri" and run["battle"]["kind"] != "normal":
         return "只能跳過一般戰鬥"
+    if in_battle and is_recall(sp) and not recall_source(run, u):
+        return "還沒有隊友放過可以想起的符卡"
     return None
+
+
+def is_recall(sp: dict) -> bool:
+    """🧠 想起 (TH11 覺) 的符卡"""
+    return any(e.get("do") == "recall" for e in sp["effects"])
+
+
+def recall_source(run: dict, u: dict) -> dict | None:
+    """🧠 想起：這場戰鬥裡其他隊友最後放的一招 {uid, cid, tier, name, spell_name} (倒下的隊友放過的也算)；沒有 = None"""
+    last = (run.get("battle") or {}).get("last_spell")
+    return last if last and last["uid"] != u["uid"] else None
+
+
+def spell_target(run: dict, u: dict) -> str:
+    """這位角色的符卡現在要選什麼 (enemy_one / ally_one / ...)；想起 = 被想起那一招的"""
+    sp = data.spells()[u["cid"]]
+    if is_recall(sp):
+        src = recall_source(run, u)
+        return data.spells()[src["cid"]]["target"] if src else "none"
+    return sp["target"]
 
 
 def attack(run: dict, uid: str, target_uid: str | None, rng) -> bool:
@@ -388,34 +410,51 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
     sp = data.spells()[u["cid"]]
     params = sp["tiers"][min(u["tier"], len(sp["tiers"]) - 1)]
 
-    def val(v):
+    def val(v, k=None):
         return params.get(v[1:]) if isinstance(v, str) and v.startswith("$") else v
 
-    target = None
-    if sp["target"] == "enemy_one":
-        target = _pick_foe(run, target_uid, rng)
-        if not target:
-            return "要選一隻敵人"
-    elif sp["target"] == "ally_one":
-        target = _pick_ally(run, target_uid)
-        if not target:
-            return "要選一位隊友"
     ens = ensemble_mult(run, sp)   # 🎻 合奏：成員都在隊上 (活著) ➔ 數字 × 1.2
     if ens != 1:
         base_val = val
 
-        def val(v):
-            x = base_val(v)
+        def val(v, k=None):
+            x = base_val(v, k)
             return x * ens if isinstance(v, str) and v.startswith("$") and isinstance(x, (int, float)) else x
+    use, src, rmult = sp, None, 1.0   # use = 實際照著放的那一招 (想起 = 被想起的那一招)
+    rec = next((e for e in sp["effects"] if e.get("do") == "recall"), None)
+    if rec:   # 🧠 想起：照那位隊友的那一檔，$ 數字 × 想起倍率 (覺自己的合奏放大的是想起倍率；被想起那招的合奏不算)
+        src = recall_source(run, u)
+        if not src:
+            return "還沒有隊友放過可以想起的符卡"
+        rmult = val(rec["mult"])
+        use = data.spells()[src["cid"]]
+        rparams = use["tiers"][min(src["tier"], len(use["tiers"]) - 1)]
+
+        def val(v, k=None):
+            if not (isinstance(v, str) and v.startswith("$")):
+                return v
+            x = rparams.get(v[1:])
+            return x * rmult if k not in rules.RECALL_FIXED and isinstance(x, (int, float)) else x
+    target = None
+    if use["target"] == "enemy_one":
+        target = _pick_foe(run, target_uid, rng)
+        if not target:
+            return "要選一隻敵人"
+    elif use["target"] == "ally_one":
+        target = _pick_ally(run, target_uid)
+        if not target:
+            return "要選一位隊友"
     run["b"] -= u["b_cost"]
     u["cd"] = u["cd_max"]
     _log(run, f"{u['emoji']} {u['name']}：{u.get('spell_name') or sp.get('desc', '')}")
     if ens != 1:
         _log(run, f"{rules.ENSEMBLES[sp['ensemble']]['name']}！效果 × {ens:g}")
+    if src:
+        _log(run, f"🧠 想起：{src['name']}的「{src['spell_name']}」× {rmult:g}")
     hit = []
     foes = living(run["battle"]["foes"]) if in_battle else []
-    for eff in sp["effects"]:
-        e = {k: val(v) for k, v in eff.items()}
+    for eff in use["effects"]:
+        e = {k: val(v, k) for k, v in eff.items()}
         do = e["do"]
         if do == "damage" and target:
             mult = e["mult"] * (e.get("vs_strong", 1) if target.get("kind") in ("elite", "mimic", "boss") else 1)
@@ -536,6 +575,9 @@ def cast(run: dict, uid: str, target_uid: str | None, rng) -> str | None:
         n = sum(status.cleanse(m) for m in living(run["party"]))
         if n:
             _log(run, f"✨ 淨化：清掉了全隊 {n} 個壞狀態")
+    if in_battle and not any(x.get("do") in rules.RECALL_SKIP for x in sp["effects"]):   # 🧠 給想起用：記下最後放的一招
+        run["battle"]["last_spell"] = {"uid": u["uid"], "cid": u["cid"], "tier": u["tier"], "name": u["name"],
+                                       "spell_name": u.get("spell_name") or ""}
     if in_battle:
         _used(run, u, rng)
     return None

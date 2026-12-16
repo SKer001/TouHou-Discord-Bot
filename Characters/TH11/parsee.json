@@ -1,0 +1,62 @@
+{
+    "id": "parsee",
+    "name": "水橋帕露西",
+    "emoji": "🌉",
+    "category": "th11",
+    "profile": {
+        "title": "地殼下的嫉妒心",
+        "species": "橋姬",
+        "ability": "操縱嫉妒心程度的能力",
+        "description": "守著地上通往地底那座橋的橋姬，什麼都能拿來嫉妒，見不得別人開心。嘴巴很壞、愛在背後說人閒話，其實很會發現別人的優點，意外地溫柔。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th11-9fd7e335-5313-8dcc",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "地殼下的嫉妒心",
+            "SR": "綠色眼睛的怪物",
+            "SSR": "丑時參拜的守橋人"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 146,
+        "atk": 15.5,
+        "def": 20
+    },
+    "special_powers": {
+        "id": "parsee_SP",
+        "name": "恨符「丑時參拜」",
+        "levels": {
+            "R": {
+                "id": "parsee_SP_I",
+                "name": "Easy・初陣・恨符「丑時參拜」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；讓敵人全體 💔 弱化・DEF 3 回合（DEF −10%）"
+            },
+            "SR": {
+                "id": "parsee_SP_II",
+                "name": "Lunatic・瘋狂・恨符「丑時參拜」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；讓敵人全體 💔 弱化・DEF 3 回合（DEF −15%）"
+            },
+            "SSR": {
+                "id": "parsee_SP_III",
+                "name": "Phantasm・幻象・恨符「丑時參拜」",
+                "type": "shield",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；讓敵人全體 💔 弱化・DEF 3 回合（DEF −20%）"
+            }
+        }
+    }
+}

@@ -13,6 +13,15 @@ def check(name, cond):
 
 REAL_DIR = data.DATA_DIR
 real_spells, real_statuses = dict(data.spells()), dict(data.statuses())
+# 每一代自己的檔案裡的 id (TH10.5 起)；拿掉之後 = 只有主檔
+gen_ids = {}
+for name in ("spells", "statuses"):
+    gen_ids[name] = set()
+    for path in data.split_files(name)[1:]:
+        with open(path, encoding="utf-8") as f:
+            gen_ids[name] |= {k for k in json.load(f) if not k.startswith("_")}
+main_spells = {k: v for k, v in real_spells.items() if k not in gen_ids["spells"]}
+main_statuses = {k: v for k, v in real_statuses.items() if k not in gen_ids["statuses"]}
 
 # 真的資料：主檔 + 每一代的檔案合起來沒有重複 (有重複 data.spells() 就會丟錯)
 check("real data loads", len(real_spells) > 0 and len(real_statuses) > 0)
@@ -38,7 +47,7 @@ try:
     # 只有主檔 (沒有資料夾) ➔ 跟原本一樣
     shutil.rmtree(os.path.join(tmp, "spells"), ignore_errors=True)
     shutil.rmtree(os.path.join(tmp, "statuses"), ignore_errors=True)
-    check("no folder = main file only", data.spells() == real_spells and data.statuses() == real_statuses)
+    check("no folder = main file only", data.spells() == main_spells and data.statuses() == main_statuses)
 
     # 每一代的檔案：照檔名排 (th10 < th105 < th11 < th12 < th123 < th13 < th20)，"_" 開頭的是說明
     data.reload()
@@ -48,7 +57,7 @@ try:
     sp = data.spells()
     extra = [k for k in sp if k.startswith("sp_")]
     check(f"order fixed {extra}", extra == ["sp_th105", "sp_th11", "sp_th12", "sp_th123", "sp_th13", "sp_th20"])
-    check("main spells kept, first", list(sp)[:len(real_spells)] == list(real_spells) and "_說明" not in sp)
+    check("main spells kept, first", list(sp)[:len(main_spells)] == list(main_spells) and "_說明" not in sp)
     check("per-gen status loaded", data.statuses()["st_th11"]["good"] and "_說明" not in data.statuses())
     check("fest statuses still merged", any(v.get("fest") for v in data.statuses().values()))
 

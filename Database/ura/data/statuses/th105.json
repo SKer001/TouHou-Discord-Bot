@@ -1,0 +1,9 @@
+{
+    "_說明": "☁️ TH10.5 東方緋想天 (衣玖、天子，併進 th10 風神錄卡池) 符卡用到的新狀態；格式同 statuses.json (phrase = 符卡說明裡的作用，{v} = 那一檔的數字)",
+    "dragon_palace": {"name": "電氣龍宮", "emoji": "🌩️", "good": true, "duration": "rounds", "default": 2, "max_stacks": 1,
+                      "on": {"on_hit": [{"do": "counter", "mult": "value"}]},
+                      "phrase": "被打時用自己的 ATK × {v} 反擊",
+                      "desc": "被打時反擊 (被打的那位自己的 ATK × 倍率)"},
+    "keystone": {"name": "要石", "emoji": "🪨", "good": true, "duration": "rounds", "default": 2, "max_stacks": 1,
+                 "mods": {"dmg_taken_pct": "-value"}, "phrase": "受到的傷害 −{v}", "desc": "受到的傷害降低"}
+}

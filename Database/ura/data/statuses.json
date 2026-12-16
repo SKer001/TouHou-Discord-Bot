@@ -8,6 +8,7 @@
         "mods": "數值修正；值可以是數字或 \"value\" / \"-value\" / \"value*2\" (施加時給的數字，例如 0.25；value*2 = 兩倍)",
         "flags": "peek_next 選門時多看下下一關的門 (隊伍身上)、skip_turn 跳過回合、wake_on_hit 被打就醒、taunt 嘲諷、invuln 無敵、boss_half 對 BOSS 回合數減半、boss_immune 對 BOSS 無效、scout 斥候效果、cleanse 可以被淨化、battle_only 戰鬥結束就消失、atk_break 被 ⚔️ 攻擊手的普攻 / 單體招打中就破掉、confuse 下一次行動改打自己的同伴 (敵人)",
         "on": "觸發時機 round_start / round_end / on_hit / on_down / battle_start / floor_enter ➔ 動作清單 (on_down 的 revive = 倒下時以 hp_pct 的 HP 撐住 / 復活，一位角色一場戰鬥只能被救一次)",
+        "phrase": "(選填) 符卡說明裡這個狀態的作用，{v} = 那一檔的數字 (例 \"受到的傷害 −{v}\")；沒寫就用 describe.STATUS_PHRASE，再沒有就用 desc。TH10.5 起每一代寫 statuses/thxx.json",
         "mods 的 miss_pct": "攻擊方的打空機率 (普攻、單體招；全體招必中)；dodge_pct 是防守方的閃避"
     },
     "freeze": {"name": "凍住", "emoji": "❄️", "good": false, "duration": "rounds", "default": 1, "max_stacks": 1,
@@ -109,7 +110,7 @@
     "lucky_cat": {"name": "招財貓", "emoji": "🐱", "good": true, "duration": "count", "default": 1, "max_stacks": 1,
                   "flags": ["money_x1.5"], "desc": "下一場戰鬥的錢 × 1.5"},
     "compass": {"name": "寶箱羅盤", "emoji": "🧭", "good": true, "duration": "count", "default": 1, "max_stacks": 1,
-                "flags": ["force_chest"], "desc": "下一關一定有一扇寶箱門"},
+                "flags": ["force_chest"], "desc": "下一個能選門的關卡一定有一扇寶箱門"},
     "horn": {"name": "挑戰號角", "emoji": "📯", "good": true, "duration": "count", "default": 1, "max_stacks": 1,
              "flags": ["force_elite"], "desc": "下一關一定有一扇精英門"},
     "relic_atk": {"name": "戰神加護", "emoji": "✨", "good": true, "duration": "run", "default": 1, "max_stacks": 1,

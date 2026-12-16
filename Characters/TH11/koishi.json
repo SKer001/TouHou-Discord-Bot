@@ -1,0 +1,62 @@
+{
+    "id": "koishi",
+    "name": "古明地戀",
+    "emoji": "🌹",
+    "category": "th11",
+    "profile": {
+        "title": "緊閉著的戀之瞳",
+        "species": "覺",
+        "ability": "操控無意識程度的能力",
+        "description": "古明地覺的妹妹，閉上第三隻眼放棄讀心之後，只靠無意識行動。就算站在你面前也很難注意到她，連她自己都不知道下一步要做什麼。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th11-75467a28-7c04-433c",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "緊閉著的戀之瞳",
+            "UR": "什麼都沒在想的人",
+            "LR": "無意識的地底薔薇"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 78,
+        "atk": 31,
+        "def": 8
+    },
+    "special_powers": {
+        "id": "koishi_SP",
+        "name": "本能「Id的解放」",
+        "levels": {
+            "SSR": {
+                "id": "koishi_SP_I",
+                "name": "Easy・初陣・本能「Id的解放」",
+                "type": "damage",
+                "spent": 12,
+                "cooldown": 4,
+                "desc": "對全部敵人造成 ATK × 1.1 的傷害；之後自己 🫥 無意識 2 回合（閃避 +30%，普攻、單體招才閃得掉）；💞 古明地姊妹：古明地覺、古明地戀都在隊上 (活著) 時，傷害倍率、無意識的數字 × 1.2"
+            },
+            "UR": {
+                "id": "koishi_SP_II",
+                "name": "Lunatic・瘋狂・本能「Id的解放」",
+                "type": "damage",
+                "spent": 12,
+                "cooldown": 4,
+                "desc": "對全部敵人造成 ATK × 1.4 的傷害；之後自己 🫥 無意識 2 回合（閃避 +40%，普攻、單體招才閃得掉）；💞 古明地姊妹：古明地覺、古明地戀都在隊上 (活著) 時，傷害倍率、無意識的數字 × 1.2"
+            },
+            "LR": {
+                "id": "koishi_SP_III",
+                "name": "Phantasm・幻象・本能「Id的解放」",
+                "type": "damage",
+                "spent": 12,
+                "cooldown": 4,
+                "desc": "對全部敵人造成 ATK × 1.7 的傷害；之後自己 🫥 無意識 2 回合（閃避 +50%，普攻、單體招才閃得掉）；💞 古明地姊妹：古明地覺、古明地戀都在隊上 (活著) 時，傷害倍率、無意識的數字 × 1.2"
+            }
+        }
+    }
+}

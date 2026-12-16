@@ -24,7 +24,7 @@ def new(team=(("marisa", "SR"), ("meiling", "SR"), ("daiyousei", "SR")), bag=Non
     return R.new_run(seed, [card(c, r, i=i) for i, (c, r) in enumerate(team)], bag or {}, 0, rng or random.Random(5))
 
 # ---------------- 資料 ----------------
-check("57 characters", len(chars) == 57 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
+check("67 characters", len(chars) == 67 and all(c["class"] in rules.CLASS_NAMES for c in chars.values()))
 # 🌸 TH07 妖妖夢 (2026-11-24)：11 位，職業 攻擊 3 / 守護 2 / 輔助 2 / 斥候 2 / 嚮導 2；base_stats 在職業數值 ±10% 內
 CLASS_BASE = {"atk": (80, 30, 8), "guard": (140, 15, 20), "sup": (100, 18, 12), "scout": (90, 22, 10), "guide": (100, 18, 12)}
 th07 = {c: chars[c] for c in {"lily_white", "letty", "chen", "alice_th07", "lunasa", "merlin", "lyrica", "youmu", "yuyuko", "ran", "yukari"}}
@@ -999,7 +999,7 @@ check("yukari all + sanity", b["sanity"] == 540 and all(f["hp"] < 30 or not f["a
 check("desc youmu", DS.spell_text("youmu", 0) == "對一隻敵人造成 ATK × 2.5 的傷害；打倒的話 👻 半靈追擊另一隻敵人 ATK × 1（沒有別隻就不打）")
 check("desc chen fixed hits", DS.spell_text("chen", 0).startswith("連打 3 下，每下對隨機一隻敵人造成 ATK × 0.6 的傷害"))
 check("desc ensemble", DS.spell_text("lyrica", 1) == "常識度 +60；這場戰鬥的賽錢 × 1.2（不疊）；🎻 騷靈合奏：露娜薩、梅露蘭、莉莉卡都在隊上 (活著) 時，常識度的數字 × 1.2"
-      and "弱化・ATK、弱化・DEF的數字 × 1.2" in DS.spell_text("lunasa") and "騷靈合奏" not in DS.spell_text("yuyuko"))
+      and "弱化・ATK、弱化・DEF 的數字 × 1.2" in DS.spell_text("lunasa") and "騷靈合奏" not in DS.spell_text("yuyuko"))
 check("desc yuyuko boss half", "BOSS 扣一半" in DS.spell_text("yuyuko", 2))
 # ✅ 使用者 2026-11-24 確認數值表：莉莉回血 15 / 20 / 25%；「攻擊類」增益 / 弱化 2 ➔ 3 回合 (一回合只有一人能動，2 回合只蓋到 1 次我方行動)
 lw, lu = data.spells()["lily_white"], data.spells()["lunasa"]

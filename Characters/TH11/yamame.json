@@ -1,0 +1,62 @@
+{
+    "id": "yamame",
+    "name": "黑谷山女",
+    "emoji": "🕷️",
+    "category": "th11",
+    "profile": {
+        "title": "黑暗洞窟中的明亮之網",
+        "species": "土蜘蛛",
+        "ability": "操縱疾病（主要是傳染病）程度的能力",
+        "description": "住在地底入口的土蜘蛛，個性開朗，在地底的妖怪之間很有人氣。因為能讓人生病而被人類討厭，其實不會隨便害人，還是接鬼和河童委託的土木工程好手。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th11-472bb78b-45df-6111",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "黑暗洞窟的明亮之網",
+            "SR": "悄悄逼近的恐怖之氣",
+            "SSR": "散播熱病的土蜘蛛"
+        }
+    },
+    "ura_class": "scout",
+    "base_stats": {
+        "hp": 94,
+        "atk": 21,
+        "def": 10.8
+    },
+    "special_powers": {
+        "id": "yamame_SP",
+        "name": "瘴氣「原因不明的熱病」",
+        "levels": {
+            "R": {
+                "id": "yamame_SP_I",
+                "name": "Easy・初陣・瘴氣「原因不明的熱病」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓敵人全體 🤒 熱病 3 回合（回合結束扣 3% 最大 HP、受到的傷害 +10%，BOSS 扣血一半）"
+            },
+            "SR": {
+                "id": "yamame_SP_II",
+                "name": "Lunatic・瘋狂・瘴氣「原因不明的熱病」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓敵人全體 🤒 熱病 3 回合（回合結束扣 4% 最大 HP、受到的傷害 +10%，BOSS 扣血一半）"
+            },
+            "SSR": {
+                "id": "yamame_SP_III",
+                "name": "Phantasm・幻象・瘴氣「原因不明的熱病」",
+                "type": "debuff",
+                "spent": 8,
+                "cooldown": 4,
+                "desc": "讓敵人全體 🤒 熱病 3 回合（回合結束扣 5% 最大 HP、受到的傷害 +10%，BOSS 扣血一半）"
+            }
+        }
+    }
+}

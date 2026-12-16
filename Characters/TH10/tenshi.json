@@ -1,0 +1,62 @@
+{
+    "id": "tenshi",
+    "name": "比那名居天子",
+    "emoji": "🍑",
+    "category": "th10",
+    "profile": {
+        "title": "非想非非想天之女",
+        "species": "天人（不良天人）",
+        "ability": "操縱大地程度的能力",
+        "description": "住在天界的天人大小姐，受不了天界無聊的日子，帶著緋想之劍和要石跑到地上引發異變。任性又自信滿滿，覺得自己能掌控天、地、人，被大家修理過之後還是一點都沒在反省。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th10-14eb2845-9bc1-e543",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "非想非非想天之女",
+            "UR": "有頂天的大小姐",
+            "LR": "天地開闢的不良天人"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 140,
+        "atk": 16,
+        "def": 21
+    },
+    "special_powers": {
+        "id": "tenshi_SP",
+        "name": "要石「天地開闢Press」",
+        "levels": {
+            "SSR": {
+                "id": "tenshi_SP_I",
+                "name": "Easy・初陣・要石「天地開闢Press」",
+                "type": "shield",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🪨 要石 2 回合（受到的傷害 −30%）；對全部敵人造成 ATK × 0.6 的傷害"
+            },
+            "UR": {
+                "id": "tenshi_SP_II",
+                "name": "Lunatic・瘋狂・要石「天地開闢Press」",
+                "type": "shield",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🪨 要石 2 回合（受到的傷害 −40%）；對全部敵人造成 ATK × 0.8 的傷害"
+            },
+            "LR": {
+                "id": "tenshi_SP_III",
+                "name": "Phantasm・幻象・要石「天地開闢Press」",
+                "type": "shield",
+                "spent": 10,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🪨 要石 2 回合（受到的傷害 −50%）；對全部敵人造成 ATK × 1 的傷害"
+            }
+        }
+    }
+}

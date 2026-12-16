@@ -1,0 +1,62 @@
+{
+    "id": "yuugi",
+    "name": "星熊勇儀",
+    "emoji": "💪",
+    "category": "th11",
+    "profile": {
+        "title": "人所談論的怪力亂神",
+        "species": "鬼",
+        "ability": "擁有怪力亂神程度的能力",
+        "description": "舊地獄街道的鬼，以前跟萃香一起是山之四天王，代表的是「力」。個性豪爽、最討厭說謊和耍小聰明，打架時手上星熊杯裡的酒一滴也不會灑出來。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th11-55e9d406-617c-fd33",
+        "rarities": [
+            "SR",
+            "SSR",
+            "UR"
+        ],
+        "titles": {
+            "SR": "人所談論的怪力亂神",
+            "SSR": "破滅的金剛力",
+            "UR": "大江山嵐的四天王"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 88,
+        "atk": 31,
+        "def": 8.6
+    },
+    "special_powers": {
+        "id": "yuugi_SP",
+        "name": "四天王奧義「三步必殺」",
+        "levels": {
+            "SR": {
+                "id": "yuugi_SP_I",
+                "name": "Easy・初陣・四天王奧義「三步必殺」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 3,
+                "desc": "對一隻敵人造成 ATK × 2.8 的傷害；之後自己 📣 嘲諷 1 回合（敵人全部打這位）"
+            },
+            "SSR": {
+                "id": "yuugi_SP_II",
+                "name": "Lunatic・瘋狂・四天王奧義「三步必殺」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 3,
+                "desc": "對一隻敵人造成 ATK × 3.3 的傷害；之後自己 📣 嘲諷 1 回合（敵人全部打這位）"
+            },
+            "UR": {
+                "id": "yuugi_SP_III",
+                "name": "Phantasm・幻象・四天王奧義「三步必殺」",
+                "type": "damage",
+                "spent": 8,
+                "cooldown": 3,
+                "desc": "對一隻敵人造成 ATK × 3.8 的傷害；之後自己 📣 嘲諷 1 回合（敵人全部打這位）"
+            }
+        }
+    }
+}

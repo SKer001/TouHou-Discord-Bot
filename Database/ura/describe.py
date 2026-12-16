@@ -124,7 +124,7 @@ def _status_phrase(sid: str, value_txt: str, caster: str | None, counter_txt: st
         return f"ATK +{pct(st.get('mods', {}).get('atk_pct', 0.1))}"
     if sid == "sunflower_field" and counter_txt:   # TH09 幽香：減傷 + 反擊 (反擊倍率 = 減傷的數字 × 2)
         return f"受到的傷害 −{value_txt}，被打時反擊 ATK × {counter_txt}"
-    tmpl = STATUS_PHRASE.get(sid)
+    tmpl = STATUS_PHRASE.get(sid) or st.get("phrase")   # phrase = 狀態檔自己寫的作用 (TH10.5 起每一代的 statuses/thxx.json)
     return tmpl.format(v=value_txt) if tmpl else st.get("desc", "")
 
 
@@ -185,17 +185,21 @@ def _apply_text(sp: dict, e: dict, tier, rarities, caster, after_damage: bool) -
         bc = e.get("boss_chance")
         if bc is not None and bc != 1:
             note = (f"{note}；" if note else "") + ("BOSS 機率減半" if bc == 0.5 else f"BOSS 機率 × {num(bc)}")
-        if note:
+        if note and note not in phrase:   # 狀態的 desc 已經寫了 (封印「跳過回合 (BOSS 無效)」) 就不重複
             phrase = f"{phrase}；{note}" if phrase else note
     chance = show(sp, e["chance"], pct, tier, rarities) if e.get("chance") is not None else None
+    single = sp.get("target") == "enemy_one" and not any(x["do"] in ("damage_all", "multi_hit") for x in sp["effects"])
     if to == "hit":
-        lead = f"打中的每一隻各有 {chance} 機率" if chance is not None else "打中的敵人"
+        lead = (("打中的那一隻有" if single else "打中的每一隻各有") + f" {chance} 機率") if chance is not None else "打中的敵人"
         text = f"{lead} {status_name(sid)}{length}"
     elif to == "enemies" and chance is not None:
         text = f"敵人全體各有 {chance} 機率 {status_name(sid)}{length}"
     else:
-        text = f"{WHO.get(to, to or '')} {status_name(sid)}{length}"
-        if chance is not None:
+        who = "一位隊友" if to == "target" and sp.get("target") == "ally_one" else WHO.get(to, to or "")   # TH14 針妙丸：選一位隊友
+        text = f"{who} {status_name(sid)}{length}"
+        if chance == "100%":   # TH14 正邪：一定中 (chance 1 才能套 BOSS 機率減半)
+            text = f"一定{text}"
+        elif chance is not None:
             text = f"{chance} 機率{text}"
     if to == "self" and after_damage:
         text = "之後" + text
@@ -219,12 +223,12 @@ def _effect_text(sp, e, tier, rarities, caster, after_damage) -> str:
         return show(sp, v, fmt, tier, rarities)
     if do == "damage":
         t = f"對一隻敵人造成 ATK × {s(e['mult'])} 的傷害"
+        if e.get("vs_strong"):   # 傷害的加成，接在傷害後面 (TH18 百百世：不然讀起來像吸血 × 1.2)
+            t += f"（打精英 / 寶箱怪 / BOSS 再 × {num(e['vs_strong'])}）"
         if e.get("ignore_def"):
             t += f"，無視敵人 {pct(e['ignore_def'])} 的 DEF"
         if e.get("drain"):
             t += f"，回自己造成傷害的 {pct(e['drain'])} HP"
-        if e.get("vs_strong"):
-            t += f"（打精英 / 寶箱怪 / BOSS 再 × {num(e['vs_strong'])}）"
         if e.get("pursuit"):
             t += f"；打倒的話 👻 半靈追擊另一隻敵人 ATK × {num(e['pursuit'])}（沒有別隻就不打）"
         if e.get("guilty"):
@@ -236,6 +240,8 @@ def _effect_text(sp, e, tier, rarities, caster, after_damage) -> str:
             t += f"；身上有壞狀態的敵人 (⚖️ 有罪) 傷害再 × {num(e['guilty'])}"
         return t
     if do == "multi_hit":
+        if isinstance(e["hits"], str):   # 下數跟著階級變 (TH14 赤蠻奇〔5・7・9〕下)
+            return f"連打 {s(e['hits'])} 下，每下對隨機一隻敵人造成 ATK × {s(e['mult'])} 的傷害"
         lo, hi = e["hits"]
         if lo == hi:
             return f"連打 {lo} 下，每下對隨機一隻敵人造成 ATK × {s(e['mult'])} 的傷害"
@@ -287,6 +293,9 @@ def _effect_text(sp, e, tier, rarities, caster, after_damage) -> str:
                 f"（只算有回合數的{'；' + skip + '不延長' if skip else ''}）")
     if do == "cleanse_all":
         return _cleanse_text(sp, e.get("if", 1), tier, rarities, bool(e.get("others")))
+    if do == "recall":   # 🧠 想起 (TH11 覺)
+        return (f"🧠 想起：重現這場戰鬥裡其他隊友最後放的一招符卡（倒下的隊友放過的也算），那一招的數字 × {s(e['mult'])}"
+                "（回合數、次數、機率不變；傷害用自己的 ATK；時間停止、重抽門、跳過戰鬥的符卡不能想起；還沒有隊友放過就不能用）")
     return do
 
 
@@ -316,7 +325,16 @@ def spell_text(cid: str, tier: int | None = None) -> str:
             out.append(t)
         after = after or e["do"] in DAMAGE_DOS
     ens = ensemble_text(sp)
-    return "；".join(out) + (f"；{ens}" if ens else "")
+    return _same_target("；".join(out), sp) + (f"；{ens}" if ens else "")
+
+
+def _same_target(text: str, sp: dict) -> str:
+    """選一位隊友 / 一隻敵人的符卡：第二次以後提到的是同一位，改寫「那位隊友」「讓那隻敵人」"""
+    first, again = {"ally_one": ("一位隊友", "那位隊友"), "enemy_one": ("一隻敵人", "讓那隻敵人")}.get(sp.get("target"), (None, None))
+    if not first or first not in text:
+        return text
+    i = text.index(first) + len(first)
+    return text[:i] + text[i:].replace("一位隊友" if first == "一位隊友" else "讓一隻敵人", again)
 
 
 def ensemble_text(sp: dict) -> str:
@@ -331,10 +349,12 @@ def ensemble_text(sp: dict) -> str:
     for e in sp["effects"]:
         if any(isinstance(v, str) and v.startswith("$") for k, v in e.items() if k != "do"):
             what = (data.statuses().get(e["status"], {}).get("name", e["status"]) if e["do"] == "apply"
-                    else {"sanity": "常識度", "heal": "回血量", "heal_all": "回血量", "b_point": "B 點"}.get(e["do"], "傷害倍率"))
+                    else {"sanity": "常識度", "heal": "回血量", "heal_all": "回血量", "b_point": "B 點",
+                          "recall": "想起倍率"}.get(e["do"], "傷害倍率"))
             if what not in scaled:
                 scaled.append(what)
-    return f"{ens['name']}：{names}都在隊上 (活著) 時，{'、'.join(scaled)}的數字 × {num(ens['mult'])}"
+    joined = "、".join(scaled)
+    return f"{ens['name']}：{names}都在隊上 (活著) 時，{joined}{' ' if joined[-1:].isascii() else ''}的數字 × {num(ens['mult'])}"
 
 
 def spell_note(cid: str) -> str:

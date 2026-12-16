@@ -218,13 +218,16 @@ class RunView(ui.LayoutView):
             self.add_item(ui.ActionRow(*doors))
         self._pending_row()
         self._peek_row()
-        row = [_btn("🎒 背包", SECONDARY, self.on_bag)]
-        casters = [m for m in combat.living(st["party"]) if data.spells()[m["cid"]].get("outside")][:2]   # 千百合、荷取 (TH10)；一排最多 5 顆
-        for caster in casters:
-            row.append(_btn(f"✨ {caster['name']}的符卡", SUCCESS, self._outside_cb(caster["uid"]),
-                            disabled=bool(combat.spell_ready(st, caster, in_battle=False))))
-        row += [_btn("📖 狀態表", SECONDARY, self.on_status_table), _btn("🏳️ 放棄", DANGER, self.on_abandon)]
-        self.add_item(ui.ActionRow(*row))
+        casters = [m for m in combat.living(st["party"]) if data.spells()[m["cid"]].get("outside")]   # 千百合、荷取 (TH10)、高嶺 (TH18)…
+        spells = [_btn(f"✨ {m['name']}的符卡", SUCCESS, self._outside_cb(m["uid"]),
+                       disabled=bool(combat.spell_ready(st, m, in_battle=False))) for m in casters]
+        tools = [_btn("📖 狀態表", SECONDARY, self.on_status_table), _btn("🏳️ 放棄", DANGER, self.on_abandon)]
+        bag = _btn("🎒 背包", SECONDARY, self.on_bag)
+        if len(spells) <= 2:   # 一排最多 5 顆：兩位以下跟背包、狀態表放同一排
+            self.add_item(ui.ActionRow(bag, *spells, *tools))
+        else:   # 三位都有選門時的符卡 ➔ 符卡自己一排
+            self.add_item(ui.ActionRow(*spells))
+            self.add_item(ui.ActionRow(bag, *tools))
 
     def _build_room(self):
         st, phase = self.state, self.state["phase"]
