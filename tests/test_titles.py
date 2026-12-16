@@ -225,8 +225,11 @@ async def main():
     check("all_cards needs th12 too", "pool_all" not in unlocked and "pool_th12_chars" not in unlocked)   # 🛸 2026-12-10 加星蓮船
     add("th12", True, "i")
     unlocked = (await udm.get_title_state(C))["unlocked"]
+    check("all_cards needs th13 too", "pool_all" not in unlocked and "pool_th13_chars" not in unlocked)   # 🏛️ 2026-12-10 加神靈廟
+    add("th13", True, "j")
+    unlocked = (await udm.get_title_state(C))["unlocked"]
     check("all pools LR", {"pool_th06_cards", "pool_classic_chars", "pool_classic_cards", "pool_th07_chars", "pool_th07_cards", "pool_th08_chars", "pool_th08_cards", "pool_th09_chars", "pool_th09_cards", "pool_th10_chars", "pool_th10_cards",
-                           "pool_th11_chars", "pool_th11_cards", "pool_th12_chars", "pool_th12_cards",
+                           "pool_th11_chars", "pool_th11_cards", "pool_th12_chars", "pool_th12_cards", "pool_th13_chars", "pool_th13_cards",
                            "pool_all"} <= set(unlocked))
     sql("DELETE FROM gacha_cards WHERE user_id = ? AND character_key = 'remilia' AND rarity = 'LR'", (C,))
     unlocked = (await udm.get_title_state(C))["unlocked"]
@@ -251,6 +254,9 @@ async def main():
     check("th12 pool titles", td.TITLES["pool_th12_chars"]["name"] == "聖輦船的乘客" and td.TITLES["pool_th12_cards"]["name"] == "命蓮寺法會的上賓"
           and td.TITLES["luck_th12_ssr"]["name"] == "聖輦船的幸運兒" and td.TITLES["luck_th12_ur"]["name"] == "紫色雲路上的閃光"
           and td.TITLES["luck_th12_lr"]["name"] == "探寶鼠也眼紅的手氣" and td.TITLES["pool_th12_chars"]["rarity"] == "SR")   # 🛸 2026-12-10
+    check("th13 pool titles", td.TITLES["pool_th13_chars"]["name"] == "夢殿大祀廟的闖入者" and td.TITLES["pool_th13_cards"]["name"] == "仙界道場的上賓"
+          and td.TITLES["luck_th13_ssr"]["name"] == "神靈廟的幸運兒" and td.TITLES["luck_th13_ur"]["name"] == "欲望星空下的閃光"
+          and td.TITLES["luck_th13_lr"]["name"] == "連狸貓都看傻的手氣" and td.TITLES["pool_th13_chars"]["rarity"] == "SR")   # 🏛️ 2026-12-10
     check("pool condition text", td.condition_text("pool_th06_chars") == "紅魔鄉卡池的角色全部到齊"
           and td.condition_text("pool_classic_cards") == "舊作卡池的卡全部收集 (每個階級)")
     # 💕 推角：收藏冊裡有那位角色每個階級各一張完美卡 (完整度 1.0000)，名稱「我是XXX的狗!!!」，每位角色自動一個

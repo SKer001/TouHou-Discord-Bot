@@ -29,6 +29,7 @@ CATEGORY_INFO = {
     "TH10": ("🍁 東方風神錄 (TH10)", "Mountain of Faith"),
     "TH11": ("🌋 東方地靈殿 (TH11)", "Subterranean Animism"),
     "TH12": ("🛸 東方星蓮船 (TH12)", "Undefined Fantastic Object"),
+    "TH13": ("🏛️ 東方神靈廟 (TH13)", "Ten Desires"),
 }
 
 REQUIRED_KEYS = ("id", "name", "emoji", "category", "profile", "gacha", "base_stats", "special_powers")

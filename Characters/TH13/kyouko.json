@@ -1,0 +1,62 @@
+{
+    "id": "kyouko",
+    "name": "幽谷響子",
+    "emoji": "📢",
+    "category": "th13",
+    "profile": {
+        "title": "誦經的山彥",
+        "species": "山彥",
+        "ability": "可以反射聲音程度的能力",
+        "description": "在命蓮寺門前每天掃地、誦經的山彥。個性開朗、嗓門超大，聽到別人喊話就會大聲喊回去，其實有點膽小；經文背得滾瓜爛熟，卻不太懂意思。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th13-0385cd3b-4bef-a1b5",
+        "rarities": [
+            "R",
+            "SR",
+            "SSR"
+        ],
+        "titles": {
+            "R": "誦經的山彥",
+            "SR": "門前的妖怪小姑娘",
+            "SSR": "響徹山谷的回聲"
+        }
+    },
+    "ura_class": "guide",
+    "base_stats": {
+        "hp": 104,
+        "atk": 17.5,
+        "def": 12.4
+    },
+    "special_powers": {
+        "id": "kyouko_SP",
+        "name": "山彥「遠距離回聲」",
+        "levels": {
+            "R": {
+                "id": "kyouko_SP_I",
+                "name": "Easy・初陣・山彥「遠距離回聲」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +20；獲得 📢 回聲 2 關（斥候效果：看穿門後面、陷阱、寶箱怪）"
+            },
+            "SR": {
+                "id": "kyouko_SP_II",
+                "name": "Lunatic・瘋狂・山彥「遠距離回聲」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +30；獲得 📢 回聲 3 關（斥候效果：看穿門後面、陷阱、寶箱怪）"
+            },
+            "SSR": {
+                "id": "kyouko_SP_III",
+                "name": "Phantasm・幻象・山彥「遠距離回聲」",
+                "type": "explore",
+                "spent": 6,
+                "cooldown": 5,
+                "desc": "常識度 +40；獲得 📢 回聲 4 關（斥候效果：看穿門後面、陷阱、寶箱怪）"
+            }
+        }
+    }
+}

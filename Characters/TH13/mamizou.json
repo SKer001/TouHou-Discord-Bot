@@ -1,0 +1,62 @@
+{
+    "id": "mamizou",
+    "name": "二岩貒藏",
+    "emoji": "🦝",
+    "category": "th13",
+    "profile": {
+        "title": "化狸・十變化",
+        "species": "狸貓妖怪（妖怪狸）",
+        "ability": "變幻自如程度的能力",
+        "description": "封獸鵺從外界請來的佐渡化狸，戴眼鏡、愛喝酒，自稱「老朽」。老成又重情義，很會照顧後輩，但骨子裡還是愛騙人的狸貓，變身時總是藏不住那條大尾巴。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th13-fb2bebde-e89c-7a2d",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "化狸・十變化",
+            "UR": "佐渡之二岩",
+            "LR": "變幻自如的妖怪狸"
+        }
+    },
+    "ura_class": "guard",
+    "base_stats": {
+        "hp": 142,
+        "atk": 16,
+        "def": 20
+    },
+    "special_powers": {
+        "id": "mamizou_SP",
+        "name": "「貒藏化彈幕十變化」",
+        "levels": {
+            "SSR": {
+                "id": "mamizou_SP_I",
+                "name": "Easy・初陣・「貒藏化彈幕十變化」",
+                "type": "shield",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🍃 十變化 2 回合（閃避 +30%，普攻、單體招才閃得掉）"
+            },
+            "UR": {
+                "id": "mamizou_SP_II",
+                "name": "Lunatic・瘋狂・「貒藏化彈幕十變化」",
+                "type": "shield",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🍃 十變化 2 回合（閃避 +40%，普攻、單體招才閃得掉）"
+            },
+            "LR": {
+                "id": "mamizou_SP_III",
+                "name": "Phantasm・幻象・「貒藏化彈幕十變化」",
+                "type": "shield",
+                "spent": 6,
+                "cooldown": 4,
+                "desc": "自己 📣 嘲諷 2 回合（敵人全部打這位）；自己 🍃 十變化 2 回合（閃避 +50%，普攻、單體招才閃得掉）"
+            }
+        }
+    }
+}

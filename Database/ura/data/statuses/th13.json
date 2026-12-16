@@ -1,0 +1,19 @@
+{
+    "_說明": "🏛️ TH13 神靈廟 (+ TH13.5 秦心) 的新狀態 (2026-12-10 建檔，設計 docs/dev/characters/th13.md)；格式同 statuses.json (欄位說明看那邊的 _欄位)",
+    "echo": {"name": "回聲", "emoji": "📢", "good": true, "duration": "steps", "default": 2, "max_stacks": 1,
+             "flags": ["scout"], "phrase": "斥候效果：看穿門後面、陷阱、寶箱怪",
+             "desc": "斥候效果 (看穿門後面、陷阱、寶箱怪)"},
+    "jiangshi_rise": {"name": "殭屍化", "emoji": "🧟", "good": true, "duration": "battle", "default": 1, "max_stacks": 1,
+                      "on": {"on_down": [{"do": "revive", "hp_pct": 0}]},
+                      "phrase": "這場戰鬥倒下時以 1 HP 爬起來一次；一位角色一場戰鬥只能被救一次",
+                      "desc": "這場戰鬥倒下時以 1 HP 爬起來一次"},
+    "paralysis": {"name": "麻痺", "emoji": "⚡", "good": false, "duration": "rounds", "default": 1, "max_stacks": 1,
+                  "flags": ["skip_turn", "boss_immune", "cleanse"], "phrase": "跳過行動，被打也不會醒",
+                  "desc": "跳過回合 (BOSS 無效)"},
+    "dragon_vein": {"name": "龍脈", "emoji": "🏔️", "good": true, "duration": "count", "default": 1, "max_stacks": 1,
+                    "flags": ["force_chest"], "phrase": "下一個抽門的關卡一定有一扇寶箱門",
+                    "desc": "下一個抽門的關卡一定有一扇寶箱門"},
+    "ten_transform": {"name": "十變化", "emoji": "🍃", "good": true, "duration": "rounds", "default": 2, "max_stacks": 1,
+                      "mods": {"dodge_pct": "value"}, "phrase": "閃避 +{v}，普攻、單體招才閃得掉",
+                      "desc": "閃避提升 (普攻、單體招；全體招必中)"}
+}

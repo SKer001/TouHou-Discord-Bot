@@ -1,0 +1,62 @@
+{
+    "id": "miko",
+    "name": "豐聰耳神子",
+    "emoji": "🎧",
+    "category": "th13",
+    "profile": {
+        "title": "聖德道士",
+        "species": "聖人（屍解仙）",
+        "ability": "能夠同時聽十個人說話程度的能力",
+        "description": "以聖德太子為原型的聖人，在神靈廟從長眠中復活。能同時聽十個人說話，還能從說話方式讀出對方的想法，平常戴著耳罩過濾雜音；氣場很強、愛面子，其實很有責任感。"
+    },
+    "gacha": {
+        "enabled": true,
+        "uuid": "th13-eafd67db-aa88-ef6f",
+        "rarities": [
+            "SSR",
+            "UR",
+            "LR"
+        ],
+        "titles": {
+            "SSR": "聖德道士",
+            "UR": "司掌宇宙的全能道士",
+            "LR": "日出之處的天子"
+        }
+    },
+    "ura_class": "atk",
+    "base_stats": {
+        "hp": 84,
+        "atk": 32,
+        "def": 8.4
+    },
+    "special_powers": {
+        "id": "miko_SP",
+        "name": "仙符「日出之處的天子」",
+        "levels": {
+            "SSR": {
+                "id": "miko_SP_I",
+                "name": "Easy・初陣・仙符「日出之處的天子」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.1 的傷害；全隊 ⬆️ 強化・ATK 3 回合（ATK +10%）；⚡ 豪族亂舞：豐聰耳神子、物部布都、蘇我屠自古都在隊上 (活著) 時，傷害倍率、強化・ATK 的數字 × 1.2"
+            },
+            "UR": {
+                "id": "miko_SP_II",
+                "name": "Lunatic・瘋狂・仙符「日出之處的天子」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.4 的傷害；全隊 ⬆️ 強化・ATK 3 回合（ATK +15%）；⚡ 豪族亂舞：豐聰耳神子、物部布都、蘇我屠自古都在隊上 (活著) 時，傷害倍率、強化・ATK 的數字 × 1.2"
+            },
+            "LR": {
+                "id": "miko_SP_III",
+                "name": "Phantasm・幻象・仙符「日出之處的天子」",
+                "type": "damage",
+                "spent": 15,
+                "cooldown": 5,
+                "desc": "對全部敵人造成 ATK × 1.7 的傷害；全隊 ⬆️ 強化・ATK 3 回合（ATK +20%）；⚡ 豪族亂舞：豐聰耳神子、物部布都、蘇我屠自古都在隊上 (活著) 時，傷害倍率、強化・ATK 的數字 × 1.2"
+            }
+        }
+    }
+}
