@@ -1,0 +1,703 @@
+{
+    "id": "th09_flower_bloom",
+    "name": "花映異變",
+    "emoji": "🌻",
+    "series": "TH09 東方花映塚",
+    "description": "六十年才有一次的大花季，春夏秋冬的花全擠在一起開了。賞花客一路看到再思之道，路邊的茶屋忙得團團轉——店裡來得最勤的小野塚小町只負責喝茶，完全沒有要幫忙的意思。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "saishi_road_teahouse",
+        "name": "再思之道的花見茶屋",
+        "emoji": "🏵️",
+        "desc": "開在再思之道路邊的小茶屋，滿開的花一路擠到門口。長椅永遠不夠坐，肯捲起袖子幫忙的話，老闆會讓你帶一些能吃的花回去。",
+        "drops": [
+            "evt_lotus_root",
+            "evt_chrysanthemum",
+            "evt_shiso_flower",
+            "evt_rose_petal",
+            "evt_roselle"
+        ],
+        "good": {
+            "text": "小野塚小町在長椅上打瞌睡，被你吵醒就塞來幾節蓮藕和一把食用菊：「四季大人要是問起，就說我剛剛才走。」",
+            "effect": {
+                "add": {
+                    "evt_lotus_root": 2,
+                    "evt_chrysanthemum": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "射命丸文說要拍一張花瓣漫天飛舞的獨家照片，團扇用力一搧。照片拍得很好看，你籃子裡的東西也飛得很遠。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "花見茶屋的端茶手",
+                "desc": "去再思之道的花見茶屋幫忙了 {n} 次，老闆說你踩著滿地花瓣也不會把茶灑出來。"
+            },
+            "ur": {
+                "name": "再思之道的二掌櫃",
+                "desc": "去再思之道的花見茶屋幫忙了 {n} 次，連來訓話的四季映姬都先向你點了點頭，才轉過去罵小町。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "再思之道的每一叢花你都認得了，也知道再往前就是無緣塚——活人看花，看到茶屋這裡剛剛好。"
+    },
+    "recipe_title": {
+        "desc": "茶屋菜單上能吃的花，你都拌過、泡過、包過了。想再一次湊齊這麼多種，得等下一個六十年。"
+    },
+    "bestiary_title": {
+        "desc": "跟著花季一起冒出來的麻煩，你全都打倒過了，包括花田裡那位最愛花、也最不好惹的大妖怪。"
+    },
+    "items": [
+        {
+            "id": "evt_lotus_root",
+            "name": "蓮藕",
+            "emoji": "🪷",
+            "category": "material",
+            "desc": "從大蛤蟆之池底下挖出來的蓮藕，胖嘟嘟的。挖的時候池子裡一直有雙大眼睛盯著你，好像在數你拿走了幾節。"
+        },
+        {
+            "id": "evt_chrysanthemum",
+            "name": "食用菊",
+            "emoji": "🏵️",
+            "category": "material",
+            "desc": "本來要到秋天才輪到它開，今年卻跟春天的花擠在一起。花瓣燙一下就能拌飯，帶一點清清爽爽的苦味。"
+        },
+        {
+            "id": "evt_shiso_flower",
+            "name": "紫蘇花穗",
+            "emoji": "🪻",
+            "category": "material",
+            "desc": "一串一串開在茶屋後門的小紫花，拿鹽醃起來可以放很久。老闆拍胸脯說，放到下一次花季也不會壞。"
+        },
+        {
+            "id": "evt_rose_petal",
+            "name": "玫瑰花瓣",
+            "emoji": "🌹",
+            "category": "material",
+            "desc": "只撿掉在地上的，不從枝頭上摘。聽說亂摘花的人，會被一位撐著陽傘的妖怪笑咪咪地盯上。"
+        },
+        {
+            "id": "evt_roselle",
+            "name": "洛神花",
+            "emoji": "🥀",
+            "category": "material",
+            "desc": "紅得發亮的洛神花，泡進熱水就染出一整杯夕陽的顏色。第一口酸得人瞇起眼睛，走累的賞花客卻說這樣正好提神。"
+        },
+        {
+            "id": "evt_flower_sushi",
+            "name": "無緣塚的百花散壽司",
+            "emoji": "🍣",
+            "category": "cuisine",
+            "desc": "調過味的飯上鋪滿蓮藕薄片和菊花瓣，遠遠看就像一小片花海。名字聽起來有點陰森，賞花客倒是一盒接一盒地買。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_sixty_year_tea",
+            "name": "六十年一度的百花茶",
+            "emoji": "🫖",
+            "category": "cuisine",
+            "desc": "玫瑰花瓣的香加上洛神花的酸，泡成一壺紅通通的花茶。菜單上寫著「售完請再等六十年」，其實隔天就補貨了。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_shiso_daifuku",
+            "name": "鹽漬紫蘇花大福",
+            "emoji": "🍥",
+            "category": "cuisine",
+            "desc": "白玉粉揉成的甜軟外皮上，壓著一小串鹽漬紫蘇花。跟四季映姬的說教一樣，要到最後才知道那點鹹味是為你好。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_flower_sushi": {
+            "evt_lotus_root": 1,
+            "evt_chrysanthemum": 1,
+            "mat_rice": 1,
+            "mat_seasoning": 1
+        },
+        "evt_sixty_year_tea": {
+            "evt_rose_petal": 1,
+            "evt_roselle": 1
+        },
+        "evt_shiso_daifuku": {
+            "evt_shiso_flower": 1,
+            "mat_shiratama": 1,
+            "mat_sugar": 1
+        }
+    },
+    "guests": {
+        "pond_toad": {
+            "name": "大蛤蟆之池的蛤蟆",
+            "emoji": "🐸",
+            "favorite": "evt_flower_sushi",
+            "hint": "呱。牠說池子裡的蓮花都開了，卻沒人告訴牠，底下那一節一節的東西配飯好不好吃……",
+            "lines": {
+                "high": "呱呱！滿池子都是蓮花，今天心情好！來一份{order}！",
+                "mid": "呱。{order}，端穩一點，別灑在我的荷葉上。",
+                "low": "{order}……（肚皮貼著地板）今天被賞花客踩到三次了……呱。"
+            },
+            "titles": {
+                "sr": {
+                    "name": "蛤蟆池的外燴攤",
+                    "desc": "招待了 {n} 次大蛤蟆之池的蛤蟆，神社的水缸裡多了好幾雙眼睛。"
+                },
+                "ur": {
+                    "name": "大蛤蟆認可的廚師",
+                    "desc": "端了 {n} 次百花散壽司給大蛤蟆之池的蛤蟆，現在一到晚上，神社外面就有整池的合唱可以聽。"
+                }
+            }
+        },
+        "village_flower_viewer": {
+            "name": "人里的賞花客",
+            "emoji": "👘",
+            "favorite": "evt_sixty_year_tea",
+            "hint": "他說走了一整天的花路，嘴巴乾得要命，想喝點又香又酸、顏色漂亮的……",
+            "lines": {
+                "high": "從人里一路看花看到這裡，值得！老闆，{order}！",
+                "mid": "{order}，麻煩給我看得到花的位子。",
+                "low": "{order}……花是很美，可是我好像迷路了，剛才有個拿鐮刀的說要送我一程……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "賞花客的歇腳處",
+                    "desc": "招待了 {n} 次人里的賞花客，神社門口多了一塊「賞花路線由此去」的木牌。"
+                },
+                "ur": {
+                    "name": "六十年後也要再來",
+                    "desc": "端了 {n} 次百花茶給人里的賞花客，他們約好下一次花季要帶孫子來喝。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th09"
+        }
+    },
+    "quests": [
+        {
+            "id": "flower_teahouse_help",
+            "name": "花見茶屋的臨時工",
+            "type": "explore_location",
+            "target": "saishi_road_teahouse",
+            "count": 10,
+            "desc": "花開得滿山滿谷，茶屋的人手卻沒有跟著變多。去再思之道幫忙 10 次吧，端茶之前記得先撈掉杯子裡的花瓣。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "flower_teahouse_menu",
+            "name": "把花季寫進菜單",
+            "type": "cook_each",
+            "target": [
+                "evt_flower_sushi",
+                "evt_sixty_year_tea",
+                "evt_shiso_daifuku"
+            ],
+            "count": 1,
+            "desc": "茶屋老闆挑了能吃的花，湊成一道飯、一壺茶、一份甜點。趁花還沒謝，每道都做一次看看。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_pond_toad",
+            "name": "池子裡跳出來的客人",
+            "type": "serve_guest",
+            "target": "pond_toad",
+            "count": 5,
+            "desc": "看蓮花的人把大蛤蟆之池圍得水洩不通，住在裡面的蛤蟆只好跳來神社避一避。招待牠 5 次，記得擦地板。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_flower_viewer",
+            "name": "賞花客的歇腳茶",
+            "type": "serve_guest",
+            "target": "village_flower_viewer",
+            "count": 5,
+            "desc": "從人里出發的賞花客，走到神社時腿都軟了。招待他們 5 次，免得有人一路看花看到河的對岸去。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "bloom_on_the_table",
+            "name": "讓餐桌也開滿花",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "外面的路都開滿了花，神社的餐桌也不能輸。端出 30 份活動料理，讓客人分不清自己是來賞花還是來吃花。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "flower_viewer_true_order",
+            "name": "嘴上說隨便的客人",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "嘴上說「隨便」的客人，心裡其實早就有答案。別讓閻魔大人來審問他們，直接端上最愛的料理 10 次吧。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "flower_season_prayer",
+            "name": "滿開時節的祈願",
+            "type": "gacha_pool",
+            "target": "th09",
+            "count": 50,
+            "desc": "六十年才輪到一次的花季，許的願望應該特別容易被聽見。向花映塚卡池祈願 50 次，看看是誰順著花香走過來。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "flower_season_diary",
+            "name": "花季觀察日誌",
+            "type": "daily",
+            "count": 5,
+            "desc": "異變期間到神社報到 5 天，記下花開到哪裡了。靈夢負責的那一頁，每天都只有一句「還在開」。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_flower_small",
+            "name": "花叢裡的騷動",
+            "type": "ura_kill",
+            "target": [
+                "reveling_flower_fairy",
+                "turning_sunflower",
+                "flower_bound_soul"
+            ],
+            "count": 15,
+            "desc": "起鬨的妖精、會轉頭的向日葵，還有寄宿在花裡的亡魂，全擠在裏世界的花叢裡。在 🎪 活動關卡擊退 15 隻，路才走得過去。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_poison_doll_protest",
+            "name": "鈴蘭田的抗議聲",
+            "type": "ura_kill",
+            "target": "nameless_hill_poison_doll",
+            "count": 3,
+            "desc": "無名之丘的毒人偶學梅蒂欣大喊要解放人偶，喊到一半還會忘詞。打倒它 3 次，請它先回鈴蘭田把台詞背熟。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_flower_yuuka",
+            "name": "別踩到花田裡的花",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "花季不是風見幽香弄出來的，她只是比誰都享受。偏偏有人在她面前踩到了花，要過去就得先打倒她 1 次。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_flower_keepsake",
+            "name": "花謝之後留下的東西",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "花總是會謝，撿到的東西卻可以留很久。從裏世界帶回 3 件活動寶物，緞帶也好、零錢也好，都算這一次花季的紀念。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_flower_way_back",
+            "name": "從花海裡走回來",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "一邊看花一邊走，很容易就走到河岸邊去了。成功撤離 3 次，讓小町少載幾個客人——她應該會很感謝你。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "百花中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "踩著滿地的花瓣走上博麗神社的石階，連鞋底都是香的。"
+        },
+        {
+            "id": "resolver",
+            "name": "花映異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "你一路看到花謝，也弄懂了這些花到底是為誰開的。"
+        },
+        {
+            "id": "sixty_year_witness",
+            "name": "看完六十年的花",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "從茶屋的長椅到太陽花田的盡頭，第六十年的花季，你一朵也沒有錯過。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "花香",
+            "emoji": "🌺",
+            "desc": "我方 DEF −20% (🧭 嚮導不受影響)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th09_env"
+            ],
+            "class_statuses": {
+                "guide": [
+                    "fest_th09_env_guide"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "reveling_flower_fairy",
+            "turning_sunflower",
+            "flower_bound_soul"
+        ],
+        "elite": "nameless_hill_poison_doll",
+        "boss": "flower_yuuka",
+        "statuses": {
+            "fest_th09_env": {
+                "name": "花香",
+                "emoji": "🌺",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "def_pct": -0.2
+                },
+                "desc": "被滿開的花香迷住，DEF −20% (🎪 活動環境)"
+            },
+            "fest_th09_env_guide": {
+                "name": "認得花路",
+                "emoji": "🗺️",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "def_pct": 0.2
+                },
+                "desc": "嚮導不受花香影響：抵銷 DEF −20% (🎪 活動環境)"
+            },
+            "fest_th09_blessing": {
+                "name": "帶刺的花束",
+                "emoji": "💐",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "on": {
+                    "on_hit": [
+                        {
+                            "do": "reflect_pct",
+                            "value": "value"
+                        }
+                    ]
+                },
+                "desc": "被打時把一部分傷害彈回去 (法具)"
+            },
+            "fest_th09_ofuda": {
+                "name": "鈴蘭毒粉",
+                "emoji": "☠️",
+                "good": false,
+                "duration": "rounds",
+                "default": 3,
+                "max_stacks": 1,
+                "group": "spell",
+                "flags": [
+                    "cleanse"
+                ],
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "dot_max_hp_pct",
+                            "value": 0.05,
+                            "min_hp": 1,
+                            "boss_mult": 0.4
+                        }
+                    ]
+                },
+                "desc": "回合結束扣 5% 最大 HP (BOSS 2%)"
+            }
+        },
+        "enemies": {
+            "reveling_flower_fairy": {
+                "name": "起鬨的花之妖精",
+                "emoji": "🌼",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "reveling_flower_fairy_1",
+                        "name": "抓一把花粉就撒",
+                        "do": "attack_one",
+                        "mult": 1,
+                        "status": "night_blind",
+                        "status_value": 0.2,
+                        "turns": 2,
+                        "cd": 3
+                    }
+                ],
+                "desc": "花一開就玩瘋了的妖精，一路吵吵鬧鬧地跟在你後面，非要你留下來陪她們賞花。15% 閃避普攻和單體招；「抓一把花粉就撒」打一位，打中 🦉 夜盲 2 回合 (普攻、單體招 20% 打空)。"
+            },
+            "turning_sunflower": {
+                "name": "會轉頭的大向日葵",
+                "emoji": "🌻",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "turning_sunflower_1",
+                        "name": "葵花籽掃射",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "平常跟著太陽轉頭，最近改成跟著你轉。花莖硬得像柱子，被它盯著看有點不好意思。「葵花籽掃射」打全體。"
+            },
+            "flower_bound_soul": {
+                "name": "寄宿花中的外界亡魂",
+                "emoji": "👻",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "flower_bound_soul_1",
+                        "name": "縮回花苞裡",
+                        "do": "heal_self",
+                        "value": 0.15,
+                        "when_hp_below": 0.7
+                    }
+                ],
+                "desc": "從外面的世界飄來、還沒人帶去渡河的亡魂，先借一朵花住著，住得還滿習慣的。「縮回花苞裡」HP 低於 70% 時回 15%。"
+            },
+            "nameless_hill_poison_doll": {
+                "name": "無名之丘的毒人偶",
+                "emoji": "🪆",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "nameless_hill_poison_doll_1",
+                        "name": "甜滋滋的毒針",
+                        "do": "attack_one",
+                        "mult": 1.4,
+                        "status": "debuff_def",
+                        "status_value": 0.2,
+                        "turns": 2
+                    },
+                    {
+                        "id": "nameless_hill_poison_doll_2",
+                        "name": "鈴蘭毒霧瀰漫",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    }
+                ],
+                "desc": "鈴蘭田裡另一具會走路的人偶，處處模仿梅蒂欣，連罵人類的口氣都學得一模一樣。「甜滋滋的毒針」打一位，打中 DEF −20% 2 回合；「鈴蘭毒霧瀰漫」打全體。"
+            },
+            "flower_yuuka": {
+                "name": "花映・風見幽香",
+                "emoji": "🌂",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "flower_yuuka_1",
+                        "name": "花符「幻想鄉的開花」",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "flower_yuuka_2",
+                        "name": "收起陽傘的一擊",
+                        "do": "attack_one",
+                        "mult": 1.6,
+                        "status": "debuff_def",
+                        "status_value": 0.2,
+                        "turns": 2
+                    },
+                    {
+                        "id": "flower_yuuka_3",
+                        "name": "四季鮮花的滋養",
+                        "do": "heal_self",
+                        "value": 0.1,
+                        "when_hp_below": 0.5,
+                        "cd": 8
+                    },
+                    {
+                        "id": "flower_yuuka_4",
+                        "name": "幻想「花鳥風月，嘯風弄月」",
+                        "do": "attack_all",
+                        "mult": 1.3,
+                        "phase2": true
+                    }
+                ],
+                "desc": "太陽花田的大妖怪，撐著陽傘優雅地賞花。笑容很溫柔，前提是你的鞋底沒有沾到花瓣。「花符「幻想鄉的開花」」打全體；「收起陽傘的一擊」打一位，打中 DEF −20% 2 回合；「四季鮮花的滋養」HP 低於 50% 時回 10%；「幻想「花鳥風月，嘯風弄月」」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_medicine_ribbon",
+                    "梅蒂欣的紅緞帶",
+                    "🎀",
+                    "梅蒂欣綁在頭上的紅緞帶，沾滿了無名之丘的鈴蘭香。聞起來甜甜的，但請不要聞太久，她說這是警告，不是禮物。"
+                ],
+                [
+                    "fest_komachi_overnight_coins",
+                    "小町的隔夜錢",
+                    "🪙",
+                    "小野塚小町丟出來當彈幕用的零錢。照江戶子的脾氣，錢是不留過夜的，所以看到這幾枚居然隔了夜，連她自己都嚇一跳。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_aya_bunkachou",
+                    "射命丸的文花帖",
+                    "📓",
+                    "射命丸文隨身帶著的採訪筆記，花季才過幾天就寫滿了大半本。一半是親眼看到的，一半是她覺得這樣寫比較好看的。"
+                ],
+                [
+                    "fest_eiki_headband",
+                    "映姬的紅白髮帶",
+                    "⚖️",
+                    "四季映姬戴冠冕時繫的紅白髮帶，據說紅色代表出生，白色代表死亡。拿在手上會不自覺地坐直，耳邊還會響起一段沒說完的教訓。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_sixtieth_flower_sea",
+                    "第六十年的花海",
+                    "🌷",
+                    "整片花海收進了一只小花盆，春夏秋冬的花擠在一起開。等寄宿的亡魂一個一個上了船，它們才會依照順序，慢慢地謝掉。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th09_blessing_relic": {
+                "name": "帶刺的花束",
+                "emoji": "💐",
+                "type": "blessing",
+                "passive": "fest_th09_blessing",
+                "values": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "class": "guard",
+                "class_bonus": {
+                    "add": 0.05
+                },
+                "desc": "幽香親手綁的花束，漂亮歸漂亮，隨便碰就會被刺。被打時反彈 20／25／30% 的傷害，🛡️ 守護者再 +5% (🎪 花映異變)"
+            },
+            "fest_th09_ofuda_relic": {
+                "name": "鈴蘭的毒粉",
+                "emoji": "☠️",
+                "type": "ofuda",
+                "uses": [
+                    1,
+                    2,
+                    3
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th09_ofuda",
+                    "target": "enemy_one",
+                    "turns": 3
+                },
+                "class": "sup",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "無名之丘的鈴蘭花粉，梅蒂欣說只是打個招呼。一隻敵人中毒 3 回合，每回合扣 5% 最大 HP (BOSS 2%) (🎪 花映異變)"
+            }
+        },
+        "events": {
+            "fest_flower_viewer_bento": {
+                "type": "good",
+                "name": "草蓆上的賞花便當",
+                "emoji": "🍱",
+                "effect": {
+                    "do": "heal_all",
+                    "pct": 0.3
+                },
+                "text": "迷路的賞花客看到你們一身是傷，立刻攤開草蓆，打開了整盒便當：「花開得這麼漂亮，打什麼架，先坐下來吃飯。」全隊回 30% HP。"
+            },
+            "fest_flower_maze": {
+                "type": "bad",
+                "name": "走不出去的花海",
+                "emoji": "💮",
+                "effect": {
+                    "do": "sanity",
+                    "floor_mult": -3
+                },
+                "text": "前面是花，後面也是花，剛剛那一叢好像已經看過三次了。花瓣底下有人在小聲說話，大家都假裝沒聽見。"
+            },
+            "fest_aya_subscription": {
+                "type": "special",
+                "name": "訂報送花季贈品",
+                "emoji": "📰",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "射命丸文笑得很有禮貌：「現在訂閱《文文。新聞》，採訪途中撿到的東西就送您一件。清正的射命丸，絕不強迫推銷！」(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

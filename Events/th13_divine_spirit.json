@@ -1,0 +1,724 @@
+{
+    "id": "th13_divine_spirit",
+    "name": "神靈異變",
+    "emoji": "🏛️",
+    "series": "TH13 東方神靈廟",
+    "description": "幻想鄉到處飄著小小的神靈，每一顆都在嘀咕自己的欲望，最多的一句是「肚子好餓」。神子在仙界的道場剛好有供餐，神靈和見習道士全擠了進來，盤子又被布都摔得差不多了，飯廳急著找人。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "senkai_dojo_dining_hall",
+        "name": "仙界道場的飯廳",
+        "emoji": "☯️",
+        "desc": "神子道場裡的飯廳，長桌從這頭望不到那頭。屠自古負責催大家趁熱吃，布都負責喊開動，用的是一千四百年前的說法，新來的人都聽不懂。",
+        "drops": [
+            "evt_yam",
+            "evt_goji",
+            "evt_millet",
+            "evt_jujube",
+            "evt_pine_nut"
+        ],
+        "good": {
+            "text": "霍青娥從牆上開了個洞探出頭，塞給你一把紅棗和松子，說修仙的人要多吃。洞合起來之前，你聽見隔壁有人在喊「我的紅棗呢」。",
+            "effect": {
+                "add": {
+                    "evt_jujube": 2,
+                    "evt_pine_nut": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "芳香守在飯廳門口問你是誰。你回答完，她點點頭，又問你是誰。問到第十遍，她已經順手把籃子裡的東西吃掉了一些。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "道場的接盤子高手",
+                "desc": "去仙界道場的飯廳幫忙了 {n} 次，布都一端菜，你就會自動站到盤子要掉下來的位置。"
+            },
+            "ur": {
+                "name": "仙界飯廳的總管",
+                "desc": "去仙界道場的飯廳幫忙了 {n} 次，開飯的鑼聲一響，連神子都要等你點了頭才動筷子。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "仙界道場的路你熟到閉著眼睛都能走，只有芳香每次都問你是不是第一次來。"
+    },
+    "recipe_title": {
+        "desc": "粥、茶和蘇你都做過了。青娥翻完你的食譜，說照這樣再練個一千年就能成仙。"
+    },
+    "bestiary_title": {
+        "desc": "神靈異變裡冒出來的對手你全打倒過了，睡了一千多年的和昨天才被挖出來的都算。"
+    },
+    "items": [
+        {
+            "id": "evt_yam",
+            "name": "山藥",
+            "emoji": "🥖",
+            "category": "material",
+            "desc": "又長又直的山藥，挖的時候要很有耐心。布都每次都會挖斷，斷了就說這是風水的安排。"
+        },
+        {
+            "id": "evt_goji",
+            "name": "枸杞",
+            "emoji": "🍒",
+            "category": "material",
+            "desc": "曬得紅通通的枸杞，青娥說吃了對眼睛很好。她自己倒是不吃，理由是會穿牆的人不太需要看路。"
+        },
+        {
+            "id": "evt_millet",
+            "name": "小米",
+            "emoji": "🟡",
+            "category": "material",
+            "desc": "金黃色的小米，道場倉庫裡存得最多的糧食。神子聽得見每個人的肚子在想什麼，所以每天煮的量都剛剛好。"
+        },
+        {
+            "id": "evt_jujube",
+            "name": "紅棗",
+            "emoji": "🟤",
+            "category": "material",
+            "desc": "皮皺皺、肉很甜的紅棗。據說真正的仙人一天吃三顆就夠了，見習道士一天吃三把，理由是修行還不到家。"
+        },
+        {
+            "id": "evt_pine_nut",
+            "name": "松子",
+            "emoji": "🌲",
+            "category": "material",
+            "desc": "剝起來很花時間的松子，適合拿來磨練心性。芳香的手指彎不了，乾脆連殼一起吞，她說味道都一樣。"
+        },
+        {
+            "id": "evt_immortal_congee",
+            "name": "仙人的山藥養生粥",
+            "emoji": "🍚",
+            "category": "cuisine",
+            "desc": "小米慢慢熬，再加進山藥和枸杞，濃得湯匙可以立在碗中間。喝了不保證成仙，但保證下午打坐不會睡著。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_longevity_jujube_tea",
+            "name": "不老長壽紅棗茶",
+            "emoji": "🫖",
+            "category": "cuisine",
+            "desc": "紅棗用湧泉水慢慢煮，起鍋前淋一匙花蜜。青娥說這是不老長壽的第一步，問她第二步是什麼，她只是笑。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_asuka_so",
+            "name": "飛鳥時代的蘇",
+            "emoji": "🧀",
+            "category": "cuisine",
+            "desc": "牛奶加糖熬到只剩一小塊，再撒上松子，是古代貴族的點心。布都吃了一口眼眶就紅了，說總算有一樣東西沒有變。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_immortal_congee": {
+            "evt_yam": 1,
+            "evt_goji": 1,
+            "evt_millet": 1
+        },
+        "evt_longevity_jujube_tea": {
+            "evt_jujube": 1,
+            "mat_spring_water": 1,
+            "mat_nectar": 1
+        },
+        "evt_asuka_so": {
+            "evt_pine_nut": 1,
+            "mat_milk": 1,
+            "mat_sugar": 1
+        }
+    },
+    "guests": {
+        "taoist_trainee": {
+            "name": "仙界道場的見習道士",
+            "emoji": "🥋",
+            "favorite": "evt_immortal_congee",
+            "hint": "他說今天蹲馬步蹲到腿都直不起來，想吃點清淡又補身體、用湯匙舀就好的東西……",
+            "lines": {
+                "high": "今天的符我一次就貼正了！{order}，拜託盛滿一點！",
+                "mid": "{order}。吃完還要趕回去打坐，再遲到的話，屠自古大人會打雷的。",
+                "low": "{order}……我問神子大人我有沒有天分，她把耳罩戴回去了……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "見習道士的加油站",
+                    "desc": "招待了 {n} 次仙界道場的見習道士，神社的柱子上開始出現貼歪的符。"
+                },
+                "ur": {
+                    "name": "道場公認的養生大廚",
+                    "desc": "端了 {n} 次養生粥給見習道士，到現在一個都沒有成仙，但每個人的氣色都好得不得了。"
+                }
+            }
+        },
+        "lost_little_spirit": {
+            "name": "迷路的小神靈",
+            "emoji": "🕯️",
+            "favorite": "evt_asuka_so",
+            "hint": "它繞著你轉了三圈，小小聲地念著：想吃奶香很濃、小小一塊的，想吃、想吃……",
+            "lines": {
+                "high": "（亮了一大圈）找到了！找到了！想要{order}！現在就想要！",
+                "mid": "（慢慢飄）想要被摸頭……想要睡午覺……先要{order}。",
+                "low": "（光快熄了）大家都往神靈廟飛，只有我走錯……{order}……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "神靈的中途之家",
+                    "desc": "招待了 {n} 次迷路的小神靈，現在晚上不點燈，神社也是亮的。"
+                },
+                "ur": {
+                    "name": "聽見小小願望的人",
+                    "desc": "端了 {n} 次蘇給迷路的小神靈，它心滿意足，決定以後就住在廚房的櫃子上。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th13"
+        }
+    },
+    "quests": [
+        {
+            "id": "dojo_dish_duty",
+            "name": "道場的第一堂課",
+            "type": "explore_location",
+            "target": "senkai_dojo_dining_hall",
+            "count": 10,
+            "desc": "想進仙界道場修行，得先從飯廳做起。去幫忙 10 次，把那張望不到盡頭的長桌擦完，才算正式入門。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "immortal_diet_menu",
+            "name": "成仙先從吃飯開始",
+            "type": "cook_each",
+            "target": [
+                "evt_immortal_congee",
+                "evt_longevity_jujube_tea",
+                "evt_asuka_so"
+            ],
+            "count": 1,
+            "desc": "青娥開的養生課程，前三堂都在吃。粥、茶、蘇各做一次，後面幾堂的內容建議先問清楚再報名。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "trainee_night_meal",
+            "name": "見習道士的宵夜",
+            "type": "serve_guest",
+            "target": "taoist_trainee",
+            "count": 5,
+            "desc": "見習道士半夜溜出仙界找東西吃。招待他們 5 次，屠自古要是問起來，就說他們都在神社打坐。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "little_spirit_wish",
+            "name": "小神靈的小願望",
+            "type": "serve_guest",
+            "target": "lost_little_spirit",
+            "count": 5,
+            "desc": "有一顆小神靈跟大家走散了，飄進神社就不肯走。招待它 5 次，聽聽它今天又想要什麼。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ten_orders_at_once",
+            "name": "十個人同時點菜",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "神子一次能聽十個人說話，飯廳就一次送來十張單子。端出 30 份活動料理，證明你的手跟她的耳朵一樣快。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "stomach_true_desire",
+            "name": "肚子說的才是真話",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "客人說自己一點都不餓，肚子卻在旁邊拆他的台。端上 10 次他們最愛的料理，連小神靈看了都會亮一下。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "spirit_queue_wish",
+            "name": "跟神靈一起排隊",
+            "type": "gacha_pool",
+            "target": "th13",
+            "count": 50,
+            "desc": "滿天的神靈都在許願，多你一個也不嫌吵。向神靈廟卡池祈願 50 次，喊大聲一點，響子會幫你再喊一遍。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "harmony_attendance",
+            "name": "以和為貴，準時為先",
+            "type": "daily",
+            "count": 5,
+            "desc": "神子說做人最要緊的是和氣，再來就是不要遲到。異變期間到神社報到 5 天，聖人會把你的名字記起來。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_restless_tombs",
+            "name": "吵醒古墳的下場",
+            "type": "ura_kill",
+            "target": [
+                "greedy_divine_spirit",
+                "painless_jiangshi",
+                "lightning_ghost"
+            ],
+            "count": 15,
+            "desc": "貪心的神靈、不怕痛的殭屍兵、放電的亡靈，裏世界擠得走不動。到 🎪 活動關卡送走 15 隻，好好講道理請牠們離開也行。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_noh_mask_panic",
+            "name": "六十六種表情",
+            "type": "ura_kill",
+            "target": "rampaging_noh_masks",
+            "count": 3,
+            "desc": "秦心的六十六張能面又哭又笑又發脾氣，她本人站在旁邊，一點表情也沒有。打倒它們 3 次，讓每一張臉都冷靜下來。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_miko_audience",
+            "name": "謁見聖德道士",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "豐聰耳神子剛從長眠裡醒來，一開口就說要聽聽你的欲望。打倒她 1 次，想清楚了再回答她。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_mausoleum_lost_found",
+            "name": "夢殿的失物招領",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "盤子、鑿子、葉子，夢殿大祀廟裡撿到的東西都沒有寫名字。從裏世界帶回 3 件，盤子請用兩隻手拿。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_back_for_dinner",
+            "name": "成仙不急，先回家",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "修仙要拋下紅塵，可是晚飯還在鍋子裡。成功撤離 3 次，不老長壽的事改天再說。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "神靈堆裡的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "一路撥開擋在面前的小神靈，總算走到了博麗神社的賽錢箱前面。"
+        },
+        {
+            "id": "resolver",
+            "name": "神靈異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "滿天的神靈吵著要這個要那個，你一顆一顆聽完，再一顆一顆送走了。"
+        },
+        {
+            "id": "heard_by_the_saint",
+            "name": "讓聖人摘下耳罩的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "從飯廳的長桌一直走到神子面前，她摘下耳罩，把你說的話從頭到尾聽完了。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "小神靈",
+            "emoji": "👼",
+            "desc": "我方普攻、單體招 10% 打空 (🧭 嚮導不受影響)、每回合結束每人幫血最少的隊友回 1% HP、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th13_env"
+            ],
+            "class_statuses": {
+                "guide": [
+                    "fest_th13_env_guide"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "greedy_divine_spirit",
+            "painless_jiangshi",
+            "lightning_ghost"
+        ],
+        "elite": "rampaging_noh_masks",
+        "boss": "spirit_miko",
+        "statuses": {
+            "fest_th13_env": {
+                "name": "小神靈",
+                "emoji": "👼",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "miss_pct": 0.1
+                },
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "heal_lowest_pct",
+                            "value": 0.01
+                        }
+                    ]
+                },
+                "desc": "被小神靈的欲望分心，普攻、單體招 10% 打空；回合結束幫血最少的隊友回 1% HP (🎪 活動環境)"
+            },
+            "fest_th13_env_guide": {
+                "name": "心無雜念",
+                "emoji": "🧘",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "miss_pct": -0.1
+                },
+                "desc": "嚮導不受小神靈影響：抵銷 10% 打空 (🎪 活動環境)"
+            },
+            "fest_th13_blessing": {
+                "name": "太子的笏",
+                "emoji": "📏",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "def_pct": "value"
+                },
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "heal_lowest_pct",
+                            "value": "value*0.1"
+                        }
+                    ]
+                },
+                "desc": "DEF 提升，每回合結束幫血最少的隊友回一點 HP (法具)"
+            },
+            "fest_th13_ofuda": {
+                "name": "回音",
+                "emoji": "📣",
+                "good": true,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "relic",
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "auto_attack",
+                            "mult": "value"
+                        }
+                    ]
+                },
+                "desc": "回合結束自動再打一隻敵人"
+            }
+        },
+        "enemies": {
+            "greedy_divine_spirit": {
+                "name": "塞滿欲望的神靈",
+                "emoji": "💠",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "greedy_divine_spirit_1",
+                        "name": "纏著你討東西",
+                        "do": "attack_one",
+                        "mult": 1,
+                        "status": "debuff_def",
+                        "status_value": 0.15,
+                        "turns": 2,
+                        "cd": 2
+                    }
+                ],
+                "desc": "想要錢、想要睡、想要點心，什麼都想要，脹得快要破掉的神靈。15% 閃避普攻和單體招；「纏著你討東西」打一位，打中 DEF −15% 2 回合。"
+            },
+            "painless_jiangshi": {
+                "name": "不怕痛的殭屍兵",
+                "emoji": "🧟",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "painless_jiangshi_1",
+                        "name": "全身僵硬",
+                        "do": "apply_self",
+                        "status": "buff_def",
+                        "status_value": 0.3,
+                        "turns": 2,
+                        "cd": 4
+                    },
+                    {
+                        "id": "painless_jiangshi_2",
+                        "name": "伸直雙臂亂轉",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "關節硬得轉不了彎的殭屍兵，挨了打也不喊痛，過一會兒連挨打的事都忘了。「全身僵硬」自己 DEF +30% 2 回合；「伸直雙臂亂轉」打全體。"
+            },
+            "lightning_ghost": {
+                "name": "放電的古墳亡靈",
+                "emoji": "⚡",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "lightning_ghost_1",
+                        "name": "起床氣落雷",
+                        "do": "attack_one",
+                        "mult": 0.7,
+                        "hits": 2
+                    }
+                ],
+                "desc": "在古墳裡睡得好好的，被外面的神靈吵醒，氣得全身劈啪作響。「起床氣落雷」連打 2 下。"
+            },
+            "rampaging_noh_masks": {
+                "name": "六十六張暴走的能面",
+                "emoji": "👺",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "rampaging_noh_masks_1",
+                        "name": "喜怒哀樂大合唱",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    },
+                    {
+                        "id": "rampaging_noh_masks_2",
+                        "name": "全員換上怒容",
+                        "do": "apply_self",
+                        "status": "buff_atk",
+                        "status_value": 0.2,
+                        "turns": 3,
+                        "cd": 5
+                    }
+                ],
+                "desc": "六十六種感情各演各的，看一眼就不知道該哭還是該笑。「喜怒哀樂大合唱」打全體；「全員換上怒容」自己 ATK +20% 3 回合。"
+            },
+            "spirit_miko": {
+                "name": "神靈・豐聰耳神子",
+                "emoji": "🎧",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "spirit_miko_1",
+                        "name": "光符「救世觀音的佛光」",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "spirit_miko_2",
+                        "name": "眼光「十七條的雷射」",
+                        "do": "attack_one",
+                        "mult": 1.7,
+                        "status": "debuff_def",
+                        "status_value": 0.2,
+                        "turns": 2
+                    },
+                    {
+                        "id": "spirit_miko_3",
+                        "name": "名譽「十二階之冠位」",
+                        "do": "apply_self",
+                        "status": "buff_def",
+                        "status_value": 0.25,
+                        "turns": 3,
+                        "cd": 6
+                    },
+                    {
+                        "id": "spirit_miko_4",
+                        "name": "星辰降落的神靈廟",
+                        "do": "attack_all",
+                        "mult": 1.85,
+                        "phase2": true
+                    }
+                ],
+                "desc": "從長眠裡復活的聖人，十個人同時喊打也聽得一清二楚，連誰喊得最心虛都知道。「光符「救世觀音的佛光」」打全體；「眼光「十七條的雷射」」打一位，打中 DEF −20% 2 回合；「名譽「十二階之冠位」」自己 DEF +25% 3 回合；「星辰降落的神靈廟」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_futo_spare_plate",
+                    "布都捨不得摔的盤子",
+                    "🍽️",
+                    "物部布都作法要摔盤子，這一個因為花紋太好看，每次都被她換到最後面。背面用很古老的字寫著「下次再摔」。"
+                ],
+                [
+                    "fest_yoshika_talisman",
+                    "芳香的靈符",
+                    "🏷️",
+                    "貼在宮古芳香額頭上的那種靈符，這一張是備用的。風一吹就會翻起來打到她的鼻子，她每次都很認真地對它喊「不許靠近」。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_seiga_wall_chisel",
+                    "青娥的穿牆之鑿",
+                    "🪛",
+                    "霍青娥當成髮簪插在頭上的鑿子，能在牆上開出一個人過得去的洞。洞過一會兒就會自己合起來，鑽到一半請不要停下來聊天。"
+                ],
+                [
+                    "fest_mamizou_leaf",
+                    "貒藏的變身葉子",
+                    "🍃",
+                    "二岩貒藏變身時頂在頭上的葉子，能讓東西換個樣子，內容倒是一點都沒變。她說尾巴藏不藏得住，要看各人的本事。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_sky_of_desires",
+                    "小小欲望的星空",
+                    "🌌",
+                    "滿天的神靈聚在一起，就成了這一片裝得進掌心的星空。湊近一點聽，每一顆星星都在小聲說著自己想要的東西。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th13_blessing_relic": {
+                "name": "太子的笏",
+                "emoji": "📏",
+                "type": "blessing",
+                "passive": "fest_th13_blessing",
+                "values": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "class": "sup",
+                "class_bonus": {
+                    "add": 0.05
+                },
+                "desc": "神子拿在手上的笏，舉起來就有太子的威嚴，隊友也跟著打起精神。DEF +15／20／25%，每回合結束幫血最少的隊友回 1.5／2／2.5% HP，💚 輔助再 +5% 和 0.5% (🎪 神靈異變)"
+            },
+            "fest_th13_ofuda_relic": {
+                "name": "山彥的回音",
+                "emoji": "📣",
+                "type": "ofuda",
+                "uses": [
+                    2,
+                    2,
+                    2
+                ],
+                "values": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th13_ofuda",
+                    "target": "allies",
+                    "value": "value"
+                },
+                "class": "atk",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "響子跟著大喊一聲，打出去的招式會再響一遍。全隊 2 回合內，每回合結束各自動打一隻敵人 (ATK × 0.3／0.4／0.5)，可用 2 次 (🎪 神靈異變)"
+            }
+        },
+        "events": {
+            "fest_tojiko_home_meal": {
+                "type": "good",
+                "name": "屠自古的大鍋飯",
+                "emoji": "🍲",
+                "effect": {
+                    "do": "heal_all",
+                    "pct": 0.3
+                },
+                "text": "蘇我屠自古一邊罵你們怎麼瘦成這樣，一邊把飯碗往每個人手裡塞。她嘴巴很兇，添飯的手卻一次也沒停過。全隊回 30% HP。"
+            },
+            "fest_futo_fengshui": {
+                "type": "bad",
+                "name": "布都的風水指導",
+                "emoji": "🧿",
+                "effect": {
+                    "do": "cooldown_all",
+                    "value": 1
+                },
+                "text": "布都說你們站的方位大凶，堅持要當場調整。大家抱著符卡往東三步、往西五步，等她滿意的時候，早就忘記剛才要放哪一張了。全隊符卡冷卻 +1。"
+            },
+            "fest_mamizou_stall": {
+                "type": "special",
+                "name": "貒藏的路邊攤",
+                "emoji": "🦝",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "二岩貒藏晃著酒瓶攔住你們：「老朽這件可是真貨，不是葉子變的。」你捏了又捏、聞了又聞，她的大尾巴在後面搖得很開心。(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

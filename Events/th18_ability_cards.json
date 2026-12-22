@@ -1,0 +1,789 @@
+{
+    "id": "th18_ability_cards",
+    "name": "卡牌異變",
+    "emoji": "🐲",
+    "series": "TH18 東方虹龍洞",
+    "description": "幻想鄉突然流行起能力卡，走到哪裡都有人湊過來問要不要買一張。月虹掛起的晚上，山頂的月虹市場跟著開張，客人從攤位一路排到半山腰，小吃攤的鍋鏟卻只有一把。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "moonbow_market_stall",
+        "name": "月虹市場的小吃攤",
+        "emoji": "🌈",
+        "desc": "妖怪之山山頂的夜市，月虹底下一整排都是賣卡的攤子，只有這一攤賣吃的。去幫忙顧一會兒吧，收攤時剩下的食材可以帶走。",
+        "drops": [
+            "evt_bell_pepper",
+            "evt_bacon",
+            "evt_noodle",
+            "evt_pineapple",
+            "evt_custard"
+        ],
+        "good": {
+            "text": "山城高嶺一聽你說想買卡，態度立刻變得畢恭畢敬，先送上一包彩椒和培根當「見面禮」，底下還壓著厚厚一本型錄。",
+            "effect": {
+                "add": {
+                    "evt_bell_pepper": 2,
+                    "evt_bacon": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "菅牧典湊到耳邊說山腳有攤子在大特價，你跑下去一看，連個人影都沒有。等你爬回山頂，籃子已經輕了一截。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "月虹市場的顧攤人",
+                "desc": "在月虹市場的小吃攤顧了 {n} 次攤，熟客開口都說「老樣子」，雖然你根本不記得是哪一樣。"
+            },
+            "ur": {
+                "name": "山頂夜市的老字號",
+                "desc": "在月虹市場的小吃攤幫忙了 {n} 次，千亦宣布這個攤位歸你，下一秒又補充：市場裡的東西本來就不屬於任何人。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "只在月虹底下開張的市場也難不倒你，高嶺已經把你登記成常客，新型錄一印好就先寄一本。"
+    },
+    "recipe_title": {
+        "desc": "月虹市場的三道招牌小吃你全都做過了。三花繞著鍋子走了一圈，說你只差一塊招牌就能開店。"
+    },
+    "bestiary_title": {
+        "desc": "從亂飛的能力卡到市場之神，卡牌異變裡的對手你全都打倒過了。百百世聽完只有一句：「真是痛快！」"
+    },
+    "items": [
+        {
+            "id": "evt_bell_pepper",
+            "name": "彩椒",
+            "emoji": "🫑",
+            "category": "material",
+            "desc": "紅的、黃的、綠的，切成條排在一起就像一小段彩虹。千亦規定顏色沒湊齊不准下鍋，這可是市場的門面。"
+        },
+        {
+            "id": "evt_bacon",
+            "name": "培根",
+            "emoji": "🥓",
+            "category": "material",
+            "desc": "山童在林子裡慢慢燻出來的培根，高嶺介紹它的時間比煎熟它還久。切厚一點，鐵板上的滋滋聲最會招客。"
+        },
+        {
+            "id": "evt_noodle",
+            "name": "油麵",
+            "emoji": "🍜",
+            "category": "material",
+            "desc": "夜市炒麵的主角，先拌過油才不會黏成一團。攤子後面的麵箱疊得比三花還高，到收攤時總是一箱都不剩。"
+        },
+        {
+            "id": "evt_pineapple",
+            "name": "鳳梨",
+            "emoji": "🍍",
+            "category": "material",
+            "desc": "黃澄澄的鳳梨，外皮一格一格的，像把整疊卡牌攤開來排。三花聽到它又叫「旺來」，馬上在攤位前擺了一顆招財，誰都不准切。"
+        },
+        {
+            "id": "evt_custard",
+            "name": "卡士達醬",
+            "emoji": "🟨",
+            "category": "material",
+            "desc": "煮到濃稠發亮的卡士達醬，跟小判一樣金黃。典在每個路過的人耳邊說「舔一口不會被發現」，所以鍋子要看緊一點。"
+        },
+        {
+            "id": "evt_rainbow_yakisoba",
+            "name": "虹色彩椒炒麵",
+            "emoji": "🍝",
+            "category": "cuisine",
+            "desc": "培根先逼出油，再下彩椒和油麵大火快炒，淋一圈味噌醬油起鍋。盛到盤子裡五顏六色，像從月虹上剪了一段下來。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_seven_color_juice",
+            "name": "七色鳳梨冰茶",
+            "emoji": "🍹",
+            "category": "cuisine",
+            "desc": "鳳梨汁沖進放涼的茶裡，冰塊加到滿出來。舉高對著月虹看，真的數得出七種顏色；喝完再看，就只剩一個空杯子。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_lucky_coin_cake",
+            "name": "招財貓的金幣燒",
+            "emoji": "🪙",
+            "category": "cuisine",
+            "desc": "奶油麵糊烤成小判的形狀，裡面灌滿熱呼呼的卡士達醬。三花拿自己的千萬兩小判來比了比，承認還是這一枚比較香。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_rainbow_yakisoba": {
+            "evt_bell_pepper": 1,
+            "evt_bacon": 1,
+            "evt_noodle": 1,
+            "mat_seasoning": 1
+        },
+        "evt_seven_color_juice": {
+            "evt_pineapple": 1,
+            "mat_tea_leaf": 1,
+            "mat_ice": 1
+        },
+        "evt_lucky_coin_cake": {
+            "evt_custard": 1,
+            "mat_flour": 1,
+            "mat_butter": 1
+        }
+    },
+    "guests": {
+        "card_collector": {
+            "name": "逛市場的卡牌收藏家",
+            "emoji": "🎴",
+            "favorite": "evt_lucky_coin_cake",
+            "hint": "他說一隻手要留著翻卡冊，只想要一口一個的甜點，最好還能帶點財運，好買下一張卡……",
+            "lines": {
+                "high": "（抱著卡冊傻笑）整套就差這一張，今天終於換到了！來份{order}慶祝！",
+                "mid": "{order}。麻煩放遠一點，沾到卡片我會哭。",
+                "low": "{order}……（盯著手上又一張重複的卡）我真的、真的不會再買了……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "收藏家的換卡據點",
+                    "desc": "招待了 {n} 次卡牌收藏家，神社的長椅成了換卡桌，連石階上都有人蹲著攤開卡冊。"
+                },
+                "ur": {
+                    "name": "卡冊第一頁的貴賓",
+                    "desc": "端了 {n} 次金幣燒給卡牌收藏家，他親手畫了一張你的卡夾在第一頁，誰出價都不賣。"
+                }
+            }
+        },
+        "rainbow_cave_miner": {
+            "name": "虹龍洞的礦工",
+            "emoji": "👷",
+            "favorite": "evt_seven_color_juice",
+            "hint": "他說洞裡又悶又熱，喉嚨裡全是石粉，想灌一杯酸酸甜甜、冰到牙齒發痠的……",
+            "lines": {
+                "high": "（拍掉滿身的灰）今天挖到會發光的大傢伙了！{order}，給我最大份的！",
+                "mid": "{order}。先讓我喘口氣，外面的空氣真好……",
+                "low": "龍珠沒挖到，還差點被大蜈蚣當成點心……{order}，謝謝……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "礦工的換氣站",
+                    "desc": "招待了 {n} 次虹龍洞的礦工，他們說神社最棒的招待是空氣，第二名才是飲料。"
+                },
+                "ur": {
+                    "name": "虹龍洞外的救命泉",
+                    "desc": "端了 {n} 次鳳梨冰茶給虹龍洞的礦工，現在只要在洞口搖一搖冰塊，再深的礦道都會有人爬出來。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th18"
+        }
+    },
+    "quests": [
+        {
+            "id": "moonbow_stall_shift",
+            "name": "月虹底下顧攤子",
+            "type": "explore_location",
+            "target": "moonbow_market_stall",
+            "count": 10,
+            "desc": "客人買完卡才想起肚子餓，小吃攤卻只有一個人在顧。去幫忙顧攤 10 次，順便看看大家在搶哪一張卡。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "market_three_signboards",
+            "name": "小吃攤的三塊招牌",
+            "type": "cook_each",
+            "target": [
+                "evt_rainbow_yakisoba",
+                "evt_seven_color_juice",
+                "evt_lucky_coin_cake"
+            ],
+            "count": 1,
+            "desc": "攤子前掛著三塊招牌，鹹的、冰的、甜的，每塊都寫著「本日限定」。三道各做一次，才算真的會顧攤。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_card_collector",
+            "name": "收藏家的中場休息",
+            "type": "serve_guest",
+            "target": "card_collector",
+            "count": 5,
+            "desc": "逛了一整晚市場的收藏家，口袋空了，肚子也空了。招待他 5 次吧，上菜前記得先把桌子擦乾淨。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_cave_miner",
+            "name": "上來喘口氣吧",
+            "type": "serve_guest",
+            "target": "rainbow_cave_miner",
+            "count": 5,
+            "desc": "魅須丸在礦道口勸了半天，總算有礦工肯上來休息。招待他 5 次，讓他多吸幾口外面的空氣再回去。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "moonbow_night_rush",
+            "name": "月虹夜市大排長龍",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "月虹天亮前就會散，客人都想趕在那之前吃到。端出 30 份活動料理，把這條看不見尾巴的隊伍消化掉。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "takane_sales_pitch",
+            "name": "高嶺的推銷心法",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "高嶺說，好的商人在客人開口之前就知道他要什麼。照她的心法試試看，端上 10 次客人最愛的那一道。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ability_card_prayer",
+            "name": "再抽一張就收手",
+            "type": "gacha_pool",
+            "target": "th18",
+            "count": 50,
+            "desc": "能力卡在路邊就買得到，虹龍洞那幾位可不行。向虹龍洞卡池祈願 50 次，每一次都可以當成最後一次。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "powerless_stamp_card",
+            "name": "沒有能力的集點卡",
+            "type": "daily",
+            "count": 5,
+            "desc": "異變期間到神社報到 5 天，蓋滿一張集點卡。這張卡什麼能力也沒有，可是蓋滿的時候特別開心。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_card_small",
+            "name": "比市場還亂的礦道",
+            "type": "ura_kill",
+            "target": [
+                "flying_ability_card",
+                "dragon_gem_beetle",
+                "aura_sipping_kudagitsune"
+            ],
+            "count": 15,
+            "desc": "亂飛的能力卡、吞了龍珠的甲蟲、吸靈氣的管狐，全擠在裏世界的礦道裡。到 🎪 活動關卡擺平 15 隻，勸走的也算。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_centipede_brood",
+            "name": "數不完的蜈蚣腳",
+            "type": "ura_kill",
+            "target": "centipede_brood",
+            "count": 3,
+            "desc": "大蜈蚣的子孫們把礦道塞得滿滿的，腳數到一半就會忘記從哪裡開始。打倒牠們 3 次，把路清出來。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_market_goddess",
+            "name": "請市場之神收攤",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "卡牌流通得越廣，千亦的力量就越強，強到連天狗們都坐不住了。到月虹底下打倒她 1 次，請她今晚先收攤。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_market_treasure_hunt",
+            "name": "裏世界挖寶去",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "小判、煙管、金鎬……有些好東西連月虹市場都買不到。從裏世界帶回 3 件活動寶物，高嶺已經在問你肯不肯割愛了。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_out_of_mine",
+            "name": "趁還有空氣快上來",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "礦洞深處缺氧，待久了連手上拿的是哪張卡都看不清楚。成功撤離 3 次，記得趁腦袋還清醒的時候往回走。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "卡牌狂熱中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "大家忙著排隊買能力卡的時候，你空著兩隻手走上了博麗神社的石階。"
+        },
+        {
+            "id": "resolver",
+            "name": "卡牌異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "從路邊的一張卡追到山頂的月虹底下，你看清了這筆大生意的來龍去脈。"
+        },
+        {
+            "id": "moonbow_last_guest",
+            "name": "陪月虹打烊的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "顧過攤、下過礦洞，還跟市場之神打了一場。月虹淡去的時候，你是最後一個離開市場的人。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "缺氧的礦洞",
+            "emoji": "⛏️",
+            "desc": "我方每回合結束 −3% HP (最低留 1)；每人拿到一張職業能力卡：⚔️ ATK +10%、🛡️ 受傷 −10%、💚 每回合幫血最少的隊友回 3%、🔍 閃避 +10%、🧭 每回合多回 1 B 點、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th18_env"
+            ],
+            "class_statuses": {
+                "atk": [
+                    "fest_th18_env_atk"
+                ],
+                "guard": [
+                    "fest_th18_env_guard"
+                ],
+                "sup": [
+                    "fest_th18_env_sup"
+                ],
+                "scout": [
+                    "fest_th18_env_scout"
+                ],
+                "guide": [
+                    "fest_th18_env_guide"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "flying_ability_card",
+            "dragon_gem_beetle",
+            "aura_sipping_kudagitsune"
+        ],
+        "elite": "centipede_brood",
+        "boss": "market_chimata",
+        "statuses": {
+            "fest_th18_env": {
+                "name": "缺氧的礦洞",
+                "emoji": "⛏️",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "dot_max_hp_pct",
+                            "value": 0.03,
+                            "min_hp": 1
+                        }
+                    ]
+                },
+                "desc": "洞裡空氣稀薄，回合結束扣 3% 最大 HP (最低留 1) (🎪 活動環境)"
+            },
+            "fest_th18_env_atk": {
+                "name": "攻擊能力卡",
+                "emoji": "🃏",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "atk_pct": 0.1
+                },
+                "desc": "能力卡：ATK +10% (🎪 活動環境)"
+            },
+            "fest_th18_env_guard": {
+                "name": "守護能力卡",
+                "emoji": "🃏",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dmg_taken_pct": -0.1
+                },
+                "desc": "能力卡：受到的傷害 −10% (🎪 活動環境)"
+            },
+            "fest_th18_env_sup": {
+                "name": "治療能力卡",
+                "emoji": "🃏",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "heal_lowest_pct",
+                            "value": 0.03
+                        }
+                    ]
+                },
+                "desc": "能力卡：每回合幫血最少的隊友回 3% 最大 HP (🎪 活動環境)"
+            },
+            "fest_th18_env_scout": {
+                "name": "迴避能力卡",
+                "emoji": "🃏",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dodge_pct": 0.1
+                },
+                "desc": "能力卡：閃避 +10% (🎪 活動環境)"
+            },
+            "fest_th18_env_guide": {
+                "name": "靈力能力卡",
+                "emoji": "🃏",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "b_point",
+                            "value": 1
+                        }
+                    ]
+                },
+                "desc": "能力卡：每回合多回 1 B 點 (🎪 活動環境)"
+            },
+            "fest_th18_blessing": {
+                "name": "伊奘諾物質的勾玉",
+                "emoji": "🧿",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "dmg_taken_pct": "-value"
+                },
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "b_point",
+                            "value": 1
+                        }
+                    ]
+                },
+                "desc": "每回合多回 1 B 點，受到的傷害降低 (法具)"
+            },
+            "fest_th18_ofuda": {
+                "name": "能力全開",
+                "emoji": "🃏",
+                "good": true,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "atk_pct": "value"
+                },
+                "desc": "ATK 提升"
+            }
+        },
+        "enemies": {
+            "flying_ability_card": {
+                "name": "滿天亂飛的能力卡",
+                "emoji": "🃏",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "flying_ability_card_1",
+                        "name": "沒收你的力氣",
+                        "do": "attack_one",
+                        "mult": 1,
+                        "status": "debuff_atk",
+                        "status_value": 0.15,
+                        "turns": 2,
+                        "cd": 2
+                    }
+                ],
+                "desc": "還沒付錢就自己飛走的能力卡，追了半天才抓到一張，上面還寫著「非賣品」。15% 閃避普攻和單體招；「沒收你的力氣」打一位，打中 ATK −15% 2 回合。"
+            },
+            "dragon_gem_beetle": {
+                "name": "吞了龍珠的甲蟲",
+                "emoji": "🪲",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "dragon_gem_beetle_1",
+                        "name": "龍珠硬殼",
+                        "do": "apply_self",
+                        "status": "buff_def",
+                        "status_value": 0.3,
+                        "turns": 2,
+                        "cd": 4
+                    },
+                    {
+                        "id": "dragon_gem_beetle_2",
+                        "name": "礦道滾球",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "把龍珠當糖果吞下去的甲蟲，全身亮得像寶石，常常有礦工撿起來才發現牠有腳。「龍珠硬殼」自己 DEF +30% 2 回合；「礦道滾球」打全體。"
+            },
+            "aura_sipping_kudagitsune": {
+                "name": "吸靈氣的管狐",
+                "emoji": "🦊",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "aura_sipping_kudagitsune_1",
+                        "name": "再吸一小口",
+                        "do": "heal_self",
+                        "value": 0.15,
+                        "when_hp_below": 0.7
+                    }
+                ],
+                "desc": "從竹管裡溜出來的管狐，先說一串好聽話，再問你身上的靈氣能不能分牠一點。「再吸一小口」HP 低於 70% 時回 15%。"
+            },
+            "centipede_brood": {
+                "name": "大蜈蚣的子孫們",
+                "emoji": "🐛",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "centipede_brood_1",
+                        "name": "百足大行進",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    },
+                    {
+                        "id": "centipede_brood_2",
+                        "name": "龍珠開胃菜",
+                        "do": "apply_self",
+                        "status": "buff_atk",
+                        "status_value": 0.2,
+                        "turns": 3,
+                        "cd": 5
+                    }
+                ],
+                "desc": "大蜈蚣一家的小輩們，聞到龍珠的味道就全體出動，每一隻都說自己最會打。「百足大行進」打全體；「龍珠開胃菜」自己 ATK +20% 3 回合。"
+            },
+            "market_chimata": {
+                "name": "卡牌・天弓千亦",
+                "emoji": "🏷️",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "market_chimata_1",
+                        "name": "彈幕收集狂的妄執",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "market_chimata_2",
+                        "name": "向無主的貢品",
+                        "do": "apply_party",
+                        "status": "debuff_atk",
+                        "status_value": 0.15,
+                        "turns": 2,
+                        "cd": 6
+                    },
+                    {
+                        "id": "market_chimata_3",
+                        "name": "虹人環",
+                        "do": "attack_one",
+                        "mult": 1.6
+                    },
+                    {
+                        "id": "market_chimata_4",
+                        "name": "彈幕領土",
+                        "do": "attack_all",
+                        "mult": 1.45,
+                        "phase2": true
+                    }
+                ],
+                "desc": "靠卡牌流通找回力量的市場之神，自信滿滿地說任何人都逃不出神的掌控。「彈幕收集狂的妄執」打全體；「向無主的貢品」全隊 ATK −15% 2 回合；「虹人環」打一位；「彈幕領土」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_mike_koban",
+                    "三花的千萬兩小判",
+                    "💰",
+                    "豪德寺三花抱在手上的大金幣，上面寫著「千萬兩」，實際上買不到那麼多東西。擺在店裡會招來財運，只是客人會跟著變少。"
+                ],
+                [
+                    "fest_megumu_tripod",
+                    "飯綱丸的三腳架",
+                    "📷",
+                    "大天狗飯綱丸龍扛在肩上的相機三腳架，看起來很專業。後來才知道是用來打人的，難怪腳架上有好幾處可疑的凹痕。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_sannyo_dragon_pipe",
+                    "山如的龍形煙管",
+                    "💨",
+                    "駒草山如拿在手上的煙管，做成一條龍的樣子。在她的賭場裡，飄出來的煙能讓輸紅眼的客人冷靜下來，也能讓打瞌睡的人精神百倍。"
+                ],
+                [
+                    "fest_momoyo_golden_pick",
+                    "百百世的金鎬",
+                    "⛏️",
+                    "姬蟲百百世在虹龍洞挖龍珠用的金鎬，一敲下去整座山都聽得見。用它挖礦很痛快，拿來打架更痛快，所以她常常忘記自己是來挖礦的。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_summit_moonbow",
+                    "山頂的月虹",
+                    "🌈",
+                    "市場開張那一晚，架在月亮上的彩虹。收進手心以後，七種顏色一個也沒少。千亦說它從來沒有主人，所以誰先撿到，今晚就算是誰的。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th18_blessing_relic": {
+                "name": "伊奘諾物質的勾玉",
+                "emoji": "🧿",
+                "type": "blessing",
+                "passive": "fest_th18_blessing",
+                "values": [
+                    0.04,
+                    0.07,
+                    0.1
+                ],
+                "class": "guide",
+                "class_bonus": {
+                    "add": 0.03
+                },
+                "desc": "魅須丸用伊奘諾物質磨成的勾玉，靈力會慢慢流進來。戰鬥中每回合多回 1 B 點，受到的傷害 −4／7／10%，🧭 嚮導再 −3% (🎪 卡牌異變)"
+            },
+            "fest_th18_ofuda_relic": {
+                "name": "蟲蝕的能力卡",
+                "emoji": "🃏",
+                "type": "ofuda",
+                "uses": [
+                    2,
+                    2,
+                    2
+                ],
+                "values": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th18_ofuda",
+                    "target": "allies",
+                    "value": "value"
+                },
+                "class": "scout",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "從市場收來的能力卡，邊角被蟲咬過，用起來反而特別猛。全隊 ATK +15／20／25% 2 回合，可用 2 次 (🎪 卡牌異變)"
+            }
+        },
+        "events": {
+            "fest_misumaru_care": {
+                "type": "good",
+                "name": "愛操心的勾玉匠人",
+                "emoji": "📿",
+                "effect": {
+                    "do": "b_point",
+                    "value": 10
+                },
+                "text": "玉造魅須丸擋在礦道中間：「裡面缺氧，快點回去！」勸了半天沒人聽，她嘆了口氣，往每個人手裡塞了一顆勾玉，暖暖的靈力慢慢流了進來。B 點 +10。"
+            },
+            "fest_tsukasa_whisper": {
+                "type": "bad",
+                "name": "耳邊的悄悄話",
+                "emoji": "👂",
+                "effect": {
+                    "do": "sanity",
+                    "floor_mult": -3
+                },
+                "text": "菅牧典貼到耳邊輕聲說：「走在最後面的那位，剛剛好像藏了一張卡喔。」明知道她最愛挑撥，大家還是忍不住一直回頭看，越走越不安。"
+            },
+            "fest_mike_no_freebies": {
+                "type": "special",
+                "name": "招財貓說不能白拿",
+                "emoji": "🐱",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "豪德寺三花舉起右手招了招：「這個很搶手喔！打贏我也不能白拿，想要就用買的，做生意就是這樣！」(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

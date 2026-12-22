@@ -33,6 +33,7 @@
 | `docs/dev/components-v2.md` | 寫或改 Discord 畫面時：Components V2 的寫法與限制 |
 | `docs/dev/database.md` | 動資料表、資料庫函式、道具、角色檔格式時 |
 | `docs/dev/testing.md` | 跑測試、補測試、用 botcli 模擬或做實機驗證時 |
+| `docs/dev/events-th09-th19.md` | 花映塚～獸王園 11 個活動的總表：共同規格、地點 / 素材 / 料理 / 客人、環境 / 敵人 / 法具 / 寶物、模擬結果 |
 | `docs/dev/new-characters.md` | 新增一代角色 (TH07 之後) 時：流程、要改的檔案、稱號 / 階級慣例、查過的角色資料 |
 | `docs/dev/characters/th075.md`、`th08.md`、`th09.md`、`th10.md` | TH07.5～TH10 的角色資料 (萌娘百科查好的：名字、登場、種族、能力、各作稱號、主題曲、符卡、外觀、關係)；已經建檔 (1.01.000～1.03.000，未公開) |
 | `docs/dev/characters/th105.md`、`th11.md`～`th20.md` | TH10.5～TH20 的角色資料 (83 位，同上格式)；TH10.5～TH19 最下面有「🎴 設計」(2026-12-10 統整定，2026-12-16 已建檔、卡池還沒開放)，TH20 只有資料 |

@@ -7,6 +7,7 @@
 """
 import json
 import os
+import pickle
 
 from Database import shrine_data as base
 from Utils.config import SHOW_UNRELEASED
@@ -26,11 +27,29 @@ def is_unreleased(ev: dict) -> bool:
     return bool(src) and src in ALL_GACHA_POOLS and src not in GACHA_POOLS
 
 
+_cache_key, _cache_data = None, b""   # 上次讀的活動檔 (檔名 + 修改時間 + 大小) ➔ 結果 (pickle)
+
+
 def load_events() -> dict:
-    """{活動 ID: 活動資料}；壞掉的檔案印警告後略過；🙈 未公開的活動 (is_unreleased) 不讀"""
-    events = {}
+    """{活動 ID: 活動資料}；壞掉的檔案印警告後略過；🙈 未公開的活動 (is_unreleased) 不讀
+    檔案沒變就不重新解析 (2026-12-22：每次讀活動規則都會呼叫，14 個活動檔一次約 20 ms)；每次都是全新的物件，改了不會影響別人"""
+    global _cache_key, _cache_data
     if not os.path.isdir(EVENTS_DIR):
-        return events
+        return {}
+    with os.scandir(EVENTS_DIR) as it:
+        key = (EVENTS_DIR, SHOW_UNRELEASED, tuple(GACHA_POOLS),
+               tuple(sorted((e.name, e.stat().st_mtime_ns, e.stat().st_size) for e in it if e.name.endswith(".json"))))
+    if key != _cache_key:
+        events, ok = _read_events()
+        if not ok:   # 有檔案讀不到 (可能只是暫時被佔用)：這次的結果不記，下次重讀
+            return events
+        _cache_key, _cache_data = key, pickle.dumps(events)
+    return pickle.loads(_cache_data)
+
+
+def _read_events() -> tuple[dict, bool]:
+    """({活動 ID: 活動資料}, 是不是每個檔案都讀得到)"""
+    events, ok = {}, True
     for filename in sorted(os.listdir(EVENTS_DIR)):
         if not filename.endswith(".json"):
             continue
@@ -41,7 +60,8 @@ def load_events() -> dict:
                 events[data["id"]] = data
         except (OSError, ValueError, KeyError) as e:
             print(f"⚠️ [Events] 讀取 {filename} 失敗：{e}")
-    return events
+            ok = False
+    return events, ok
 
 
 def pool_open_events(pool_key: str, events: dict | None = None) -> list[str]:

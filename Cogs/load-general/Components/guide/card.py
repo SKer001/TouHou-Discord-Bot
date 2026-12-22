@@ -66,17 +66,16 @@ def _pull(ctx: dict | None = None) -> str:
     others = [r for r in rar if r != ur]
     top = others[-1]   # 最高階 (LR)：固定機率，不影響保底
 
-    pool_lines, no_pity, stats = [], [], None
+    pool_lines, event_lines, no_pity, stats = [], [], [], None
     for key, p in g.GACHA_POOLS.items():
         chars = g.pool_characters(key)
         st = g.ur_cycle_stats(key)
         stats = stats or (st if st["avg"] else None)
         avg = f" · 平均約 **{st['avg']:.0f}** 抽一張 {ur}" if st["avg"] else ""
         if p.get("event_only"):
-            note = g.open_note(key).replace("🎪 ", "")
+            note = g.open_note(key).replace("🎪 ", "").removesuffix("開放")   # 「紅霧異變期間」
             now = "　🟢 **現在開放中**" if key in open_keys else ""
-            pool_lines.append(f"- **{p['name']}**：{p['desc']}，共 **{len(chars)}** 位角色{avg}；"
-                              f"🎪 平常不能抽，只有**{note}**從「🎪 活動限定卡池」抽得到{now}")
+            event_lines.append(f"- **{p['name']}**：{p['desc']}，**{len(chars)}** 位・{note}{now}")   # 十幾個卡池，一個一行就好 (4,000 字上限)
         else:
             pool_lines.append(f"- **{p['name']}**：{p['desc']}，共 **{len(chars)}** 位角色{avg}")
         if not st["avg"]:
@@ -89,6 +88,8 @@ def _pull(ctx: dict | None = None) -> str:
         "",
         "### 🎰 卡池",
         *pool_lines,
+        *(["", "🎪 **活動卡池**：平常不能抽，自己的活動期間從「🎪 活動限定卡池」抽得到"
+           + (f" (平均約 **{stats['avg']:.0f}** 抽一張 {ur})" if stats else ""), *event_lines, ""] if event_lines else []),
         "- **🎪 活動限定卡池**：只在活動期間開放，抽哪個卡池由那個活動決定 (可能是上面標 🎪 的卡池，"
         "也可能是活動自己的限定卡池)，結果畫面的卡池名稱會標「・〇〇限定」；沒有的時候選它會提示「🎪 目前沒有進行中的活動卡池。」",
         "-# 好幾個活動同時進行時，每個活動各開一個卡池：選「🎪 活動限定卡池」會先跳選單問要抽哪一個，保底和活動任務都各算各的",

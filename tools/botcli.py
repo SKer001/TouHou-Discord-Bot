@@ -336,7 +336,8 @@ def render_view(view, refs: dict) -> list[str]:
     for child in view.children:
         walk(child, "")
     count = sum(1 for _ in view.walk_children())
-    lines.append(f"-- 元件數 {count}/40" + ("　⚠️ 超過上限！" if count > 40 else ""))
+    chars = sum(len(i.content) for i in view.walk_children() if isinstance(i, ui.TextDisplay))   # Discord 一則訊息的文字加起來最多 4,000 字
+    lines.append(f"-- 元件數 {count}/40" + ("　⚠️ 超過上限！" if count > 40 else "") + (f"　⚠️ 文字 {chars}/4000 超過上限！" if chars > 4000 else ""))
     return lines
 
 

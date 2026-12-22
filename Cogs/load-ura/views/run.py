@@ -406,7 +406,7 @@ class RunView(ui.LayoutView):
 
     async def on_status_table(self, interaction):
         view = ui.LayoutView(timeout=None)
-        view.add_item(UC.build_status_table())
+        view.add_item(UC.build_status_table(UC.run_fests(self.state)))
         await interaction.response.send_message(view=view, ephemeral=True)
 
     async def on_actor(self, interaction):

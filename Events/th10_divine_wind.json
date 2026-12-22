@@ -1,0 +1,707 @@
+{
+    "id": "th10_divine_wind",
+    "name": "風神異變",
+    "emoji": "🍁",
+    "series": "TH10 東方風神錄",
+    "description": "妖怪之山的山頂多了一座新神社，巫女颳起神風，說要把全幻想鄉的信仰都收過來。偏偏秋天到了，各路供品一批批往山上送，守矢神社的御供所塞到門都關不上，正在到處找幫手。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "moriya_offering_hall",
+        "name": "守矢神社的御供所",
+        "emoji": "⛩️",
+        "desc": "守矢神社後面專門整理供品的地方，早苗一個人貼標籤貼到手痠。願意留下來幫忙搬東西的話，兩位神明不會介意你帶一點走。",
+        "drops": [
+            "evt_venison",
+            "evt_leek",
+            "evt_grape",
+            "evt_apple",
+            "evt_persimmon"
+        ],
+        "good": {
+            "text": "秋穰子抱著一大籃葡萄和柿子來拜訪，順便替自己拉信徒：「豐收之神也很值得信仰喔！」她一走近就飄來烤番薯的香味。",
+            "effect": {
+                "add": {
+                    "evt_grape": 2,
+                    "evt_persimmon": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "神奈子和諏訪子又為了一點小事吵起來，御供所裡一下颳風，一下冒泥巴。等兩位神明吵完，你的籃子已經輕了不少。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "御供所的供品管理員",
+                "desc": "去守矢神社的御供所幫忙了 {n} 次，諏訪子替你做了一張名牌，上面寫著「工讀生」，旁邊還畫了一隻青蛙。"
+            },
+            "ur": {
+                "name": "每天準時出現的奇蹟",
+                "desc": "去守矢神社的御供所幫忙了 {n} 次，你每次都在最忙的時候出現，早苗認定這是她引發的奇蹟。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "雛勸過你、荷取攔過你、椛從千里之外盯過你，你還是每次都走到了山頂。現在她們看到你，只會說一聲路上小心。"
+    },
+    "recipe_title": {
+        "desc": "火鍋、果汁、蒸糕都供到了神前。兩位神明為了誰先動筷子又吵了一架，最後的結論是請你再多做一份。"
+    },
+    "bestiary_title": {
+        "desc": "被神風吹出來的傢伙你全都打倒過了，連背著御柱的風神也不例外。她輸了也一臉痛快，還約你下次祭典再來打一場。"
+    },
+    "items": [
+        {
+            "id": "evt_venison",
+            "name": "鹿肉",
+            "emoji": "🥩",
+            "category": "material",
+            "desc": "山裡的獵人扛上來的供品，神奈子一看到眼睛就亮了。她說供完以後大家一起吃掉，才是祭典最重要的部分。"
+        },
+        {
+            "id": "evt_leek",
+            "name": "長蔥",
+            "emoji": "🧅",
+            "category": "material",
+            "desc": "山腳下的農家背上來的長蔥，蔥白比早苗的御幣還長。早苗趁沒人的時候拿起來揮了兩下，又若無其事地放回去。"
+        },
+        {
+            "id": "evt_grape",
+            "name": "葡萄",
+            "emoji": "🍇",
+            "category": "material",
+            "desc": "跟秋穰子帽子上那一串同一個品種，顆顆飽滿。她很大方地請你吃，只是不准你數她的帽子上少了幾顆。"
+        },
+        {
+            "id": "evt_apple",
+            "name": "蘋果",
+            "emoji": "🍎",
+            "category": "material",
+            "desc": "跟紅葉一樣紅的蘋果。秋靜葉說是跟著她染的葉子一起變紅的，秋穰子堅持這明明是豐收的功勞。"
+        },
+        {
+            "id": "evt_persimmon",
+            "name": "柿子",
+            "emoji": "🟠",
+            "category": "material",
+            "desc": "掛在枝頭等到最後才紅透的柿子。秋靜葉踹樹讓葉子落下來的時候，它們也咚咚咚地一起掉了下來。"
+        },
+        {
+            "id": "evt_momiji_nabe",
+            "name": "守矢神社的紅葉鍋",
+            "emoji": "🍲",
+            "category": "cuisine",
+            "desc": "鹿肉在鍋裡捲成一片片紅葉的樣子，再跟長蔥、山菜一起咕嘟咕嘟地煮。神奈子才喊開動，諏訪子已經從她碗裡夾走了一塊。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_harvest_juice",
+            "name": "豐收祭的葡萄蘋果汁",
+            "emoji": "🧃",
+            "category": "cuisine",
+            "desc": "葡萄和蘋果現榨的果汁，收穫祭上專門留給不會喝酒的人。早苗一口氣喝了三杯，臉不紅氣不喘，得意得很。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_persimmon_cake",
+            "name": "紅葉柿子蒸糕",
+            "emoji": "🧁",
+            "category": "cuisine",
+            "desc": "柿子泥和糖揉進麵粉裡，蒸得又鬆又軟，顏色跟滿山的紅葉一樣。秋家姊妹難得沒有爭功勞，因為兩個人都有份。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_momiji_nabe": {
+            "evt_venison": 1,
+            "evt_leek": 1,
+            "mat_wild_vegetable": 1,
+            "mat_seasoning": 1
+        },
+        "evt_harvest_juice": {
+            "evt_grape": 1,
+            "evt_apple": 1
+        },
+        "evt_persimmon_cake": {
+            "evt_persimmon": 1,
+            "mat_flour": 1,
+            "mat_sugar": 1
+        }
+    },
+    "guests": {
+        "moriya_white_snake": {
+            "name": "守矢的白蛇",
+            "emoji": "🐍",
+            "favorite": "evt_momiji_nabe",
+            "hint": "嘶。牠說山上的風一天比一天冷，再不吃點有肉又冒著熱氣的東西，就要直接去冬眠了……",
+            "lines": {
+                "high": "嘶！神奈子大人今天心情好，我也跟著心情好！{order}！",
+                "mid": "嘶……{order}。筷子不用給我，我沒有手。",
+                "low": "{order}……嘶……諏訪子大人帽子上的那兩顆眼睛，今天又一直瞪我……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "白蛇盤踞的櫃檯",
+                    "desc": "招待了 {n} 次守矢的白蛇，客人現在都以為櫃檯上那一圈白白的是裝飾。"
+                },
+                "ur": {
+                    "name": "白蛇留下的好運",
+                    "desc": "端了 {n} 次紅葉鍋給守矢的白蛇，牠把蛻下來的皮送給你，聽說收在錢包裡會很靈。"
+                }
+            }
+        },
+        "mountain_pilgrim": {
+            "name": "爬山來的參拜客",
+            "emoji": "🥾",
+            "favorite": "evt_persimmon_cake",
+            "hint": "她說上山下山走了一整天，腿抖個不停，想吃點甜甜的、鬆鬆軟軟的東西補體力……",
+            "lines": {
+                "high": "爬完妖怪之山還走得到這裡，我真了不起！獎勵自己一份{order}！",
+                "mid": "{order}。先讓我坐一下，鞋子裡全是落葉。",
+                "low": "{order}……爬到半山腰就被天狗趕下來了，連守矢神社的屋頂都沒看到……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "下山路上的休息站",
+                    "desc": "招待了 {n} 次爬山來的參拜客，他們的登山杖在神社門口插成了一排籬笆。"
+                },
+                "ur": {
+                    "name": "比山頂更值得一訪",
+                    "desc": "端了 {n} 次柿子蒸糕給爬山來的參拜客，聽說守矢神社派人來抄你們的菜單了。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th10"
+        }
+    },
+    "quests": [
+        {
+            "id": "moriya_offering_help",
+            "name": "御供所的標籤貼不完",
+            "type": "explore_location",
+            "target": "moriya_offering_hall",
+            "count": 10,
+            "desc": "供品從早送到晚，標籤才貼好一批，下一批又到了門口。到守矢神社的御供所幫忙 10 次，上山記得跟椛打聲招呼。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "moriya_harvest_menu",
+            "name": "辦一場山上的收穫祭",
+            "type": "cook_each",
+            "target": [
+                "evt_momiji_nabe",
+                "evt_harvest_juice",
+                "evt_persimmon_cake"
+            ],
+            "count": 1,
+            "desc": "人里的收穫祭年年請秋穰子當嘉賓，這次山上的神明也想熱鬧一下。火鍋、果汁、蒸糕各做一次，先試試味道。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_moriya_snake",
+            "name": "從山上溜下來的白蛇",
+            "type": "serve_guest",
+            "target": "moriya_white_snake",
+            "count": 5,
+            "desc": "守矢的白蛇自稱是來視察別家神社的，一進門卻直接往廚房鑽。招待牠 5 次，視察報告應該會寫得好看一點。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_mountain_pilgrim",
+            "name": "腿軟的登山客",
+            "type": "serve_guest",
+            "target": "mountain_pilgrim",
+            "count": 5,
+            "desc": "去山上參拜的人，回程走到這裡連門檻都跨不過去。招待他們 5 次，讓他們坐到有力氣走回人里。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "faith_from_the_stomach",
+            "name": "信仰要從胃開始",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "早苗靠奇蹟，神奈子靠祭典，你覺得還是讓人吃飽最快。端出 30 份活動料理，看看信仰會不會自己跑進來。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "offering_to_ones_liking",
+            "name": "送禮就要送到心坎裡",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "神奈子對禮物一點抵抗力也沒有，客人碰上最愛的料理也差不多。端上他們的最愛 10 次，看誰還能板著臉不笑。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "divine_wind_prayer",
+            "name": "隨神風飄來的籤",
+            "type": "gacha_pool",
+            "target": "th10",
+            "count": 50,
+            "desc": "山上的風一吹，籤筒裡的籤都飛了起來。向風神錄卡池祈願 50 次，最後落在你手心裡的是哪一位，就看緣分了。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "rival_shrine_attendance",
+            "name": "不能輸給山上的神社",
+            "type": "daily",
+            "count": 5,
+            "desc": "聽說守矢神社天天有人參拜，靈夢嘴上不在意，掃地卻掃得特別用力。異變期間來報到 5 天，替她撐撐場面。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_wind_small",
+            "name": "被神風吹亂的山路",
+            "type": "ura_kill",
+            "target": [
+                "dancing_leaf_spirit",
+                "runaway_onbashira",
+                "divine_wind_kamaitachi"
+            ],
+            "count": 15,
+            "desc": "落葉精轉個不停，御柱自己往山下衝，風裡還夾著鐮鼬。在裏世界的 🎪 活動關卡擊退 15 隻，山路才算恢復通行。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_stone_frog_general",
+            "name": "通知石蛙將軍停戰",
+            "type": "ura_kill",
+            "target": "suwa_stone_frog_general",
+            "count": 3,
+            "desc": "諏訪大戰早就打完了，兩邊的神明現在還住在一起，只有石蛙將軍沒收到消息。打倒牠 3 次，牠才肯停下來聽。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_wind_kanako",
+            "name": "風神最喜歡的祭典",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "聽說有人一路打上山，神奈子高興得把御柱都扛了出來。既然她最愛熱鬧，就把這一戰當成祭典，打倒她 1 次才算盡興。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_moriya_souvenir",
+            "name": "下山前的伴手禮",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "帽子、盾牌、翡翠……從裏世界帶回 3 件活動寶物。荷取湊過來問要不要加保運送險，保費她可以算你便宜一點。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_wind_descent",
+            "name": "順著風下山去",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "上山靠兩條腿，下山靠背後的風，只怕風太大，把人吹到別的山頭。成功撤離 3 次，好好地走回神社。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "紅葉中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "頂著從山上吹下來的神風，一路踩著紅葉走到了博麗神社。"
+        },
+        {
+            "id": "resolver",
+            "name": "風神異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "你頂住了神風，也弄清楚了山上那座新神社到底想要什麼。"
+        },
+        {
+            "id": "moriya_family_friend",
+            "name": "登上信仰之山的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "從御供所一路走到風神之湖，守矢神社的三位吃飯時，已經會替你多擺一副碗筷。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "神風",
+            "emoji": "🌬️",
+            "desc": "我方 ATK −10%、閃避 +10% (🔍 斥候閃避再 +10%)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th10_env"
+            ],
+            "class_statuses": {
+                "scout": [
+                    "fest_th10_env_scout"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "dancing_leaf_spirit",
+            "runaway_onbashira",
+            "divine_wind_kamaitachi"
+        ],
+        "elite": "suwa_stone_frog_general",
+        "boss": "wind_kanako",
+        "statuses": {
+            "fest_th10_env": {
+                "name": "神風",
+                "emoji": "🌬️",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "atk_pct": -0.1,
+                    "dodge_pct": 0.1
+                },
+                "desc": "山上的神風吹得人站不穩，ATK −10%、閃避 +10% (🎪 活動環境)"
+            },
+            "fest_th10_env_scout": {
+                "name": "讀得懂風向",
+                "emoji": "🪁",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dodge_pct": 0.1
+                },
+                "desc": "斥候順著風走，閃避再 +10% (🎪 活動環境)"
+            },
+            "fest_th10_blessing": {
+                "name": "諏訪大戰的鐵輪",
+                "emoji": "⭕",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "on": {
+                    "on_hit": [
+                        {
+                            "do": "counter",
+                            "mult": "value"
+                        }
+                    ]
+                },
+                "desc": "被打時用一部分 ATK 反擊 (法具)"
+            },
+            "fest_th10_ofuda": {
+                "name": "順風",
+                "emoji": "🎐",
+                "good": true,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "dodge_pct": "value"
+                },
+                "desc": "閃避提升 (只閃普攻和單體招)"
+            }
+        },
+        "enemies": {
+            "dancing_leaf_spirit": {
+                "name": "隨風亂舞的落葉精",
+                "emoji": "🍂",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "dancing_leaf_spirit_1",
+                        "name": "惹人感傷的葉雨",
+                        "do": "attack_one",
+                        "mult": 1.2,
+                        "status": "debuff_atk",
+                        "status_value": 0.15,
+                        "turns": 2
+                    }
+                ],
+                "desc": "被神風捲起來之後就不肯落地的葉子，秋靜葉踹了好幾次樹都叫不動它們。15% 閃避普攻和單體招；「惹人感傷的葉雨」打一位，打中 ATK −15% 2 回合。"
+            },
+            "runaway_onbashira": {
+                "name": "暴走的御柱",
+                "emoji": "🪵",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "runaway_onbashira_1",
+                        "name": "原地立柱",
+                        "do": "apply_self",
+                        "status": "buff_def",
+                        "status_value": 0.3,
+                        "turns": 2,
+                        "cd": 4
+                    },
+                    {
+                        "id": "runaway_onbashira_2",
+                        "name": "連滾帶撞下山坡",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "祭典還沒開始就自己滾出來的御柱，上面沒有坐人，照樣一路往山下衝。「原地立柱」自己 DEF +30% 2 回合；「連滾帶撞下山坡」打全體。"
+            },
+            "divine_wind_kamaitachi": {
+                "name": "神風捲來的鐮鼬",
+                "emoji": "🌪️",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "divine_wind_kamaitachi_1",
+                        "name": "風中雙鐮",
+                        "do": "attack_one",
+                        "mult": 0.7,
+                        "hits": 2
+                    }
+                ],
+                "desc": "躲在神風裡的妖怪，等你發現袖子破了，牠早就跟著下一陣風跑掉了。「風中雙鐮」連打 2 下。"
+            },
+            "suwa_stone_frog_general": {
+                "name": "諏訪的石蛙將軍",
+                "emoji": "🗿",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "suwa_stone_frog_general_1",
+                        "name": "石蛙三連跳",
+                        "do": "attack_one",
+                        "mult": 0.6,
+                        "hits": 3
+                    },
+                    {
+                        "id": "suwa_stone_frog_general_2",
+                        "name": "石頭青蛙不動如山",
+                        "do": "apply_self",
+                        "status": "buff_def",
+                        "status_value": 0.2,
+                        "turns": 3
+                    }
+                ],
+                "desc": "守著古戰場的石頭青蛙，到現在都以為諏訪大戰還沒打完，喊口號喊得中氣十足。「石蛙三連跳」連打 3 下；「石頭青蛙不動如山」自己 DEF +20% 3 回合。"
+            },
+            "wind_kanako": {
+                "name": "風神・八坂神奈子",
+                "emoji": "🎏",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "wind_kanako_1",
+                        "name": "神祭「擴展御柱」",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "wind_kanako_2",
+                        "name": "奇祭「目處梃子亂舞」",
+                        "do": "attack_one",
+                        "mult": 0.6,
+                        "hits": 3
+                    },
+                    {
+                        "id": "wind_kanako_3",
+                        "name": "筒粥「神之粥」",
+                        "do": "apply_self",
+                        "status": "buff_def",
+                        "status_value": 0.25,
+                        "turns": 3,
+                        "cd": 6
+                    },
+                    {
+                        "id": "wind_kanako_4",
+                        "name": "風神之神德",
+                        "do": "attack_all",
+                        "mult": 1.6,
+                        "phase2": true
+                    }
+                ],
+                "desc": "山坡與湖水的化身，背著御柱的豪爽風神。她邀你參加祭典的時候，記得先問清楚是哪一種。「神祭「擴展御柱」」打全體；「奇祭「目處梃子亂舞」」連打 3 下；「筒粥「神之粥」」自己 DEF +25% 3 回合；「風神之神德」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_minoriko_grape_hat",
+                    "穰子的葡萄帽",
+                    "👒",
+                    "秋穰子戴的紅帽子，上面裝飾著一串葡萄，仔細數好像比昨天又少了幾顆。戴久了頭髮會沾上烤番薯的香味，怎麼洗都洗不掉。"
+                ],
+                [
+                    "fest_momiji_shield",
+                    "椛的楓葉盾",
+                    "🛡️",
+                    "犬走椛站崗時舉在身前的盾，正面畫著一片大大的楓葉。背面用小字寫著下一步棋該怎麼走，看來山上的哨兵真的很閒。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_sanae_gohei",
+                    "早苗的特製御幣",
+                    "🎋",
+                    "東風谷早苗引發奇蹟時揮的御幣，兩邊沒有紙垂，形狀很特別。每個第一次看到的人都會問那是不是鋸子，她已經懶得解釋了。"
+                ],
+                [
+                    "fest_itoigawa_jade",
+                    "厭川的翡翠",
+                    "🟢",
+                    "諏訪子撒出來當彈幕的翡翠，綠得像風神之湖最深的地方。她說這種石頭多得是，隨手就送你一顆，隔天又跑來問你收好了沒有。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_mountain_faith",
+                    "滿山的信仰",
+                    "🏔️",
+                    "從妖怪之山每個角落收集來的信仰，捧在手上輕飄飄的，卻像剛供上的白飯一樣暖。早苗這才發現，不用嚇唬人，大家也願意合掌。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th10_blessing_relic": {
+                "name": "諏訪大戰的鐵輪",
+                "emoji": "⭕",
+                "type": "blessing",
+                "passive": "fest_th10_blessing",
+                "values": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "class": "guard",
+                "class_bonus": {
+                    "add": 0.1
+                },
+                "desc": "諏訪子在諏訪大戰用過的鐵輪，誰打過來就飛回去誰那裡。被打時用 ATK × 0.3／0.4／0.5 反擊，🛡️ 守護者再 +0.1 (🎪 風神異變)"
+            },
+            "fest_th10_ofuda_relic": {
+                "name": "風祝的御守",
+                "emoji": "🎐",
+                "type": "ofuda",
+                "uses": [
+                    2,
+                    2,
+                    2
+                ],
+                "values": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th10_ofuda",
+                    "target": "allies",
+                    "value": "value"
+                },
+                "class": "guide",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "早苗親手寫的御守，風會幫忙把攻擊吹偏。全隊閃避 +25／30／35% 2 回合 (只閃普攻和單體招)，可用 2 次 (🎪 風神異變)"
+            }
+        },
+        "events": {
+            "fest_sanae_miracle_practice": {
+                "type": "good",
+                "name": "早苗練習中的奇蹟",
+                "emoji": "🌟",
+                "effect": {
+                    "do": "b_point",
+                    "value": 10
+                },
+                "text": "早苗正在風神之湖旁邊練習奇蹟，順手替你們祈了個福：「會有好事發生的，因為我是現人神嘛！」身體裡還真的湧出了一股靈力。B 點 +10。"
+            },
+            "fest_hina_too_close": {
+                "type": "bad",
+                "name": "站得太近的厄神大人",
+                "emoji": "💫",
+                "effect": {
+                    "do": "damage_all_pct",
+                    "pct": 0.15,
+                    "min_hp": 1
+                },
+                "text": "鍵山雛好心地轉著圈，把大家的厄運都收到自己身邊。你們想湊近一點道謝，下一秒頭頂的樹枝就喀嚓一聲斷了。全隊扣 15% HP。"
+            },
+            "fest_nitori_backpack_sale": {
+                "type": "special",
+                "name": "荷取的背包大拍賣",
+                "emoji": "🧰",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "河城荷取把大背包往地上一倒，算盤敲得飛快：「山上撿到的好東西，全部附三天保固！你不買，我就拿去賣給天狗了喔。」(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

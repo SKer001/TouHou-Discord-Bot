@@ -16,7 +16,7 @@ from Database.events import game_rules, load_events
 from Utils.components import send_notice
 from Utils.pagination import nav_buttons   # 📄 共用分頁
 from Utils.guide import open_guide
-from .Components.shrine_components import build_event_container
+from .Components.shrine_components import EVENT_STATUS_TEXT, build_event_container
 from .Components.quest_components import (
     QUESTS_PER_PAGE, build_quest_container, build_no_quest_container, quest_button,
 )
@@ -109,6 +109,33 @@ class QuestView(ui.LayoutView):
         await interaction.response.edit_message(view=self)
 
 
+class EventInfoView(ui.LayoutView):
+    """/event info：一次看一個活動的內容，下面的選單換別的活動 (只有自己看得到)"""
+
+    def __init__(self, overview: list[dict], items: dict, recipes: dict, rotation: dict | None):
+        super().__init__(timeout=600)
+        self.overview, self.items, self.recipes, self.rotation = overview, items, recipes, rotation
+        self.focus = overview[0]["event"]["id"] if overview else None
+        self.build()
+
+    def build(self):
+        self.clear_items()
+        picker = None
+        if len(self.overview) > 1:
+            select = ui.Select(placeholder="🎪 看別的活動的內容", options=[
+                discord.SelectOption(label=o["event"].get("name", o["event"]["id"]), value=o["event"]["id"], emoji=o["event"].get("emoji"),
+                                     description=EVENT_STATUS_TEXT[o["status"]], default=o["event"]["id"] == self.focus)
+                for o in self.overview[:25]])
+            select.callback = self.on_pick
+            picker = ui.ActionRow(select)
+        self.add_item(build_event_container(self.overview, self.items, self.recipes, self.rotation, self.focus, picker))
+
+    async def on_pick(self, interaction: discord.Interaction):
+        self.focus = interaction.data["values"][0]
+        self.build()
+        await interaction.response.edit_message(view=self)
+
+
 class EventCog(commands.GroupCog, group_name="event", group_description="🎪 活動：活動內容、活動任務"):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
@@ -119,8 +146,7 @@ class EventCog(commands.GroupCog, group_name="event", group_description="🎪 �
         order = {"active": 0, "paused": 1, "upcoming": 2, "ended": 3}
         overview.sort(key=lambda o: (order.get(o["status"], 9), o.get("next_at") or ""))   # 🗓️ 輪換：快輪到的排前面
         recipes = game_rules(list(load_events().values()))["recipes"]
-        view = ui.LayoutView()
-        view.add_item(build_event_container(overview, await get_all_items(), recipes, await econ.get_rotation_status()))
+        view = EventInfoView(overview, await get_all_items(), recipes, await econ.get_rotation_status())
         await interaction.response.send_message(view=view, ephemeral=True)
 
     @app_commands.command(name="quest", description="📜 活動任務：看任務進度、領取賽錢與經驗值、拿活動稱號")

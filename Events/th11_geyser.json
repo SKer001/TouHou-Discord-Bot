@@ -1,0 +1,715 @@
+{
+    "id": "th11_geyser",
+    "name": "地靈異變",
+    "emoji": "🌋",
+    "series": "TH11 東方地靈殿",
+    "description": "地面上突然噴出間歇泉，大家正高興有溫泉可以泡，怨靈就跟著熱氣一起冒了出來。源頭在很深很深的地底，半路上的舊都卻照樣喝酒喝到天翻地覆，居酒屋裡滿滿都是鬼，端盤子的一個也沒有。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "old_capital_izakaya",
+        "name": "舊都的居酒屋",
+        "emoji": "🍶",
+        "desc": "舊地獄街道上最吵的一間居酒屋，整晚都有鬼在拚酒。爐火靠地底的熱氣就燒得很旺，肯進廚房幫忙的話，剩下的料都能帶走。",
+        "drops": [
+            "evt_beef_tendon",
+            "evt_konnyaku",
+            "evt_daikon",
+            "evt_ginger",
+            "evt_black_sesame"
+        ],
+        "good": {
+            "text": "星熊勇儀一手端著星熊杯，另一手把一大塊牛筋和整條白蘿蔔塞進你的籃子：「幫忙的人也要吃飽，這是舊都的規矩！」",
+            "effect": {
+                "add": {
+                    "evt_beef_tendon": 2,
+                    "evt_daikon": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "水橋帕露西盯著你滿滿的籃子，眼睛越來越綠：「真好啊，裝得那麼滿……」等你回過神，籃子已經沒有那麼滿了。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "舊都居酒屋的二廚",
+                "desc": "去舊都的居酒屋幫忙了 {n} 次，已經練到能在鬼的划拳聲裡聽清楚客人點了什麼。"
+            },
+            "ur": {
+                "name": "被鬼認可的店小二",
+                "desc": "去舊都的居酒屋幫忙了 {n} 次，勇儀說你不是鬼真是太可惜了。鬼從來不說謊，所以這句是真心話。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "穿過幻想風穴，走過帕露西守的橋，再沿著舊地獄街道一直走到底，這條路你比土蜘蛛還熟。帕露西對此十分嫉妒。"
+    },
+    "recipe_title": {
+        "desc": "鍋裡燉的、杯裡冒泡的、盤子裡抖來抖去的，你全都做過了。古明地覺什麼也沒說，只是每一樣都吃得乾乾淨淨。"
+    },
+    "bestiary_title": {
+        "desc": "從灼熱地獄裡冒出來的傢伙，你全部打倒過了，連兇猛狂暴的第二個太陽都乖乖把火力調小了。"
+    },
+    "items": [
+        {
+            "id": "evt_beef_tendon",
+            "name": "牛筋",
+            "emoji": "🍖",
+            "category": "material",
+            "desc": "居酒屋的招牌下酒菜，生的時候連鬼的牙齒都嫌硬。店裡的食譜寫著「燉到天亮」，可是地底看不到天亮，所以老是燉過頭。"
+        },
+        {
+            "id": "evt_konnyaku",
+            "name": "蒟蒻",
+            "emoji": "🔘",
+            "category": "material",
+            "desc": "灰撲撲的一大塊，切好之後還會自己抖兩下。黑谷山女戳了戳，很認真地問能不能拿來當房子的避震墊。"
+        },
+        {
+            "id": "evt_daikon",
+            "name": "白蘿蔔",
+            "emoji": "🤍",
+            "category": "material",
+            "desc": "一輩子沒曬過太陽的白蘿蔔，跟落在舊都屋頂上的雪一樣白。燉得夠久的話，會把整鍋的味道都藏進肚子裡。"
+        },
+        {
+            "id": "evt_ginger",
+            "name": "生薑",
+            "emoji": "🫚",
+            "category": "material",
+            "desc": "長在灼熱地獄附近的生薑，還沒切開就先聞到一股辛辣味。據說對感冒很有效，黑谷山女每次看到都裝作不認識它。"
+        },
+        {
+            "id": "evt_black_sesame",
+            "name": "黑芝麻",
+            "emoji": "⚫",
+            "category": "material",
+            "desc": "黑得發亮的芝麻，一撒就滿桌都是。地獄鴉啄得比你磨的還快，帶回來最好先藏到牠們想不起來的地方。"
+        },
+        {
+            "id": "evt_geothermal_oden",
+            "name": "地熱慢燉關東煮",
+            "emoji": "🍢",
+            "category": "cuisine",
+            "desc": "牛筋、蒟蒻和白蘿蔔擠在同一鍋，靠地底的熱氣慢慢燉到入味。鬼說這道一定要配酒，不過他們對每一道菜都這麼說。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_ginger_soda",
+            "name": "灼熱地獄的薑汁汽水",
+            "emoji": "🥤",
+            "category": "cuisine",
+            "desc": "薑汁和糖兌進冰涼冒泡的湧泉水，吞下去才發現肚子裡點了一把火。薑放多少由阿空決定，她老是記不住上次的份量，所以每一杯的辣度都不一樣。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_sesame_pudding",
+            "name": "地靈殿的黑芝麻布丁",
+            "emoji": "🍮",
+            "category": "cuisine",
+            "desc": "黑芝麻和牛奶做的布丁，黑漆漆的像阿燐的尾巴。覺算好了一人一份，端上桌卻少了一個，而且沒有人看到是誰拿走的。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_geothermal_oden": {
+            "evt_beef_tendon": 1,
+            "evt_konnyaku": 1,
+            "evt_daikon": 1,
+            "mat_seasoning": 1
+        },
+        "evt_ginger_soda": {
+            "evt_ginger": 1,
+            "mat_spring_water": 1,
+            "mat_sugar": 1
+        },
+        "evt_sesame_pudding": {
+            "evt_black_sesame": 1,
+            "mat_milk": 1,
+            "mat_sugar": 1
+        }
+    },
+    "guests": {
+        "little_hell_raven": {
+            "name": "地靈殿的小地獄鴉",
+            "emoji": "🐤",
+            "favorite": "evt_sesame_pudding",
+            "hint": "嘎。牠說覺大人做的那個黑黑的、會晃來晃去的，每次都被動作快的先啄光……",
+            "lines": {
+                "high": "嘎！火力全開！空大人今天誇獎我了！{order}！",
+                "mid": "嘎……{order}。奇怪，我本來是出來買什麼的？",
+                "low": "{order}……嘎。空大人又忘記我叫什麼名字了……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "小地獄鴉的棲木",
+                    "desc": "招待了 {n} 次地靈殿的小地獄鴉，神社的屋簷下多了幾根還在冒煙的羽毛。"
+                },
+                "ur": {
+                    "name": "地靈殿公認的餵食者",
+                    "desc": "端了 {n} 次黑芝麻布丁給地靈殿的小地獄鴉，古明地覺寄來一封很客氣的信，請你別再把牠們餵胖了。"
+                }
+            }
+        },
+        "underground_carpenter": {
+            "name": "地底的土木師傅",
+            "emoji": "⛑️",
+            "favorite": "evt_ginger_soda",
+            "hint": "他說在熱得冒煙的坑道裡挖了一整天，想喝點喉嚨會嗆、冰冰涼涼的……",
+            "lines": {
+                "high": "橋修好了，坑道也打通了！今天收工，先來{order}！",
+                "mid": "{order}。我坐外面就好，身上都是灰。",
+                "low": "{order}……剛砌好的牆，又被喝醉的鬼一拳打穿了……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "工地指定的飲料攤",
+                    "desc": "招待了 {n} 次地底的土木師傅，神社那扇卡了很久的門，不知不覺就關得起來了。"
+                },
+                "ur": {
+                    "name": "地底工程的贊助人",
+                    "desc": "端了 {n} 次薑汁汽水給地底的土木師傅，新挖好的坑道掛上了你的名字，雖然目前還在漏水。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th11"
+        }
+    },
+    "quests": [
+        {
+            "id": "old_capital_night_shift",
+            "name": "舊都居酒屋的夜班",
+            "type": "explore_location",
+            "target": "old_capital_izakaya",
+            "count": 10,
+            "desc": "鬼喝酒從來不看時間，居酒屋也就沒有打烊的一天。去舊都的居酒屋幫忙 10 次，端盤子時小心別被拉下去拚酒。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "underground_three_dishes",
+            "name": "從地底學來的手藝",
+            "type": "cook_each",
+            "target": [
+                "evt_geothermal_oden",
+                "evt_ginger_soda",
+                "evt_sesame_pudding"
+            ],
+            "count": 1,
+            "desc": "一鍋燉的、一杯嗆的、一盤黑的，都是地面上吃不到的味道。三道活動料理各做一次，讓神社也沾一點地底的熱氣。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_little_hell_raven",
+            "name": "忘記回家的小地獄鴉",
+            "type": "serve_guest",
+            "target": "little_hell_raven",
+            "count": 5,
+            "desc": "小地獄鴉順著間歇泉飛上來，然後就忘記自己是從哪個洞出來的。先招待牠 5 次，等牠慢慢想起來。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_underground_carpenter",
+            "name": "挖錯方向的土木師傅",
+            "type": "serve_guest",
+            "target": "underground_carpenter",
+            "count": 5,
+            "desc": "坑道挖著挖著，抬頭就看到了博麗神社的地板。招待土木師傅 5 次，請他走之前記得把洞補起來。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "geyser_nonstop_kitchen",
+            "name": "跟間歇泉比誰先停",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "間歇泉噴個不停，廚房的爐火也不能認輸。端出 30 份活動料理，撐到地底的熱氣退下去為止。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "no_mind_reading_service",
+            "name": "不用讀心也知道",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "古明地覺一眼就看穿客人想吃什麼，說出來以後客人就嚇跑了。你慢慢觀察就好，端上客人的最愛 10 次。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "wish_into_the_geyser",
+            "name": "對著地底喊出願望",
+            "type": "gacha_pool",
+            "target": "th11",
+            "count": 50,
+            "desc": "往間歇泉的洞口喊一聲，回音會沉到很深很深的地方。向地靈殿卡池祈願 50 次，看看是誰在底下聽見了。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "geyser_watch_duty",
+            "name": "間歇泉的值班表",
+            "type": "daily",
+            "count": 5,
+            "desc": "異變期間到神社報到 5 天，盯著間歇泉有沒有再冒出怨靈。值班的人可以順便泡腳，所以大家都搶著來。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_underground_small",
+            "name": "地底冒上來的麻煩",
+            "type": "ura_kill",
+            "target": [
+                "scorching_vengeful_spirit",
+                "lava_turtle",
+                "brawling_oni"
+            ],
+            "count": 15,
+            "desc": "燒得通紅的怨靈、背著熔岩的烏龜，還有喝醉了見人就要比力氣的鬼。在裏世界的 🎪 活動關卡擊退 15 隻，先把通道清出來。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_hell_raven_patrol",
+            "name": "臨檢！地獄鴉巡邏隊",
+            "type": "ura_kill",
+            "target": "hell_raven_patrol",
+            "count": 3,
+            "desc": "地獄鴉巡邏隊很認真地攔下每一個人，可是沒有一隻記得要檢查什麼。打倒牠們 3 次，讓牠們早點下班。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_geyser_utsuho",
+            "name": "把地底的火力關小",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "阿燐急得連怨靈都送上地面，就是希望有人來攔住好友。打倒阿空 1 次，別讓她把地上也變成灼熱地獄。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_underground_finds",
+            "name": "從舊地獄撿回來的",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "吊桶、蛛絲、大酒杯……從裏世界帶回 3 件活動寶物。阿燐說屍體歸她，其他的你都可以拿走。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_back_to_the_surface",
+            "name": "回到看得見天空的地方",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "在地底待太久，會把阿空當成真的太陽。成功撤離 3 次，回到地面上，親眼確認一下天空還在。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "熱氣中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "穿過間歇泉噴出來的白茫茫熱氣，鞋子濕了一半，還是走到了博麗神社。"
+        },
+        {
+            "id": "resolver",
+            "name": "地靈異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "怨靈回到了地底，溫泉留在了地上，這場異變你收拾得剛剛好。"
+        },
+        {
+            "id": "underground_friend",
+            "name": "地底也歡迎的客人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "地底住的都是被人討厭的妖怪，你卻一路走到最深處，還跟大家坐在一起吃完飯才回來。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "地熱",
+            "emoji": "🌡️",
+            "desc": "我方每回合結束 −3% HP (最低留 1)、ATK +10% (💚 輔助每回合幫血最少的隊友回 3% HP)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th11_env"
+            ],
+            "class_statuses": {
+                "sup": [
+                    "fest_th11_env_sup"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "scorching_vengeful_spirit",
+            "lava_turtle",
+            "brawling_oni"
+        ],
+        "elite": "hell_raven_patrol",
+        "boss": "geyser_utsuho",
+        "statuses": {
+            "fest_th11_env": {
+                "name": "地熱",
+                "emoji": "🌡️",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "atk_pct": 0.1
+                },
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "dot_max_hp_pct",
+                            "value": 0.03,
+                            "min_hp": 1
+                        }
+                    ]
+                },
+                "desc": "熱得發昏，回合結束扣 3% 最大 HP (最低留 1)，ATK +10% (🎪 活動環境)"
+            },
+            "fest_th11_env_sup": {
+                "name": "帶著冰袋",
+                "emoji": "🧊",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "heal_lowest_pct",
+                            "value": 0.03
+                        }
+                    ]
+                },
+                "desc": "輔助每回合幫血最少的隊友回 3% 最大 HP (🎪 活動環境)"
+            },
+            "fest_th11_blessing": {
+                "name": "八咫烏之羽",
+                "emoji": "🪽",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "atk_pct": "value"
+                },
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "dot_max_hp_pct",
+                            "value": 0.03,
+                            "min_hp": 1
+                        }
+                    ]
+                },
+                "desc": "ATK 提升，回合結束扣 3% 最大 HP (最低留 1) (法具)"
+            },
+            "fest_th11_ofuda": {
+                "name": "心被看穿",
+                "emoji": "👁️",
+                "good": false,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "spell",
+                "flags": [
+                    "cleanse"
+                ],
+                "mods": {
+                    "dmg_taken_pct": 0.3
+                },
+                "desc": "下一步全被看穿，受到的傷害 +30%"
+            }
+        },
+        "enemies": {
+            "scorching_vengeful_spirit": {
+                "name": "灼熱的怨靈",
+                "emoji": "👻",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "scorching_vengeful_spirit_1",
+                        "name": "怨火纏身",
+                        "do": "attack_one",
+                        "mult": 1,
+                        "status": "burn",
+                        "turns": 2,
+                        "cd": 3
+                    }
+                ],
+                "desc": "從灼熱地獄遺址跑出來的怨靈，全身燒得紅通通，還一直抱怨地面上太冷。15% 閃避普攻和單體招；「怨火纏身」打一位，打中 🔥 燒傷 2 回合。"
+            },
+            "lava_turtle": {
+                "name": "背著熔岩的烏龜",
+                "emoji": "🐢",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "lava_turtle_1",
+                        "name": "龜殼火山噴發",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "殼裡裝的是還沒冷掉的熔岩，走得很慢，但是從來沒有人敢催牠。「龜殼火山噴發」打全體。"
+            },
+            "brawling_oni": {
+                "name": "到處找架打的舊都之鬼",
+                "emoji": "👺",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "brawling_oni_1",
+                        "name": "帶著酒氣的鐵拳",
+                        "do": "attack_one",
+                        "mult": 1.5,
+                        "cd": 2
+                    }
+                ],
+                "desc": "喝光一甕酒就開始找人比力氣，打輸了很高興，打贏了更高興。「帶著酒氣的鐵拳」打一位。"
+            },
+            "hell_raven_patrol": {
+                "name": "地獄鴉巡邏隊",
+                "emoji": "🪶",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "hell_raven_patrol_1",
+                        "name": "著火的俯衝",
+                        "do": "attack_one",
+                        "mult": 1.4,
+                        "status": "burn",
+                        "turns": 2,
+                        "cd": 2
+                    },
+                    {
+                        "id": "hell_raven_patrol_2",
+                        "name": "漫天黑羽火雨",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    }
+                ],
+                "desc": "負責巡視灼熱地獄的一群地獄鴉，隊形非常整齊，只是每次都飛不同的路線，因為忘了上次怎麼飛。「著火的俯衝」打一位，打中 🔥 燒傷 2 回合；「漫天黑羽火雨」打全體。"
+            },
+            "geyser_utsuho": {
+                "name": "地靈・靈烏路空",
+                "emoji": "☢️",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "geyser_utsuho_1",
+                        "name": "爆符「千兆閃焰」",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "geyser_utsuho_2",
+                        "name": "焰星「十凶星」",
+                        "do": "attack_one",
+                        "mult": 1.5,
+                        "status": "burn",
+                        "turns": 2
+                    },
+                    {
+                        "id": "geyser_utsuho_3",
+                        "name": "地獄極樂熔毀",
+                        "do": "apply_self",
+                        "status": "buff_atk",
+                        "status_value": 0.2,
+                        "turns": 3,
+                        "cd": 6
+                    },
+                    {
+                        "id": "geyser_utsuho_4",
+                        "name": "地獄的人造太陽",
+                        "do": "attack_all",
+                        "mult": 1.3,
+                        "phase2": true
+                    }
+                ],
+                "desc": "得到八咫烏之力的地獄鴉，火力全開的時候會忘記很多事，只有「把地上也燒得熱呼呼」記得特別牢。「爆符「千兆閃焰」」打全體；「焰星「十凶星」」打一位，打中 🔥 燒傷 2 回合；「地獄極樂熔毀」自己 ATK +20% 3 回合；「地獄的人造太陽」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_kisume_bucket",
+                    "琪斯美的吊桶",
+                    "🪣",
+                    "琪斯美整天窩在裡面的木桶，窄得剛剛好。走夜路的時候最好把它抱在胸前，千萬不要讓它有機會出現在你的頭頂上。"
+                ],
+                [
+                    "fest_yamame_thread",
+                    "黑谷山女的蛛絲",
+                    "🕸️",
+                    "黑谷山女蓋房子時用的蛛絲，細得幾乎看不見，卻吊得起一整根梁柱。摸過之後有點發熱是正常的，應該不是生病。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_hoshiguma_cup",
+                    "勇儀的星熊杯",
+                    "🥣",
+                    "星熊勇儀從不離手的大酒杯，倒進去的酒都會變成純米大吟釀。她打架時一滴也不會灑出來，借給你的條件是你也不准灑。"
+                ],
+                [
+                    "fest_koishi_black_hat",
+                    "古明地戀的黑帽子",
+                    "🎩",
+                    "古明地戀戴的寬簷帽，繫著淺黃色的緞帶。明明就放在桌子正中央，每個人都說沒看到；等你想起來要收好，它又換了位置。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_first_geyser",
+                    "最初的間歇泉",
+                    "⛲",
+                    "整場異變裡最先噴上地面的那一道間歇泉，捧在手心裡也不會冷掉。阿燐想阻止好友闖禍，怨靈就是搭著它一路上來敲門的。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th11_blessing_relic": {
+                "name": "八咫烏之羽",
+                "emoji": "🪽",
+                "type": "blessing",
+                "passive": "fest_th11_blessing",
+                "values": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "class": "atk",
+                "class_bonus": {
+                    "add": 0.05
+                },
+                "desc": "阿空身上掉下來的羽毛，還留著八咫烏的熱度，拿久了會燙手。ATK +20／25／30%，但每回合結束扣 3% 最大 HP (最低留 1)，⚔️ 攻擊手再 +5% (🎪 地靈異變)"
+            },
+            "fest_th11_ofuda_relic": {
+                "name": "第三隻眼的凝視",
+                "emoji": "👁️",
+                "type": "ofuda",
+                "uses": [
+                    1,
+                    2,
+                    3
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th11_ofuda",
+                    "target": "enemy_one",
+                    "turns": 2
+                },
+                "class": "scout",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "被覺的第三隻眼盯上，下一步要做什麼全被看光。看穿一隻敵人的心，2 回合內受到的傷害 +30% (🎪 地靈異變)"
+            }
+        },
+        "events": {
+            "fest_yuugi_onsen_treat": {
+                "type": "good",
+                "name": "勇儀招待的溫泉",
+                "emoji": "🛁",
+                "effect": {
+                    "do": "heal_all",
+                    "pct": 0.3
+                },
+                "text": "星熊勇儀看你們一身是傷，二話不說就把人扛進舊地獄的溫泉街：「泡完再去打！誰敢跟我客氣，我就先跟誰打！」全隊回 30% HP。"
+            },
+            "fest_geyser_underfoot": {
+                "type": "bad",
+                "name": "腳底下的間歇泉",
+                "emoji": "💦",
+                "effect": {
+                    "do": "damage_all_pct",
+                    "pct": 0.15,
+                    "min_hp": 1
+                },
+                "text": "地板先是溫溫的，接著開始咕嚕咕嚕地冒泡。等有人想起來要喊「快跑」，間歇泉已經把大家連人帶鞋噴上了半空中。全隊扣 15% HP。"
+            },
+            "fest_orin_corpse_tour": {
+                "type": "special",
+                "name": "阿燐的觀光紀念品",
+                "emoji": "🐈",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "火焰貓燐推著貓車熱情地招手：「地底觀光團的紀念品，要不要帶一件？想坐車也可以喔，後面那幾位客人都很安靜！」(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

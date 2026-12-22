@@ -79,15 +79,14 @@ check("treasure_info desc", len(data.treasure_info("fest_gungnir_shard")["desc"]
 # 📖 怪物圖鑑 (Database/ura/bestiary.py)
 from Database.ura import bestiary as BX
 secs = BX.sections()
-check("bestiary sections", [x["key"] for x in secs] == ["zone:bamboo", "zone:makai", "zone:mountain", "zone:netherworld", "zone:higan", "fest:th06_scarlet_mist", "fest:th07_spring_snow",
-                                                     "fest:th08_endless_night"]   # ❄️ 春雪異變 (2026-12-07)、🌙 永夜異變 (2026-12-17)
+check("bestiary sections", [x["key"] for x in secs] == ["zone:bamboo", "zone:makai", "zone:mountain", "zone:netherworld", "zone:higan"] + [f"fest:{f}" for f in sorted(data.fests())]   # 每個活動一區 (2026-12-22 起 14 個)
       and all(len(x["enemies"]) == 5 for x in secs))
 eids = [e for x in secs for e, _ in x["enemies"]]
-check("bestiary no duplicates", len(eids) == len(set(eids)) == 40)
+check("bestiary no duplicates", len(eids) == len(set(eids)) == 25 + 5 * len(data.fests()))
 check("roles", [r for _, r in secs[0]["enemies"]] == ["normal", "normal", "normal", "elite", "boss"] and secs[-1]["enemies"][-1][1] == "fest_boss")
 kz = {e: 1 for e, _ in secs[0]["enemies"]}
 pg = BX.progress(kz)
-check("progress", pg["base"] == (5, 25) and pg["sections"]["zone:bamboo"] == (5, 5) and pg["fest"] == {"th06_scarlet_mist": (0, 5), "th07_spring_snow": (0, 5), "th08_endless_night": (0, 5)})
+check("progress", pg["base"] == (5, 25) and pg["sections"]["zone:bamboo"] == (5, 5) and pg["fest"] == {f: (0, 5) for f in data.fests()})
 check("reward ready", BX.reward_ready(kz, "zone:bamboo") and not BX.reward_ready(kz, "zone:makai") and not BX.reward_ready(kz, "all"))
 check("all ready", BX.reward_ready({e: 1 for x in secs[:5] for e, _ in x["enemies"]}, "all"))
 check("reward amounts", BX.reward_info("zone:bamboo")["money"] == 200000 and BX.reward_info("all")["exp"] == 750

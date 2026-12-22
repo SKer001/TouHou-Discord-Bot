@@ -674,15 +674,24 @@ def build_run_container(run: dict, notice: str | None = None, body: str | None =
 # =========================================================
 # 📖 狀態表 / 🛒 商店 / 📦 倉庫
 # =========================================================
-def build_status_table() -> ui.Container:
+def run_fests(run: dict) -> list[str]:
+    """這一局用得到的活動：進行中的 + 身上 / 敵人身上還有它的狀態的 (活動結束了，法具還在)"""
+    on = {s["id"] for u in [*run.get("party", []), *((run.get("battle") or {}).get("foes") or [])] for s in u.get("statuses", [])}
+    return [f for f, d in data.fests().items() if f in (run.get("live_fests") or []) or on & set(d.get("statuses") or {})]
+
+
+def build_status_table(fests: list[str] | None = None) -> ui.Container:
+    """fests = 要列出限定狀態的活動 (進行中的)；活動有十幾個，全部列會超過 Discord 一則 4,000 字"""
     c = ui.Container(accent_color=COLOR_RUN)
     good, bad = [], []
+    hidden = {sid for f, d in data.fests().items() if f not in (fests or []) for sid in d.get("statuses") or {}}
     for sid, s in data.statuses().items():
-        if sid.startswith("_"):
+        if sid.startswith("_") or sid in hidden:
             continue
         line = f"{s.get('emoji', '')} **{s.get('name', sid)}**：{s.get('desc', '')}"
         (good if s.get("good") else bad).append(line)
-    c.add_item(ui.TextDisplay("## 📖 裏世界・狀態表\n-# 戰鬥畫面上的狀態後面括號 = 剩幾回合 / 幾次 / 幾關 (附身、提燈這類算關數)"))
+    c.add_item(ui.TextDisplay("## 📖 裏世界・狀態表\n-# 戰鬥畫面上的狀態後面括號 = 剩幾回合 / 幾次 / 幾關 (附身、提燈這類算關數)"
+                              + ("\n-# 🎪 活動限定的狀態只列現在進行中的活動" if data.fests() else "")))
     c.add_item(ui.Separator())
     c.add_item(ui.TextDisplay("### 🟢 好的狀態\n" + "\n".join(good)))
     c.add_item(ui.Separator())

@@ -1,0 +1,700 @@
+{
+    "id": "th19_beast_king",
+    "name": "獸王異變",
+    "emoji": "🐗",
+    "series": "TH19 東方獸王園",
+    "description": "三大動物靈組織同時打上了地面，誰也不服誰，吵到最後乾脆辦起獸王爭霸賽。打輸的要包紮，打贏的喊肚子餓，休息區的大鍋從早滾到晚，掌廚的人卻怎麼找都不夠。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "beast_king_arena_lounge",
+        "name": "獸王爭霸賽的休息區",
+        "emoji": "🏟️",
+        "desc": "擂台旁的大帳篷，三個組織的選手各佔一角，一邊瞪人一邊等開飯。掌廚的一定要找外人，免得鍋裡被動手腳；收工後，剩下的食材隨你拿。",
+        "drops": [
+            "evt_curry_roux",
+            "evt_sausage",
+            "evt_cabbage",
+            "evt_lemon",
+            "evt_dark_chocolate"
+        ],
+        "good": {
+            "text": "三頭慧之子的捕獸夾今天沒夾到獵物，倒是夾到一整袋香腸和高麗菜。老山犬先叼走一根香腸當工錢，剩下的連袋子一起塞給了你。",
+            "effect": {
+                "add": {
+                    "evt_sausage": 2,
+                    "evt_cabbage": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "豫母都日狹美甜甜地說要替你帶路，結果越走越往地底下。你拔腿就跑，一路衝回擂台邊，籃子裡的東西掉了不少，她還跟在後面揮手。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "休息區的總鋪師",
+                "desc": "去獸王爭霸賽的休息區幫忙了 {n} 次，三個組織的選手終於學會排隊，不再互咬尾巴。"
+            },
+            "ur": {
+                "name": "不用上場的贏家",
+                "desc": "去獸王爭霸賽的休息區幫忙了 {n} 次，早鬼說會煮飯的人最大，連八千慧都難得沒有反駁。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "擂台後面的帳篷你也進出自如了，守門的妖獸聞到你身上的咖哩味，連問都不問就讓開。"
+    },
+    "recipe_title": {
+        "desc": "賽前、中場、賽後該吃的你全都做過了。有選手說，就算只為了開飯，也要撐到下一輪。"
+    },
+    "bestiary_title": {
+        "desc": "猴子、山豬、水蛭、地獄犬，連藏在幕後的獸王你都打倒過了。現在動物靈遠遠看到你，會先坐好。"
+    },
+    "items": [
+        {
+            "id": "evt_curry_roux",
+            "name": "咖哩塊",
+            "emoji": "🟧",
+            "category": "material",
+            "desc": "包裝一拆開，整個帳篷的耳朵都會豎起來。下鍋之前最好抱在懷裡，上次隨手放在桌上，回頭只剩包裝紙和一排牙印。"
+        },
+        {
+            "id": "evt_sausage",
+            "name": "香腸",
+            "emoji": "🌭",
+            "category": "material",
+            "desc": "一整串掛在帳篷裡的粗香腸，每次轉頭都會短一節。勁牙組說是鬼傑組拿的，鬼傑組客氣地說是猴子拿的。"
+        },
+        {
+            "id": "evt_cabbage",
+            "name": "高麗菜",
+            "emoji": "🥗",
+            "category": "material",
+            "desc": "一剝就喀嚓響的高麗菜，本來是替不吃肉的選手準備的。尤魔說她什麼都吃，連裝菜的木箱也一起吃了。"
+        },
+        {
+            "id": "evt_lemon",
+            "name": "檸檬",
+            "emoji": "🍋",
+            "category": "material",
+            "desc": "酸到能讓大山豬停下腳步的檸檬，可惜只會停一下。替喊啞的喉嚨切幾片剛剛好，記得別擠到傷口上。"
+        },
+        {
+            "id": "evt_dark_chocolate",
+            "name": "黑巧克力",
+            "emoji": "🍫",
+            "category": "material",
+            "desc": "顏色跟舊血池地獄一樣深的黑巧克力，苦味底下藏著一點甜。血槍看了說很有老家的感覺，可惜少了一點怨念。"
+        },
+        {
+            "id": "evt_champion_curry",
+            "name": "冠軍香腸咖哩飯",
+            "emoji": "🍛",
+            "category": "cuisine",
+            "desc": "香腸煎到爆皮，跟高麗菜一起燉進咖哩，淋在堆成小山的白飯上。說好冠軍才能吃，結果每個選手都來排隊，要求先預支一碗。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_postgame_lemonade",
+            "name": "中場休息的檸檬水",
+            "emoji": "🥤",
+            "category": "cuisine",
+            "desc": "檸檬擠進冰涼的泉水，加糖攪一攪，一大桶放在擂台邊自己舀。喝完眼睛瞇成一條線，剛才在氣什麼也就忘了。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_blood_pool_lava_cake",
+            "name": "血池地獄熔岩蛋糕",
+            "emoji": "🍰",
+            "category": "cuisine",
+            "desc": "黑巧克力拌進奶油和麵粉，烤到外皮剛剛凝固，一刀切開就有滾燙的巧克力湧出來。名字很嚇人，其實只會燙到舌頭。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_champion_curry": {
+            "evt_curry_roux": 1,
+            "evt_sausage": 1,
+            "evt_cabbage": 1,
+            "mat_rice": 1
+        },
+        "evt_postgame_lemonade": {
+            "evt_lemon": 1,
+            "mat_spring_water": 1,
+            "mat_sugar": 1
+        },
+        "evt_blood_pool_lava_cake": {
+            "evt_dark_chocolate": 1,
+            "mat_flour": 1,
+            "mat_butter": 1
+        }
+    },
+    "guests": {
+        "cheering_monkey": {
+            "name": "看比賽的小猴子",
+            "emoji": "🐒",
+            "favorite": "evt_postgame_lemonade",
+            "hint": "牠替自稱齊天大聖的那位喊了一整天，現在只能指著喉嚨比手畫腳，想要酸酸涼涼的……",
+            "lines": {
+                "high": "（在椅子上翻跟斗）大聖贏了！大聖贏了！{order}！",
+                "mid": "{order}！快點快點，下一場要開始了，樹上的位子會被搶走！",
+                "low": "（尾巴垂到地上）大聖說她只是讓對方……{order}，謝謝……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "猴子看台的販賣部",
+                    "desc": "招待了 {n} 次看比賽的小猴子，牠們發現神社屋頂的視野最好，從此再也沒有下來。"
+                },
+                "ur": {
+                    "name": "啦啦隊的潤喉師傅",
+                    "desc": "端了 {n} 次檸檬水給看比賽的小猴子，現在你走在路上，樹上會突然傳來一陣加油聲。"
+                }
+            }
+        },
+        "defeated_beast": {
+            "name": "第一輪就輸掉的妖獸",
+            "emoji": "🤕",
+            "favorite": "evt_champion_curry",
+            "hint": "牠小聲說，本來打算贏到最後，嚐嚐那一大盤又辣又香、吃完全身發熱的……",
+            "lines": {
+                "high": "（繃帶拆了一半）下一屆我一定贏！先來份{order}，練習當冠軍！",
+                "mid": "{order}。我坐著吃就好，屁股那邊沒受傷。",
+                "low": "鐘一響我就躺平了……{order}，給我最角落的位子……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "敗部復活的加油站",
+                    "desc": "招待了 {n} 次第一輪就輸掉的妖獸，牠身上的繃帶越來越少，飯量越來越大。"
+                },
+                "ur": {
+                    "name": "沒有獎盃的冠軍",
+                    "desc": "端了 {n} 次咖哩飯給第一輪就輸掉的妖獸，牠把自己的號碼布送給你，說你才是撐到最後的人。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th19"
+        }
+    },
+    "quests": [
+        {
+            "id": "arena_lounge_cook",
+            "name": "休息區缺一個廚師",
+            "type": "explore_location",
+            "target": "beast_king_arena_lounge",
+            "count": 10,
+            "desc": "三個組織的選手在擂台上打，下了擂台繼續吵。去休息區幫忙開飯 10 次，嘴裡塞著東西就沒辦法叫陣了。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "tournament_set_menu",
+            "name": "上場前先填飽肚子",
+            "type": "cook_each",
+            "target": [
+                "evt_champion_curry",
+                "evt_postgame_lemonade",
+                "evt_blood_pool_lava_cake"
+            ],
+            "count": 1,
+            "desc": "上場前要吃飽，中場要補水，打完要來點甜的，選手的菜單就這三樣。每一道都做一次，讓牠們沒有藉口喊餓。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_cheering_monkey",
+            "name": "看台上的小粉絲",
+            "type": "serve_guest",
+            "target": "cheering_monkey",
+            "count": 5,
+            "desc": "看比賽的小猴子喊了一整天，喉嚨比選手還累。招待牠 5 次，香蕉皮請牠自己帶走，尤其不要丟在石階上。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_defeated_beast",
+            "name": "輸了也要吃飯",
+            "type": "serve_guest",
+            "target": "defeated_beast",
+            "count": 5,
+            "desc": "第一輪就退場的妖獸坐在石階上發呆。招待牠 5 次，別問比賽的事，問牠要不要加飯就好。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "three_gangs_dinner",
+            "name": "三個組織的開飯時間",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "鬼傑組客客氣氣，勁牙組用衝的，剛欲同盟等別人盛好再整鍋端走。端出 30 份活動料理，誰都別想說沒吃到。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "hisami_customer_service",
+            "name": "跟到天涯海角的服務",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "被日狹美盯上的人，跑到哪裡都躲不掉。學學她記住客人的本事就好，端上 10 次客人最愛的那一道，別真的跟回家。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "beast_king_prayer",
+            "name": "猜猜誰是獸王",
+            "type": "gacha_pool",
+            "target": "th19",
+            "count": 50,
+            "desc": "小猴子押大聖，野狼靈押慧之子，沒有人想到幕後還有一位。向獸王園卡池祈願 50 次，看看走到你面前的是哪一位。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "arena_roll_call",
+            "name": "賽程表天天在改",
+            "type": "daily",
+            "count": 5,
+            "desc": "今天誰對誰沒人說得準，唯一確定的是鳥居底下會先打起來。到神社簽到 5 天，順便看看賽程又改成什麼樣子。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_beast_small",
+            "name": "沒報名的也來湊熱鬧",
+            "type": "ura_kill",
+            "target": [
+                "pickpocket_monkey",
+                "ramming_wild_boar",
+                "blood_sucking_leech"
+            ],
+            "count": 15,
+            "desc": "順手牽羊的猴子、煞不住車的大山豬、血池來的大水蛭，全在裏世界打成一團。去 🎪 活動關卡讓 15 隻冷靜下來，用打的、用勸的都行。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_armored_hound",
+            "name": "替地獄犬脫下鎧甲",
+            "type": "ura_kill",
+            "target": "armored_hell_hound",
+            "count": 3,
+            "desc": "這隻地獄犬連睡覺都穿著鎧甲，趴在路中間，誰都別想過去。打倒牠 3 次，牠大概就肯換個地方趴了。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_zanmu_plan",
+            "name": "獸王早就算好的一戰",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "唆使三個組織一起打上地面的，是待在地獄的日白殘無。去打倒她 1 次吧，雖然她輸的時候看起來一點也不意外。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_arena_lost_found",
+            "name": "擂台邊的失物招領",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "如意棒、捕獸夾、紫花頭紗……打得太激烈，東西掉得到處都是。從裏世界帶回 3 件活動寶物，還不還再說。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_leave_the_brawl",
+            "name": "還能走就算贏",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "混戰裡待得越久，莫名其妙挨的拳頭就越多。成功撤離 3 次，能自己走出來的都算贏家。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "野獸混戰中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "四面八方都在打架，你還是繞過滿地的獸毛，好好地在神社前拍了兩下手。"
+        },
+        {
+            "id": "resolver",
+            "name": "獸王異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "三個組織還在互相瞪眼的時候，你已經看穿了背後是誰在牽線。"
+        },
+        {
+            "id": "fangless_king",
+            "name": "沒有獠牙的獸王",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "從休息區的大鍋一路走到日白殘無面前，野獸們商量過後，決定把獸王的位子讓給你。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "野獸大混戰",
+            "emoji": "💥",
+            "desc": "我方受到的傷害 +15%、每回合結束每人自動打一隻敵人 (ATK × 0.1) (⚔️ 攻擊手受到的傷害不增加)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th19_env"
+            ],
+            "class_statuses": {
+                "atk": [
+                    "fest_th19_env_atk"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "pickpocket_monkey",
+            "ramming_wild_boar",
+            "blood_sucking_leech"
+        ],
+        "elite": "armored_hell_hound",
+        "boss": "beast_zanmu",
+        "statuses": {
+            "fest_th19_env": {
+                "name": "野獸大混戰",
+                "emoji": "💥",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dmg_taken_pct": 0.15
+                },
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "auto_attack",
+                            "mult": 0.1
+                        }
+                    ]
+                },
+                "desc": "場面一片混亂，受到的傷害 +15%；回合結束自動打一隻敵人 (ATK × 0.1) (🎪 活動環境)"
+            },
+            "fest_th19_env_atk": {
+                "name": "越亂越會打",
+                "emoji": "🥊",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dmg_taken_pct": -0.15
+                },
+                "desc": "攻擊手受到的傷害不增加：抵銷 +15% (🎪 活動環境)"
+            },
+            "fest_th19_blessing": {
+                "name": "獸王的證明",
+                "emoji": "👑",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "atk_pct": "value",
+                    "def_pct": "value"
+                },
+                "desc": "ATK 和 DEF 都提升 (法具)"
+            },
+            "fest_th19_ofuda": {
+                "name": "嗜血",
+                "emoji": "💉",
+                "good": true,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "lifesteal_pct": "value"
+                },
+                "desc": "打出的傷害有一部分回成 HP"
+            }
+        },
+        "enemies": {
+            "pickpocket_monkey": {
+                "name": "順手牽羊的猴子",
+                "emoji": "🐵",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "pickpocket_monkey_1",
+                        "name": "武器借我玩玩",
+                        "do": "attack_one",
+                        "mult": 1.2,
+                        "status": "debuff_atk",
+                        "status_value": 0.15,
+                        "turns": 2
+                    }
+                ],
+                "desc": "趁大家盯著擂台時摸走東西的猴子，得手了還會回頭扮鬼臉。15% 閃避普攻和單體招；「武器借我玩玩」打一位，打中 ATK −15% 2 回合。"
+            },
+            "ramming_wild_boar": {
+                "name": "煞不住車的大山豬",
+                "emoji": "🐗",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "ramming_wild_boar_1",
+                        "name": "一路撞到底",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "一開跑就停不下來的大山豬，沿路喊著「讓開讓開」，牠自己也很困擾。「一路撞到底」打全體。"
+            },
+            "blood_sucking_leech": {
+                "name": "血池來的大水蛭",
+                "emoji": "🩸",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "blood_sucking_leech_1",
+                        "name": "貼上來猛吸一口",
+                        "do": "attack_one",
+                        "mult": 1.5,
+                        "cd": 2
+                    }
+                ],
+                "desc": "從舊血池地獄爬上來的大水蛭，嫌地上的血太清淡，每咬一個人就要抱怨一次。「貼上來猛吸一口」打一位。"
+            },
+            "armored_hell_hound": {
+                "name": "穿鎧甲的地獄犬",
+                "emoji": "🐕",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "armored_hell_hound_1",
+                        "name": "咬住不放三連擊",
+                        "do": "attack_one",
+                        "mult": 0.6,
+                        "hits": 3
+                    },
+                    {
+                        "id": "armored_hell_hound_2",
+                        "name": "全副武裝大衝撞",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    }
+                ],
+                "desc": "三個組織都想拉攏的地獄犬，誰送的鎧甲牠都照穿，可是只聽自己肚子的話。「咬住不放三連擊」連打 3 下；「全副武裝大衝撞」打全體。"
+            },
+            "beast_zanmu": {
+                "name": "獸王・日白殘無",
+                "emoji": "🕳️",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "beast_zanmu_1",
+                        "name": "純靈彈",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "beast_zanmu_2",
+                        "name": "無心純靈彈",
+                        "do": "attack_one",
+                        "mult": 1.5,
+                        "status": "debuff_def",
+                        "status_value": 0.25,
+                        "turns": 2
+                    },
+                    {
+                        "id": "beast_zanmu_3",
+                        "name": "殘無之影",
+                        "do": "sanity",
+                        "value": 20,
+                        "cd": 6
+                    },
+                    {
+                        "id": "beast_zanmu_4",
+                        "name": "亡羊的王國",
+                        "do": "attack_all",
+                        "mult": 2,
+                        "phase2": true
+                    }
+                ],
+                "desc": "唆使三大組織同時攻上地面的人鬼，連自己會打輸都算在計畫裡。「純靈彈」打全體；「無心純靈彈」打一位，打中 DEF −25% 2 回合；「殘無之影」常識度 −20；「亡羊的王國」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_biten_staff",
+                    "美天的如意棒",
+                    "🧪",
+                    "自稱「幻想鄉的齊天大聖」的孫美天扛著跑的寶貝，湊近一看是一根兩頭開口的細長試管。她每次都很認真地喊它變長。"
+                ],
+                [
+                    "fest_enoko_bear_trap",
+                    "慧之子的捕獸夾",
+                    "🪤",
+                    "三頭慧之子套在手腕上的紅色捕獸夾，手掌一張一握，它也跟著一開一合。老山犬說握手是禮貌，可是到現在沒有人敢伸手。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_hisami_veil",
+                    "日狹美的紫花頭紗",
+                    "🪻",
+                    "豫母都日狹美用來遮住雙眼的紫花頭紗。明明看不見前面，被她追的人卻一個也跑不掉。戴上以後，總覺得背後有腳步聲。"
+                ],
+                [
+                    "fest_chiyari_fireball",
+                    "血槍的紫紅火球",
+                    "🔥",
+                    "天火人血槍身邊飄來飄去的紫紅色火球。抓一顆放進燈籠，照到哪裡都像舊血池地獄；拿來烤香腸也很快，只是會帶一點血的味道。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_empty_beast_throne",
+                    "空無一人的獸王寶座",
+                    "🪑",
+                    "三個組織搶得頭破血流的寶座，掀開布一看，從頭到尾都沒有人坐過。殘無說，這裡本來就不是留給畜生的，她等的是一個受妖怪們喜愛的人類。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th19_blessing_relic": {
+                "name": "獸王的證明",
+                "emoji": "👑",
+                "type": "blessing",
+                "passive": "fest_th19_blessing",
+                "values": [
+                    0.08,
+                    0.12,
+                    0.16
+                ],
+                "class": "atk",
+                "class_bonus": {
+                    "add": 0.04
+                },
+                "desc": "贏過整座獸王園才拿得到的證明，戴著的人連走路都有風。ATK、DEF +8／12／16%，⚔️ 攻擊手再 +4% (🎪 獸王異變)"
+            },
+            "fest_th19_ofuda_relic": {
+                "name": "血槍的一口",
+                "emoji": "💉",
+                "type": "ofuda",
+                "uses": [
+                    2,
+                    2,
+                    2
+                ],
+                "values": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th19_ofuda",
+                    "target": "allies",
+                    "value": "value"
+                },
+                "class": "atk",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "血槍分給大家的一口血池的血，打架時越打越有精神。全隊打出的傷害 20／25／30% 回成 HP 2 回合，可用 2 次 (🎪 獸王異變)"
+            }
+        },
+        "events": {
+            "fest_saki_barbecue": {
+                "type": "good",
+                "name": "早鬼請客的烤肉",
+                "emoji": "🍖",
+                "effect": {
+                    "do": "heal_all",
+                    "pct": 0.3
+                },
+                "text": "驪駒早鬼用力拍了拍你的背：「打得不錯嘛！我最欣賞有實力的傢伙，這頓算我的！」背有點痛，不過烤肉吃到飽。全隊回 30% HP。"
+            },
+            "fest_three_way_brawl": {
+                "type": "bad",
+                "name": "三方人馬的正中間",
+                "emoji": "💢",
+                "effect": {
+                    "do": "damage_all_pct",
+                    "pct": 0.15,
+                    "min_hp": 1
+                },
+                "text": "鬼傑組、勁牙組、剛欲同盟在路口撞個正著，三邊誰也不肯讓，而你們剛好站在正中間。等煙塵散去，大家身上都是腳印。全隊扣 15% HP。"
+            },
+            "fest_yuuma_leftover_spoils": {
+                "type": "special",
+                "name": "尤魔撿來的戰利品",
+                "emoji": "🐏",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "饕餮尤魔拖著一大袋東西走過來：「牠們打牠們的，我撿我的，這就叫坐收漁利。這件賣掉比吃掉划算，付錢就讓給你。」(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

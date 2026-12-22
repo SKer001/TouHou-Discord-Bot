@@ -1,0 +1,705 @@
+{
+    "id": "th17_animal_spirits",
+    "name": "獸靈異變",
+    "emoji": "🌪️",
+    "series": "TH17 東方鬼形獸",
+    "description": "人類靈求來了一位造形神，靈長園一夜之間站滿埴輪兵，吃了閉門羹的動物靈氣得天天在門口叫陣。旁邊的燒烤攤兩邊的生意都做，只是客人一言不合就掀桌，沒人敢留下來顧攤。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "primate_garden_grill",
+        "name": "靈長園門口的燒烤攤",
+        "emoji": "🍢",
+        "desc": "攤子就擺在靈長園的大門口，前面坐動物靈，後面站埴輪兵，中間是滋滋作響的鐵板。規矩只有一條：要打架可以，先結帳。",
+        "drops": [
+            "evt_squid",
+            "evt_corn",
+            "evt_eggplant",
+            "evt_coconut",
+            "evt_banana"
+        ],
+        "good": {
+            "text": "牛崎潤美扛著魷魚路過，說這批「輕得很」，放到你手上卻差點把手壓斷。她又順手送了幾顆椰子，每一顆都重得像石頭。",
+            "effect": {
+                "add": {
+                    "evt_squid": 2,
+                    "evt_coconut": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "驪駒早鬼從攤子前面跑過去，快得只看見一陣黑風。等招牌、菜單和籃子全部落地，裡面的東西已經少了好幾樣。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "燒烤攤的勸架店員",
+                "desc": "去靈長園門口的燒烤攤幫忙了 {n} 次，現在只要你舉起鍋鏟，狼靈和埴輪兵都會乖乖坐下。"
+            },
+            "ur": {
+                "name": "畜生界唯一的中立",
+                "desc": "去靈長園門口的燒烤攤幫忙了 {n} 次，三大組織的首領吵了一整晚，只有一件事意見相同：明天還是在你這裡吃。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "賽之河原、三途河、彼岸、畜生界一路走過去，別人是去打架，你是去顧攤子。"
+    },
+    "recipe_title": {
+        "desc": "鐵板、冰桶和燒陶的窯你都用得很順手，杖刀偶磨弓向袿姬大人回報：此人的廚房列為重點防守設施。"
+    },
+    "bestiary_title": {
+        "desc": "會咬的、會撞的、打碎了還會自己補好的，你全都見識過了。庭渡久侘歌在關口的名冊上替你記了一筆：平安回來。"
+    },
+    "items": [
+        {
+            "id": "evt_squid",
+            "name": "魷魚",
+            "emoji": "🦑",
+            "category": "material",
+            "desc": "三途河那頭運來的魷魚，聽說跟潤美養的古代魚當過鄰居，見過大場面。丟上鐵板會捲成一團，像在生悶氣。"
+        },
+        {
+            "id": "evt_corn",
+            "name": "玉米",
+            "emoji": "🌽",
+            "category": "material",
+            "desc": "攤子後面種的玉米，一顆一顆又黃又飽滿。磨弓每次經過都會停下來看很久，沒有人敢說她的盔甲長得很像。"
+        },
+        {
+            "id": "evt_eggplant",
+            "name": "茄子",
+            "emoji": "🍆",
+            "category": "material",
+            "desc": "紫得發亮的茄子，圓滾滾的很不好疊。戎瓔花硬是在賽之河原把它們堆成了塔，還帶著水子們一起鼓掌。"
+        },
+        {
+            "id": "evt_coconut",
+            "name": "椰子",
+            "emoji": "🥥",
+            "category": "material",
+            "desc": "殼硬得跟埴輪的腦袋差不多的椰子。狼靈堅持不用工具，要靠牙齒咬開，現在只能喝粥。"
+        },
+        {
+            "id": "evt_banana",
+            "name": "香蕉",
+            "emoji": "🍌",
+            "category": "material",
+            "desc": "靈長園裡人類靈的點心，一人一根，不准插隊。動物靈都說自己才不稀罕，眼睛卻一直盯著箱子。"
+        },
+        {
+            "id": "evt_beast_teppan",
+            "name": "動物靈的鐵板大拼盤",
+            "emoji": "🍳",
+            "category": "cuisine",
+            "desc": "魷魚、玉米、茄子一起上鐵板，撒下調味料的瞬間就開搶。吃得慢的只分到盤子，要是饕餮尤魔也在，連盤子都不會剩。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_coconut_ice",
+            "name": "靈長園冰鎮椰子水",
+            "emoji": "🧉",
+            "category": "cuisine",
+            "desc": "硬殼鑿一個洞，冰塊丟進去，抱著整顆椰子直接喝。畜生界的業風吹得人喉嚨發乾，久侘歌很認真地推薦大家多喝。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_kiln_banana",
+            "name": "埴輪窯烤香蕉",
+            "emoji": "🍯",
+            "category": "cuisine",
+            "desc": "借燒埴輪的窯來烤香蕉，奶油和糖在表面結成一層金黃的脆殼。袿姬說跟造形一樣，火候差一點就是另一件作品了。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_beast_teppan": {
+            "evt_squid": 1,
+            "evt_corn": 1,
+            "evt_eggplant": 1,
+            "mat_seasoning": 1
+        },
+        "evt_coconut_ice": {
+            "evt_coconut": 1,
+            "mat_ice": 1
+        },
+        "evt_kiln_banana": {
+            "evt_banana": 1,
+            "mat_butter": 1,
+            "mat_sugar": 1
+        }
+    },
+    "guests": {
+        "otter_spirit": {
+            "name": "水獺靈",
+            "emoji": "🦦",
+            "favorite": "evt_beast_teppan",
+            "hint": "牠說談判最怕餓肚子，想點一大盤滋滋作響、有海味又能大家一起搶的……",
+            "lines": {
+                "high": "（拍拍肚皮）今天的交涉大成功！來一份{order}，記在組長帳上！",
+                "mid": "{order}。別誤會，我是來打聽消息的，不是肚子餓。",
+                "low": "{order}……組長笑著跟我說「沒關係」，那才是最可怕的……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "鬼傑組的談判桌",
+                    "desc": "招待了 {n} 次水獺靈，牠們把秘密會議改到神社來開，議程只有一項：今天點什麼。"
+                },
+                "ur": {
+                    "name": "比組長還像組長",
+                    "desc": "端了 {n} 次鐵板大拼盤給水獺靈，牠們先向你鞠完躬，才想起來八千慧就站在旁邊。"
+                }
+            }
+        },
+        "eagle_spirit": {
+            "name": "鷹靈",
+            "emoji": "🦅",
+            "favorite": "evt_coconut_ice",
+            "hint": "牠說逆著業風飛了一整天，喉嚨乾得叫不出聲，想抱著一整顆冰冰的東西慢慢喝……",
+            "lines": {
+                "high": "（從屋頂俯衝下來）發現目標！{order}，誰都不准跟我搶！",
+                "mid": "{order}。盟主說等別人打完再去撿便宜，所以我現在很閒。",
+                "low": "{order}……撲了個空，還撞上埴輪的盾牌，嘴巴好痛……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "鷹靈的中途休息站",
+                    "desc": "招待了 {n} 次鷹靈，鳥居上永遠停著一整排，參拜客都以為是新的裝飾。"
+                },
+                "ur": {
+                    "name": "連盟主都來喝一杯",
+                    "desc": "端了 {n} 次冰鎮椰子水給鷹靈，尤魔聽說之後親自跑來，問能不能連攤子一起吸收掉。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th17"
+        }
+    },
+    "quests": [
+        {
+            "id": "primate_garden_grill_shift",
+            "name": "鍋鏟就是武器",
+            "type": "explore_location",
+            "target": "primate_garden_grill",
+            "count": 10,
+            "desc": "靈長園門口天天有人打架，燒烤攤天天有人賴帳。去顧攤 10 次，敢掀桌的就罰他洗鐵板。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "beast_realm_full_course",
+            "name": "弱肉強食的菜單",
+            "type": "cook_each",
+            "target": [
+                "evt_beast_teppan",
+                "evt_coconut_ice",
+                "evt_kiln_banana"
+            ],
+            "count": 1,
+            "desc": "畜生界的規矩是先搶先贏，所以菜一定要夠多。大拼盤、椰子水、烤香蕉各做一次，先把大家的嘴巴塞住。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_otter_spirit",
+            "name": "水獺靈的大生意",
+            "type": "serve_guest",
+            "target": "otter_spirit",
+            "count": 5,
+            "desc": "水獺靈說要談一筆「對雙方都有好處」的生意，結果坐下來就開始翻菜單。招待 5 次，生意的事牠自己會忘記。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_eagle_spirit",
+            "name": "鷹靈的降落許可",
+            "type": "serve_guest",
+            "target": "eagle_spirit",
+            "count": 5,
+            "desc": "鷹靈在高處盯上了神社的廚房，俯衝之前至少該先打聲招呼。招待 5 次，順便教牠從正門進來。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "no_table_flipping_banquet",
+            "name": "不准掀桌的宴席",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "動物靈只要嘴巴有東西就不會吵架，埴輪兵則堅持站在旁邊監督，說盯著牠們吃完也是任務。端出 30 份活動料理，別讓桌面空下來。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "mayumi_loyal_service",
+            "name": "埴輪兵長的忠誠心得",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "杖刀偶磨弓說，忠誠就是在主人開口之前把事情做好。照她的心得，端上客人最愛的料理 10 次。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "human_spirit_wish",
+            "name": "人類靈的求救方法",
+            "type": "gacha_pool",
+            "target": "th17",
+            "count": 50,
+            "desc": "靈長園的人類靈走投無路，拚命祈求，真的把造形神喚來了。向鬼形獸卡池祈願 50 次，看看會喚來誰。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "kutaka_morning_call",
+            "name": "強制早起的鳴叫",
+            "type": "daily",
+            "count": 5,
+            "desc": "庭渡久侘歌一大早就在石階上放聲啼叫，想賴床都不行。到神社報到 5 天，別輸給她頭上那隻小黃雞。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_beast_street_brawl",
+            "name": "畜生界街頭大亂鬥",
+            "type": "ura_kill",
+            "target": [
+                "biting_wolf_spirit",
+                "one_armed_haniwa",
+                "charging_bison_spirit"
+            ],
+            "count": 15,
+            "desc": "狼靈見人就咬，野牛靈見路就撞，埴輪兵只剩一隻手也照樣砍過來。在 🎪 活動關卡擺平 15 隻，拿糰子把牠們請走也算數。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_halt_haniwa_cavalry",
+            "name": "埴輪騎兵攔路中",
+            "type": "ura_kill",
+            "target": "haniwa_cavalry",
+            "count": 3,
+            "desc": "埴輪騎兵不用睡覺也不用吃草，碎了補一補又是一條好漢。打倒牠們 3 次，讓修補的人也有時間喘口氣。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_beast_keiki",
+            "name": "不會手軟的和平主義者",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "埴安神袿姬說只要動物靈肯尊重人類靈，大家就能共存，說這話時手上握著八把雕刻刀。打倒她 1 次。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_beast_realm_loot",
+            "name": "趁尤魔吃掉之前",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "饕餮尤魔什麼都能吸收，石頭、哨子、帽子一概不挑。趁她還沒開動，從裏世界搶回 3 件這場異變的寶物。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_shake_off_beast",
+            "name": "回家前先檢查肩膀",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "動物靈很喜歡搭便車，被牠們一路跟回神社可就麻煩了。成功撤離 3 次，過關口的時候請久侘歌幫忙看一下肩膀。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "業風中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "風吹得鈴繩亂響，肩膀上還坐著一隻來路不明的動物靈，你依然規規矩矩地拍了兩下手。"
+        },
+        {
+            "id": "resolver",
+            "name": "獸靈異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "你弄清楚了誰在求救、誰在說謊，也看清了笑得最客氣的那位組長，才是在背後牽線的人。"
+        },
+        {
+            "id": "one_grill_for_all",
+            "name": "讓獸與埴輪同桌的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "動物靈坐左邊，埴輪兵坐右邊，中間放一盤剛出窯的烤香蕉。這一頓飯，靈長園門口沒有人掀桌。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "動物靈附身",
+            "emoji": "🦴",
+            "desc": "我方受到的傷害 +15%、被打時反彈 8% 的傷害 (🛡️ 守護者再反彈 8%)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th17_env"
+            ],
+            "class_statuses": {
+                "guard": [
+                    "fest_th17_env_guard"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "biting_wolf_spirit",
+            "one_armed_haniwa",
+            "charging_bison_spirit"
+        ],
+        "elite": "haniwa_cavalry",
+        "boss": "beast_keiki",
+        "statuses": {
+            "fest_th17_env": {
+                "name": "動物靈附身",
+                "emoji": "🦴",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dmg_taken_pct": 0.15
+                },
+                "on": {
+                    "on_hit": [
+                        {
+                            "do": "reflect_pct",
+                            "value": 0.08
+                        }
+                    ]
+                },
+                "desc": "野性大發，受到的傷害 +15%，被打時反彈 8% 的傷害 (🎪 活動環境)"
+            },
+            "fest_th17_env_guard": {
+                "name": "駕馭野性",
+                "emoji": "🐾",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "on": {
+                    "on_hit": [
+                        {
+                            "do": "reflect_pct",
+                            "value": 0.08
+                        }
+                    ]
+                },
+                "desc": "守護者被打時再反彈 8% 的傷害 (🎪 活動環境)"
+            },
+            "fest_th17_blessing": {
+                "name": "饕餮的湯匙",
+                "emoji": "🥄",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "lifesteal_pct": "value",
+                    "atk_pct": 0.05
+                },
+                "desc": "ATK +5%，打出的傷害有一部分回成自己的 HP (法具)"
+            },
+            "fest_th17_ofuda": {
+                "name": "埴輪護身",
+                "emoji": "🪖",
+                "good": true,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "dmg_taken_pct": "-value"
+                },
+                "desc": "受到的傷害降低"
+            }
+        },
+        "enemies": {
+            "biting_wolf_spirit": {
+                "name": "見人就咬的狼靈",
+                "emoji": "🐺",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "biting_wolf_spirit_1",
+                        "name": "專咬護具",
+                        "do": "attack_one",
+                        "mult": 1.2,
+                        "status": "debuff_def",
+                        "status_value": 0.15,
+                        "turns": 2
+                    }
+                ],
+                "desc": "勁牙組出身的急性子，不問來歷也不分敵我，總之先咬一口再說。15% 閃避普攻和單體招；「專咬護具」打一位，打中 DEF −15% 2 回合。"
+            },
+            "one_armed_haniwa": {
+                "name": "少了一隻手的埴輪兵",
+                "emoji": "⚱️",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "one_armed_haniwa_1",
+                        "name": "單手迴旋斬",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "出窯時碰掉了一隻手，照樣天天站崗。袿姬想幫它補，它卻擔心補的時候沒人看門。「單手迴旋斬」打全體。"
+            },
+            "charging_bison_spirit": {
+                "name": "橫衝直撞的野牛靈",
+                "emoji": "🐂",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "charging_bison_spirit_1",
+                        "name": "來回橫衝",
+                        "do": "attack_one",
+                        "mult": 0.7,
+                        "hits": 2
+                    }
+                ],
+                "desc": "只會往前直直衝的野牛靈，轉彎對牠來說太難了，前面有牆就當成門。「來回橫衝」連打 2 下。"
+            },
+            "haniwa_cavalry": {
+                "name": "埴輪騎兵隊",
+                "emoji": "🐴",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "haniwa_cavalry_1",
+                        "name": "衝鋒破甲槍",
+                        "do": "attack_one",
+                        "mult": 1.4,
+                        "status": "debuff_def",
+                        "status_value": 0.2,
+                        "turns": 2
+                    },
+                    {
+                        "id": "haniwa_cavalry_2",
+                        "name": "陶蹄踏陣",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    }
+                ],
+                "desc": "人和馬一起捏、一起燒出來的騎兵，步伐整齊得像同一個人。跌碎了也不怕，後面那排馬上補位。「衝鋒破甲槍」打一位，打中 DEF −20% 2 回合；「陶蹄踏陣」打全體。"
+            },
+            "beast_keiki": {
+                "name": "獸靈・埴安神袿姬",
+                "emoji": "🎨",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "beast_keiki_1",
+                        "name": "圓形「正圓造形術」",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "beast_keiki_2",
+                        "name": "方形「方形造形術」",
+                        "do": "apply_self",
+                        "status": "buff_def",
+                        "status_value": 0.3,
+                        "turns": 3,
+                        "cd": 6
+                    },
+                    {
+                        "id": "beast_keiki_3",
+                        "name": "線形「線形造形術」",
+                        "do": "attack_one",
+                        "mult": 0.6,
+                        "hits": 3
+                    },
+                    {
+                        "id": "beast_keiki_4",
+                        "name": "造形惡魔",
+                        "do": "attack_all",
+                        "mult": 1.85,
+                        "phase2": true
+                    }
+                ],
+                "desc": "聽見人類靈的祈求而來的造形神，兩手握滿了雕刻刀。她不愛打架，但誰敢欺負人類靈，就得先問過她親手做的埴輪兵團。「圓形「正圓造形術」」打全體；「方形「方形造形術」」自己 DEF +30% 3 回合；「線形「線形造形術」」連打 3 下；「造形惡魔」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_eika_stone_tower",
+                    "瓔花疊的小石塔",
+                    "🪨",
+                    "戎瓔花在賽之河原壘起來的小石塔，怎麼搖都搖不倒。她說秘訣是先倒過幾百次，每倒一次就當成新的一場比賽，一點都不無聊。"
+                ],
+                [
+                    "fest_kutaka_whistle",
+                    "久侘歌的引路哨",
+                    "🐥",
+                    "庭渡久侘歌掛在身上的哨子，吹一聲，迷路的幽靈就會自己排好隊。小黃雞也跟著排，而且一定要排第一個。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_saki_hat",
+                    "早鬼的牛仔帽",
+                    "🤠",
+                    "勁牙組組長的招牌帽子，帽簷被風吹得有點翹。戴上之後兩條腿會自己跑起來，停下來的時候通常已經在別人的地盤了。"
+                ],
+                [
+                    "fest_yachie_scale",
+                    "八千慧的龍鱗",
+                    "🐊",
+                    "吉弔八千慧的尾巴上掉下來的龍鱗，摸起來又冰又滑。拿著它說話，對方會忽然不想反駁，還會主動幫你倒茶。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_primate_garden_idol",
+                    "託付世界的偶像",
+                    "🗿",
+                    "靈長園的人類靈把所有心願都寄託在上面的偶像，出自袿姬的雕刻刀。摸起來還留著窯火的餘溫，好像隨時會睜開眼睛。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th17_blessing_relic": {
+                "name": "饕餮的湯匙",
+                "emoji": "🥄",
+                "type": "blessing",
+                "passive": "fest_th17_blessing",
+                "values": [
+                    0.08,
+                    0.12,
+                    0.16
+                ],
+                "class": "atk",
+                "class_bonus": {
+                    "add": 0.04
+                },
+                "desc": "尤魔吃遍各種東西的大湯匙，打到什麼就吃掉一口。ATK +5%，打出的傷害 8／12／16% 回成自己的 HP，⚔️ 攻擊手再 +4% (🎪 獸靈異變)"
+            },
+            "fest_th17_ofuda_relic": {
+                "name": "埴輪兵的護衛",
+                "emoji": "🪖",
+                "type": "ofuda",
+                "uses": [
+                    2,
+                    2,
+                    2
+                ],
+                "values": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th17_ofuda",
+                    "target": "allies",
+                    "value": "value"
+                },
+                "class": "guard",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "磨弓帶著埴輪兵團站到前面，兩回合內誰都別想靠近。全隊受到的傷害 −20／25／30% 2 回合，可用 2 次 (🎪 獸靈異變)"
+            }
+        },
+        "events": {
+            "fest_urumi_fish_soup": {
+                "type": "good",
+                "name": "潤美的古代魚湯",
+                "emoji": "🐟",
+                "effect": {
+                    "do": "heal_all",
+                    "pct": 0.3
+                },
+                "text": "牛崎潤美端來一大鍋古代魚湯：「多吃魚肉，身體才會棒！」魚大得有一半露在鍋子外面，大家圍著喝到見底。全隊回 30% HP。"
+            },
+            "fest_yachie_smile": {
+                "type": "bad",
+                "name": "八千慧的客氣話",
+                "emoji": "🐢",
+                "effect": {
+                    "do": "cooldown_all",
+                    "value": 1
+                },
+                "text": "吉弔八千慧彬彬有禮地打了聲招呼，大家忽然覺得戰鬥好麻煩，連符卡都懶得唸完。等她走遠了，才想起來剛剛應該生氣。全隊符卡冷卻 +1。"
+            },
+            "fest_saki_recruit": {
+                "type": "special",
+                "name": "勁牙組的入組贈品",
+                "emoji": "🐎",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "驪駒早鬼一掌拍在貨箱上：「加入勁牙組，這個就送你！不加入？那就付錢，爽快一點！」她的部下在旁邊拚命點頭。(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

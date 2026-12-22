@@ -14,7 +14,7 @@ import secrets
 from datetime import datetime, timezone
 
 from Database.User_DB_Manager import connect, _ensure_user, _load_inventory, calc_exp_change, add_player_stat, add_quest_stats
-from Database.Economy_DB_Manager import _active_events   # 🎪 進行中的活動 (過期的會在這裡結束)
+from Database.Economy_DB_Manager import _active_events, get_events_overview   # 🎪 進行中的活動 (過期的會在這裡結束)
 from Database.ura import bestiary, data, rules, run as R
 from Utils import card_cache
 from Utils.character_data import apply_current_names   # 錯誤訊息的卡名用目前的角色檔
@@ -72,6 +72,11 @@ async def _live_fests(db, now: datetime | None) -> list[str]:
 # =========================================================
 # 📖 讀取
 # =========================================================
+async def live_fests(now: datetime | None = None) -> list[str]:
+    """現在進行中、有裏世界內容的活動 id (📖 狀態表用)"""
+    return [o["event"]["id"] for o in await get_events_overview(now) if o["status"] == "active" and isinstance(o["event"].get("ura"), dict)]
+
+
 async def get_run(user_id: int) -> dict | None:
     """{"rev", "state" (dict), "channel_id", "message_id"}；沒有進行中的一局 ➔ None"""
     async with connect() as db:

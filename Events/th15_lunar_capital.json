@@ -1,0 +1,703 @@
+{
+    "id": "th15_lunar_capital",
+    "name": "月都異變",
+    "emoji": "🌏",
+    "series": "TH15 東方紺珠傳",
+    "description": "月之都打算搬到地上來，月兔部隊搶先在妖怪之山的湖上紮了營。偵察沒什麼進展，肚子倒是每天準時餓。伙房裡只剩負責「試吃」的鈴瑚，罐頭開得比飯煮得快，急需人手。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "moon_rabbit_field_kitchen",
+        "name": "月兔前線基地的伙房",
+        "emoji": "⛺",
+        "desc": "妖怪之山湖上的前線基地，帳篷裡飄著罐頭和糯米的味道。清蘭休息時間都在搗年糕，鈴瑚休息時間都在吃年糕，誰願意來煮飯都歡迎。",
+        "drops": [
+            "evt_moon_ration",
+            "evt_dried_vegetable",
+            "evt_dream_berry",
+            "evt_konpeito",
+            "evt_moon_glutinous_rice"
+        ],
+        "good": {
+            "text": "清蘭一邊搗年糕一邊聊天，聊著聊著把倉庫的位置說溜了嘴。你抱走糯米和一把金平糖，她還揮著杵跟你說再見。",
+            "effect": {
+                "add": {
+                    "evt_moon_glutinous_rice": 2,
+                    "evt_konpeito": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "鈴瑚說要「清點情報」，把你的籃子從頭翻到尾，還回來的時候輕了不少。她鼓著臉頰，堅持這是軍事機密。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "伙房的二等兵",
+                "desc": "去月兔前線基地的伙房幫忙了 {n} 次，領到一條繡著老鷹的圍裙，薪水跟清蘭一樣低。"
+            },
+            "ur": {
+                "name": "月兔部隊的炊事長",
+                "desc": "去月兔前線基地的伙房幫忙了 {n} 次，清蘭屋和鈴瑚屋同時來挖角，開的條件都是糰子吃到飽。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "大搖大擺走進月兔的前線基地，還在伙房添了飯。清蘭到現在都以為你是新來的砲灰。"
+    },
+    "recipe_title": {
+        "desc": "難吃的罐頭、夢裡的果子和行軍用的金平糖全被你煮成了好菜，鈴瑚的情報報告寫滿了試吃心得。"
+    },
+    "bestiary_title": {
+        "desc": "從夢裡的惡夢到靜海上的仙靈，你一個不漏地交過手了。哆來咪把這一夜收進夢日記，旁邊註記：「真可憐啊……我是說對方。」"
+    },
+    "items": [
+        {
+            "id": "evt_moon_ration",
+            "name": "月兔軍的罐頭",
+            "emoji": "🥫",
+            "category": "material",
+            "desc": "月之都配給的罐頭，標籤上只寫著「營養」兩個字。月兔說味道就跟命令一樣，吞下去就對了。"
+        },
+        {
+            "id": "evt_dried_vegetable",
+            "name": "乾燥蔬菜",
+            "emoji": "🥦",
+            "category": "material",
+            "desc": "泡了水就會胖回原樣的軍用蔬菜。清蘭有一次忘了先泡水就整包吃下去，那天的偵察報告一個字都沒寫。"
+        },
+        {
+            "id": "evt_dream_berry",
+            "name": "夢裡摘的藍果子",
+            "emoji": "💙",
+            "category": "material",
+            "desc": "只能在夢裡摘到的藍色果子，醒來時要緊緊握著才帶得回來。哆來咪說不可以貪心，拿太多會睡過頭。"
+        },
+        {
+            "id": "evt_konpeito",
+            "name": "金平糖",
+            "emoji": "⭐",
+            "category": "material",
+            "desc": "塞在行軍包最底層的小零食，搖起來沙沙響，像一袋縮小的星星。規定要留到最後才吃，通常撐不過第一天。"
+        },
+        {
+            "id": "evt_moon_glutinous_rice",
+            "name": "月搗糯米",
+            "emoji": "⚪",
+            "category": "material",
+            "desc": "月兔用杵一下一下搗出來的糯米，黏得杵都拔不起來。清蘭說秘訣是「什麼都不要想」，這一點她很拿手。"
+        },
+        {
+            "id": "evt_field_risotto",
+            "name": "月兔軍的野戰燉飯",
+            "emoji": "🍛",
+            "category": "cuisine",
+            "desc": "把罐頭和乾燥蔬菜倒進白米裡，用行軍鍋一口氣燉到底。賣相像月球表面，聞到香味的月兔卻全都擅自離開了崗位。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_dream_milkshake",
+            "name": "做好夢的藍果子奶昔",
+            "emoji": "🥤",
+            "category": "cuisine",
+            "desc": "藍果子、牛奶和冰塊打成的奶昔，顏色像快要天亮的夢。睡前喝一杯，惡夢不敢靠近，唯一的副作用是賴床。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_konpeito_mochi",
+            "name": "星星金平糖麻糬",
+            "emoji": "🌟",
+            "category": "cuisine",
+            "desc": "剛搗好的糯米麻糬滾上一圈金平糖，咬下去又軟又脆。清蘭屋和鈴瑚屋都說這是自家招牌，為此吵了一整個下午。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_field_risotto": {
+            "evt_moon_ration": 1,
+            "evt_dried_vegetable": 1,
+            "mat_rice": 1
+        },
+        "evt_dream_milkshake": {
+            "evt_dream_berry": 1,
+            "mat_milk": 1,
+            "mat_ice": 1
+        },
+        "evt_konpeito_mochi": {
+            "evt_konpeito": 1,
+            "evt_moon_glutinous_rice": 1
+        }
+    },
+    "guests": {
+        "slacking_moon_soldier": {
+            "name": "偷懶的月兔士兵",
+            "emoji": "🐰",
+            "favorite": "evt_field_risotto",
+            "hint": "她說罐頭直接吃又冷又硬，要是能跟白米一起煮得熱騰騰的，什麼情報都可以招……",
+            "lines": {
+                "high": "報告！地上今日無異狀，所以本兔要{order}，加大！",
+                "mid": "{order}。要是隊長用心靈感應找我，就說我在偵察菜單。",
+                "low": "{order}……站了一整天的哨，連耳朵都立不起來了……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "月兔的摸魚據點",
+                    "desc": "招待了 {n} 次偷懶的月兔士兵，神社在月兔的地圖上被標成「需要長期觀察」。"
+                },
+                "ur": {
+                    "name": "讓月兔想退伍的人",
+                    "desc": "端了 {n} 次野戰燉飯給偷懶的月兔士兵，整個小隊正在認真討論怎麼留在地上。"
+                }
+            }
+        },
+        "torch_hell_fairy": {
+            "name": "舉火把的地獄妖精",
+            "emoji": "🔥",
+            "favorite": "evt_dream_milkshake",
+            "hint": "她說火把舉了一路，連頭髮都烤得燙燙的，好想來一杯冰冰的、甜甜的東西……",
+            "lines": {
+                "high": "（火把轉了三圈）嘻嘻，地獄才沒有這種好東西！我要{order}！",
+                "mid": "{order}。火把先借放一下，別一直盯著看喔，會變得怪怪的。",
+                "low": "{order}……今天的瘋狂額度用完了，我只想坐著……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "地獄火把的寄放處",
+                    "desc": "招待了 {n} 次舉火把的地獄妖精，院子裡插滿了火把，參拜客看久了都笑得有點奇怪。"
+                },
+                "ur": {
+                    "name": "地獄女神認證好店",
+                    "desc": "端了 {n} 次藍果子奶昔給舉火把的地獄妖精，赫卡提亞送來一件同款怪T恤，請你務必穿著營業。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th15"
+        }
+    },
+    "quests": [
+        {
+            "id": "moon_rabbit_kitchen_duty",
+            "name": "混進月兔的伙房",
+            "type": "explore_location",
+            "target": "moon_rabbit_field_kitchen",
+            "count": 10,
+            "desc": "清蘭不小心把基地的位置說出來了，那就大方地走進去吧。到伙房幫忙 10 次，沒有人會懷疑端著鍋子的人。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "moon_ration_makeover",
+            "name": "難吃罐頭改造計畫",
+            "type": "cook_each",
+            "target": [
+                "evt_field_risotto",
+                "evt_dream_milkshake",
+                "evt_konpeito_mochi"
+            ],
+            "count": 1,
+            "desc": "月之都的罐頭實在太難吃了。燉飯、奶昔、麻糬各做一次，讓月兔明白地上為什麼值得搬過來。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_slacking_moon_soldier",
+            "name": "擅離職守的客人",
+            "type": "serve_guest",
+            "target": "slacking_moon_soldier",
+            "count": 5,
+            "desc": "任務單上寫著「觀察地上的飲食」，偷懶的月兔士兵觀察得特別認真。招待 5 次，幫她把報告湊滿。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_torch_hell_fairy",
+            "name": "請勿直視火把",
+            "type": "serve_guest",
+            "target": "torch_hell_fairy",
+            "count": 5,
+            "desc": "舉火把的地獄妖精站在拜殿前東張西望。招待 5 次，記得先請她把火把放到水桶旁邊。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "rival_dango_shops",
+            "name": "糰子店老闆的偵察",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "清蘭和鈴瑚都想知道神社的生意為什麼這麼好。端出 30 份活動料理，讓她們排在隊伍裡一邊偷學一邊吃。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "sagume_silent_order",
+            "name": "不能說出口的點餐",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "稀神探女一開口，想吃的東西就會變成別道菜，所以她只肯比手勢。在客人說出來之前端上最愛的料理 10 次。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "lunatic_kingdom_wish",
+            "name": "月面方向的祈願",
+            "type": "gacha_pool",
+            "target": "th15",
+            "count": 50,
+            "desc": "對著月亮許願有點危險，純狐聽到了會以為你在跟嫦娥說話。改向紺珠傳卡池祈願 50 次，比較安全。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "doremy_dream_diary",
+            "name": "哆來咪的夢日記",
+            "type": "daily",
+            "count": 5,
+            "desc": "哆來咪在夢日記裡替你畫了一頁簽到格，醒來之後記得過來蓋章。到神社報到 5 天，夢裡來的不算。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_dreamful_path_sweep",
+            "name": "夢境通道大掃除",
+            "type": "ura_kill",
+            "target": [
+                "drifting_nightmare",
+                "lunar_rover",
+                "moon_rabbit_assault"
+            ],
+            "count": 15,
+            "desc": "通往月面的夢裡塞滿了惡夢、迷路的探查車和急著立功的突擊兵。在 🎪 活動關卡把牠們打退 15 隻，勸走的也算。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_dilute_pure_fairies",
+            "name": "妖精純度過高",
+            "type": "ura_kill",
+            "target": "purified_fairy_legion",
+            "count": 3,
+            "desc": "被純化的妖精不怕痛也不聽勸，腦袋裡只剩打架這件事。打倒妖精軍團 3 次，把她們稀釋回平常調皮的樣子。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_lunar_junko",
+            "name": "靜海上的無名仙靈",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "純狐為了找嫦娥報仇，帶著滿天彈幕站上了靜海。打倒她 1 次，中彈時會被她笑得很慘，請先做好心理準備。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_sea_of_tranquility_finds",
+            "name": "靜海撿到的東西",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "吃剩的竹籤、單翼的羽毛、還在燒的火炬……從裏世界帶回 3 件這場異變的東西。月兔說沒登記的都不算他們的。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_wake_from_dream_moon",
+            "name": "記得把自己叫醒",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "在夢裡的月之都逛太久，會忘記身體還躺在被窩裡。成功撤離 3 次，哆來咪會在出口幫你數羊，倒著數。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "夢境中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "明明記得自己投過賽錢，醒來才發現還躺在被窩裡。哆來咪說夢裡的誠意她可以作證。"
+        },
+        {
+            "id": "resolver",
+            "name": "月都異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "你穿過夢裡的月之都，在靜海上見到了向嫦娥尋仇的仙靈，並且說服她今天先到這裡。"
+        },
+        {
+            "id": "quiet_moon",
+            "name": "讓靜海安靜下來的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "月兔收起了帳篷，純狐收起了殺意，探女也終於可以放心地不說話。這一切都從一鍋野戰燉飯開始。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "夢境",
+            "emoji": "💭",
+            "desc": "我方閃避 +10%、普攻和單體招 15% 打空 (🔍 斥候不會打空)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th15_env"
+            ],
+            "class_statuses": {
+                "scout": [
+                    "fest_th15_env_scout"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "drifting_nightmare",
+            "lunar_rover",
+            "moon_rabbit_assault"
+        ],
+        "elite": "purified_fairy_legion",
+        "boss": "lunar_junko",
+        "statuses": {
+            "fest_th15_env": {
+                "name": "夢境",
+                "emoji": "💭",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dodge_pct": 0.1,
+                    "miss_pct": 0.15
+                },
+                "desc": "在夢裡什麼都輕飄飄的，閃避 +10%，普攻、單體招 15% 打空 (🎪 活動環境)"
+            },
+            "fest_th15_env_scout": {
+                "name": "清醒夢",
+                "emoji": "👓",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "miss_pct": -0.15
+                },
+                "desc": "斥候在夢裡也很清醒：抵銷 15% 打空 (🎪 活動環境)"
+            },
+            "fest_th15_blessing": {
+                "name": "清蘭的異次元彈",
+                "emoji": "🔫",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "auto_attack",
+                            "mult": "value"
+                        }
+                    ]
+                },
+                "desc": "每回合結束自動打一隻敵人 (法具)"
+            },
+            "fest_th15_ofuda": {
+                "name": "好夢",
+                "emoji": "🛏️",
+                "good": true,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "relic",
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "heal_lowest_pct",
+                            "value": "value"
+                        }
+                    ]
+                },
+                "desc": "回合結束幫血最少的隊友回 HP"
+            }
+        },
+        "enemies": {
+            "drifting_nightmare": {
+                "name": "飄來飄去的惡夢",
+                "emoji": "🌫️",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "drifting_nightmare_1",
+                        "name": "蓋住眼睛的夢霧",
+                        "do": "attack_one",
+                        "mult": 1,
+                        "status": "night_blind",
+                        "status_value": 0.2,
+                        "turns": 2,
+                        "cd": 3
+                    }
+                ],
+                "desc": "從夢日記的書頁裡溜出來的惡夢，趕也趕不走，專門挑眼皮快闔上的人下手。15% 閃避普攻和單體招；「蓋住眼睛的夢霧」打一位，打中 🦉 夜盲 2 回合 (普攻、單體招 20% 打空)。"
+            },
+            "lunar_rover": {
+                "name": "迷路的月面探查車",
+                "emoji": "🛰️",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "lunar_rover_1",
+                        "name": "全方位障礙排除",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "月之都派到地上的探查車，開著開著開進了夢裡，現在把所有會動的東西都登記成障礙物。「全方位障礙排除」打全體。"
+            },
+            "moon_rabbit_assault": {
+                "name": "月兔突擊兵",
+                "emoji": "🎖️",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "moon_rabbit_assault_1",
+                        "name": "著陸即突襲",
+                        "do": "attack_one",
+                        "mult": 1.5,
+                        "cd": 2
+                    }
+                ],
+                "desc": "清蘭和鈴瑚的同袍，深信這次立了功就能加薪，喊著口號就衝過來了。「著陸即突襲」打一位。"
+            },
+            "purified_fairy_legion": {
+                "name": "被純化的妖精軍團",
+                "emoji": "⚗️",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "purified_fairy_legion_1",
+                        "name": "不含雜質的一撞",
+                        "do": "attack_one",
+                        "mult": 1.4,
+                        "status": "debuff_def",
+                        "status_value": 0.2,
+                        "turns": 2
+                    },
+                    {
+                        "id": "purified_fairy_legion_2",
+                        "name": "純度破表總攻擊",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    }
+                ],
+                "desc": "被純狐純化過的妖精，貪玩和三心二意都不見了，只剩下滿出來的生命力和往前衝。「不含雜質的一撞」打一位，打中 DEF −20% 2 回合；「純度破表總攻擊」打全體。"
+            },
+            "lunar_junko": {
+                "name": "月都・純狐",
+                "emoji": "🟣",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "lunar_junko_1",
+                        "name": "殺意的百合",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "lunar_junko_2",
+                        "name": "掌上的純光",
+                        "do": "attack_one",
+                        "mult": 1.5,
+                        "status": "burn",
+                        "turns": 2
+                    },
+                    {
+                        "id": "lunar_junko_3",
+                        "name": "純粹的狂氣",
+                        "do": "apply_party",
+                        "status": "debuff_def",
+                        "status_value": 0.2,
+                        "turns": 2,
+                        "cd": 6
+                    },
+                    {
+                        "id": "lunar_junko_4",
+                        "name": "用於殺人的純粹彈幕",
+                        "do": "attack_all",
+                        "mult": 1.6,
+                        "phase2": true
+                    }
+                ],
+                "desc": "為了向嫦娥復仇而來的仙靈，能把任何東西純化到只剩本質。她笑得很從容，因為復仇的機會要多少有多少。「殺意的百合」打全體；「掌上的純光」打一位，打中 🔥 燒傷 2 回合；「純粹的狂氣」全隊 DEF −20% 2 回合；「用於殺人的純粹彈幕」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_ringo_skewer",
+                    "鈴瑚吃剩的竹籤",
+                    "🍡",
+                    "鈴瑚吃完糰子留下的竹籤，數量多到可以搭一座帳篷。握在手上力氣會變大一點，肚子也會莫名其妙地餓起來。"
+                ],
+                [
+                    "fest_sagume_feather",
+                    "孤翼白鷺的羽毛",
+                    "🪶",
+                    "從稀神探女背後那片單翼落下的白羽毛。拿它來寫願望，好像會往相反的方向實現，所以她搖了搖頭，要你什麼都別寫。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_clownpiece_torch",
+                    "克勞恩皮絲的火炬",
+                    "🔦",
+                    "地獄妖精高高舉著的火炬，紫紅色的火焰怎麼吹都不會熄。盯著看太久會想大笑、跳舞、順便惡作劇，請收在看不見的地方。"
+                ],
+                [
+                    "fest_welcome_hell_shirt",
+                    "地獄女神的怪T恤",
+                    "👕",
+                    "赫卡提亞的招牌露肩T恤，胸口大大印著「Welcome HELL」。料子像路邊攤貨，穿的人卻有三副身體，所以沒有人敢笑。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_home_star_reflection",
+                    "倒映在靜海的故鄉",
+                    "🌏",
+                    "從月面的靜海舀起的一捧水，水面上映著遠方那顆藍色的故鄉之星。純狐看了很久都沒有說話，那一刻，月亮上真的很安靜。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th15_blessing_relic": {
+                "name": "清蘭的異次元彈",
+                "emoji": "🔫",
+                "type": "blessing",
+                "passive": "fest_th15_blessing",
+                "values": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "class": "scout",
+                "class_bonus": {
+                    "add": 0.15
+                },
+                "desc": "清蘭從異次元射出來的子彈，不用瞄準也會自己飛出去。每回合結束自動打一隻敵人 (ATK × 0.3／0.4／0.5)，🔍 斥候再 +0.15 (🎪 月都異變)"
+            },
+            "fest_th15_ofuda_relic": {
+                "name": "哆來咪的好夢枕",
+                "emoji": "🛏️",
+                "type": "ofuda",
+                "uses": [
+                    2,
+                    2,
+                    2
+                ],
+                "values": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th15_ofuda",
+                    "target": "allies",
+                    "value": "value"
+                },
+                "class": "sup",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "枕著它就會做好夢，惡夢全被哆來咪吃掉了。全隊 2 回合內，每回合結束各幫血最少的隊友回 3／4／5% HP，可用 2 次 (🎪 月都異變)"
+            }
+        },
+        "events": {
+            "fest_doremy_nap": {
+                "type": "good",
+                "name": "哆來咪的午睡邀請",
+                "emoji": "🐑",
+                "effect": {
+                    "do": "heal_all",
+                    "pct": 0.3
+                },
+                "text": "哆來咪鋪好了一排枕頭，請大家先躺一下：「惡夢由我吃掉，請放心。」醒來的時候，傷口已經不痛了。全隊回 30% HP。"
+            },
+            "fest_frozen_lunar_capital": {
+                "type": "bad",
+                "name": "凍結的月之都",
+                "emoji": "🏯",
+                "effect": {
+                    "do": "sanity",
+                    "floor_mult": -3
+                },
+                "text": "誤闖了夢裡的月之都，長長的街道安靜得像結了冰。你們走過同一個轉角三次，每次都覺得背後多了一個人的腳步聲。"
+            },
+            "fest_joon_shopping": {
+                "type": "special",
+                "name": "依神女苑的購物邀約",
+                "emoji": "💍",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "依神女苑晃著滿手的戒指，把寶物一件一件排開：「猶豫什麼？今天不買，你會後悔一輩子。」回過神來，你的手已經伸進錢包了。(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

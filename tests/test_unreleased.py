@@ -123,10 +123,10 @@ async def child():
     hidden_ev = {k for k, d in raw.items() if hidden_event(d)}
     evs = ev_mod.load_events()
     print(f"[{MODE}] 活動 {sorted(raw)}；這一輪藏起來 {sorted(hidden_ev)}")
-    if "th07" in hidden_pools and "th07_spring_snow" in raw:
-        check("spring snow hidden with th07", "th07_spring_snow" in hidden_ev)
-    if "th08" in hidden_pools and "th08_endless_night" in raw:   # 🌙 永夜異變 (2026-12-17) 跟著永夜抄卡池
-        check("endless night hidden with th08", "th08_endless_night" in hidden_ev)
+    for eid, d in raw.items():   # 每一代的活動都跟著自己的卡池 (th07_spring_snow ➔ th07…)
+        src = ((d.get("gacha") or {}).get("pool") or {}).get("from")
+        check(f"{eid} pool is its own generation", src == eid[:4])
+        check(f"{eid} hidden with its pool", (eid in hidden_ev) == (src in hidden_pools))
     check("load_events", set(evs) == set(raw) - hidden_ev)
     check("ura fests", set(ura_data.fests()) == set(evs))
     check("no titles for hidden events", not any(eid in t for eid in hidden_ev for t in td.TITLES))

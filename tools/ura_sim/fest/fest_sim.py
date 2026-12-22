@@ -1,6 +1,7 @@
 """🎪 活動關卡模擬 (2026-12-07 春雪異變建檔用；2026-12-17 加永夜異變)：活動進行中出發，一局能做多少裏世界活動任務、活動關卡跟紅霧異變比強度
 
-用法 (在專案根目錄)：python tools/ura_sim/fest/fest_sim.py [每格局數，預設 300] [輸出前綴]
+用法 (在專案根目錄)：python tools/ura_sim/fest/fest_sim.py [每格局數，預設 300] [輸出前綴] [只跑名稱有這幾個字的 / all]
+  all = 每個活動檔各跑兩種玩法，印成一張表 (2026-12-22；直接讀 Events/，新增活動不用改)
 輸出 tools/ura_sim/fest/out/<前綴>_out.txt / .json (不要 commit)。
 - 自動玩家跟 tools/ura_sim/spells.py 一樣 (選門、放符卡、用道具)，另外：
   - 撤離：打完第 EVAC 區的 BOSS 就撤離 (一般玩家不會一直往下打)；全滅 / 常識度歸零就是失敗。
@@ -144,13 +145,25 @@ def finish_rate(rows, runs, k, trials=4000, seed=7):
     return got / trials
 
 
-def all_rate(rows, runs, trials=4000, seed=7):
+def all_rate(rows, runs, trials=4000, seed=7, skip="treasure_drop"):
+    """5 個任務全做完的機率；skip="treasure" = 當作會留位置撿活動寶物 (照掉落數算)"""
     rng = random.Random(seed)
     got = 0
     for _ in range(trials):
         picks = [rng.choice(rows) for _ in range(runs)]
-        got += all(sum(p[k] for p in picks) >= QUESTS[k] for k in QUESTS if k != "treasure_drop")
+        got += all(sum(p[k] for p in picks) >= QUESTS[k] for k in QUESTS if k != skip)
     return got / trials
+
+
+def print_table(res):
+    """all 模式：一個活動一行，兩種玩法並排 (7 局 = 活動一輪 7 天、一天 1 局)"""
+    cell = {}
+    for r in res:
+        ev, how = r["name"].split("｜")
+        m = {k: statistics.mean(x[k] for x in r["rows"]) for k in ("normal", "elite", "boss", "evac")}
+        cell.setdefault(ev, []).append(f"{m['evac']:.0%} | {m['normal']:.1f} / {m['elite']:.1f} / {m['boss']:.2f} | {all_rate(r['rows'], 7, skip='treasure'):.0%} | {all_rate(r['rows'], 14, skip='treasure'):.0%}")
+    out = ["| 活動 | 一般隊 (打完第 3 區撤離) 撤離成功 | 一局打倒 小怪 / 精英 / BOSS | 7 局做完 5 個裏世界任務 | 14 局 | 強隊 (打完第 5 區撤離) 撤離成功 | 小怪 / 精英 / BOSS | 7 局 | 14 局 |", "|" + "---|" * 9]
+    print("\n".join(out + [f"| {ev} | " + " | ".join(c) + " |" for ev, c in cell.items()]))
 
 
 M, S = 0.65, 0.9
@@ -184,6 +197,16 @@ KEEP = [   # 背包滿了也撿活動寶物 (驗證「帶出寶物」偏少是�
 
 ONLY = sys.argv[3] if len(sys.argv) > 3 else ""   # 只跑名稱有這幾個字的
 
+if ONLY == "all":
+    CASES, KEEP, ONLY = [], [], ""
+    for fn in sorted(os.listdir(os.path.join(ROOT, "Events"))):
+        if fn.endswith(".json"):
+            ev = json.load(open(os.path.join(ROOT, "Events", fn), encoding="utf-8"))
+            CASES += [(f"{ev['name']}｜一般隊 第3區撤離", A, "一般", ev["id"], 3, True), (f"{ev['name']}｜強隊 第5區撤離", D, "重裝", ev["id"], 5, True)]
+    TABLE = True
+else:
+    TABLE = False
+
 if __name__ == "__main__":
     jobs = [(n, t, b, f, z, p, 9000 + (i % 4)) for i, (n, t, b, f, z, p) in enumerate(CASES) if not ONLY or ONLY in n]
     jobs += [(n, t, b, f, z, p, 9001 + i % 3, True) for i, (n, t, b, f, z, p) in enumerate(KEEP) if not ONLY or ONLY in n]   # 春雪 / 紅霧 / 永夜同一組 seed
@@ -191,6 +214,9 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(max_workers=int(os.environ.get("SIM_WORKERS", 8)), max_tasks_per_child=1) as ex:
         res = list(ex.map(job, jobs))
     json.dump(res, open(os.path.join(HERE, "out", f"{PREFIX}_out.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    if TABLE:
+        print_table(res)
+        sys.exit()
     lines = []
     for r in res:
         rows = r["rows"]

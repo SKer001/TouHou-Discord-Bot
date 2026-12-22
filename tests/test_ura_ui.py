@@ -344,8 +344,18 @@ async def main():
     t = texts(await fake_settle_render(st))
     check("settle failed", "迷失在第" in t and "完整度 −0.1" in t)
     # 狀態表 / 商店 / 倉庫
-    view = ui.LayoutView(); view.add_item(UC.build_status_table()); limits(view, "status table")
-    check("status table has all", all(s["name"] in texts(view) for k, s in data.statuses().items() if not k.startswith("_")))
+    # 📖 狀態表：活動限定的狀態只列指定的活動 (2026-12-22：活動有 14 個，全部列會超過 4,000 字)
+    fest_sts = {f: set(d.get("statuses") or {}) for f, d in data.fests().items()}
+    every = {k for k in data.statuses() if not k.startswith("_")}
+    lines = lambda v: set(texts(v).split("\n"))
+    row = lambda k: f"{data.statuses()[k].get('emoji', '')} **{data.statuses()[k]['name']}**：{data.statuses()[k].get('desc', '')}"
+    for show in ([], *[[f] for f in data.fests()]):
+        view = ui.LayoutView(); view.add_item(UC.build_status_table(show)); limits(view, f"status table {show}")
+        want = every - set().union(*[s for f, s in fest_sts.items() if f not in show])
+        check(f"status table lists {show}", all(row(k) in lines(view) for k in want) and not any(row(k) in lines(view) for k in every - want))
+    two = [f for f in data.fests()][:2]
+    check("run_fests", UC.run_fests({"live_fests": two[:1], "party": [{"statuses": [{"id": sorted(fest_sts[two[1]])[0]}]}]}) == two
+          and UC.run_fests({"party": [{"statuses": []}]}) == [])
 
     # 🎪 活動門 / 活動戰鬥 / 活動 BOSS / 小惡魔的交易 的畫面
     F = "th06_scarlet_mist"

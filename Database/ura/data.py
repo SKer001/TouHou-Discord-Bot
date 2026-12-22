@@ -190,11 +190,13 @@ def treasure_info(tid: str) -> dict | None:
 
 def characters() -> dict:
     """角色檔 (Characters/) ➔ {id: {name, emoji, rarities, class, base}}；沒有 ura_class 的角色不能出征"""
-    from Utils.character_data import load_characters
-    out = {}
-    for cid, c in load_characters().items():
-        if not c.get("ura_class"):
-            continue
-        out[cid] = {"name": c["name"], "emoji": c.get("emoji", "🎴"), "rarities": list(c["gacha"]["rarities"]),
-                    "class": c["ura_class"], "base": dict(c["base_stats"]), "spell_name": c["special_powers"]["name"]}
-    return out
+    if "characters" not in _cache:   # 2026-12-22：以前每次呼叫都重讀全部角色檔 (單卡詳情、選隊、每場戰鬥都會用到)；回傳的不要改
+        from Utils.character_data import load_characters
+        out = {}
+        for cid, c in load_characters().items():
+            if not c.get("ura_class"):
+                continue
+            out[cid] = {"name": c["name"], "emoji": c.get("emoji", "🎴"), "rarities": list(c["gacha"]["rarities"]),
+                        "class": c["ura_class"], "base": dict(c["base_stats"]), "spell_name": c["special_powers"]["name"]}
+        _cache["characters"] = out
+    return _cache["characters"]

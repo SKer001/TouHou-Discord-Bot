@@ -1,0 +1,696 @@
+{
+    "id": "th14_mallet_magic",
+    "name": "小槌異變",
+    "emoji": "🏯",
+    "series": "TH14 東方輝針城",
+    "description": "萬寶槌的魔力漏了出來，菜刀、鐵鍋、太鼓全長了脾氣，吵著要下克上。輝針城倒掛在空中，廚房也跟著天地顛倒，白飯會往天花板掉。城主針妙丸個子太小端不動盤子，正在到處找人幫忙。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "upside_down_castle_kitchen",
+        "name": "輝針城的顛倒廚房",
+        "emoji": "🥢",
+        "desc": "輝針城倒過來浮在天上，廚房的爐子在頭頂、燈在腳邊，煎蛋要往上接。幫忙的人能分到食材，只是看到味噌湯往上流的時候，請不要大叫。",
+        "drops": [
+            "evt_sakura_shrimp",
+            "evt_green_pea",
+            "evt_quail_egg",
+            "evt_kumquat",
+            "evt_brown_sugar"
+        ],
+        "good": {
+            "text": "九十九姊妹在城裡練習合奏，弦聲一響，豌豆和鵪鶉蛋就跟著拍子滾進你的籃子。弁弁說不用謝，八橋說下次記得買票。",
+            "effect": {
+                "add": {
+                    "evt_green_pea": 2,
+                    "evt_quail_egg": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "鬼人正邪笑著說要幫你提籃子，你還想她難得這麼好心。她把籃子整個翻過來，東西掉到天花板上，有幾樣再也搆不到了。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "倒著切菜的幫廚",
+                "desc": "去輝針城的顛倒廚房幫忙了 {n} 次，回到神社倒茶之前，都要先確認一下哪邊是上面。"
+            },
+            "ur": {
+                "name": "輝針城的御膳總管",
+                "desc": "去輝針城的顛倒廚房幫忙了 {n} 次，針妙丸坐在碗裡鄭重宣布，城裡的爐灶從今天起歸你管。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "倒掛在半空中的城堡你也走得四平八穩，天花板上那一排腳印全是你的。"
+    },
+    "recipe_title": {
+        "desc": "迷你的、顛倒的、會變大的，輝針城的三道料理你全做過了，針妙丸連你的鍋鏟都封了官。"
+    },
+    "bestiary_title": {
+        "desc": "跟著小槌造反的器物你全都打倒過了，神社的鍋碗瓢盆現在看到你都特別安分。"
+    },
+    "items": [
+        {
+            "id": "evt_sakura_shrimp",
+            "name": "櫻花蝦",
+            "emoji": "🦐",
+            "category": "material",
+            "desc": "只有指甲大小的粉紅色小蝦。別人是一口一把，針妙丸是一隻就吃一餐，還會說今天的蝦真大。"
+        },
+        {
+            "id": "evt_green_pea",
+            "name": "豌豆",
+            "emoji": "🟢",
+            "category": "material",
+            "desc": "圓滾滾的綠豌豆，在輝針城掉了會先滾上牆壁，再滾到天花板。赤蠻奇看著看著，默默扶住了自己的頭。"
+        },
+        {
+            "id": "evt_quail_egg",
+            "name": "鵪鶉蛋",
+            "emoji": "🪺",
+            "category": "material",
+            "desc": "比雞蛋小一號、帶著斑點的鵪鶉蛋。正邪在每一顆上面都畫了「此面朝上」的箭頭，沒有一個是對的。"
+        },
+        {
+            "id": "evt_kumquat",
+            "name": "金桔",
+            "emoji": "🍊",
+            "category": "material",
+            "desc": "可以連皮一起吃的小橘子，又酸又甜。若鷺姬上不了岸，拜託影狼幫忙摘一籃，影狼邊走邊嚐，送到湖邊只剩三顆。"
+        },
+        {
+            "id": "evt_brown_sugar",
+            "name": "黑糖",
+            "emoji": "🟫",
+            "category": "material",
+            "desc": "敲成小塊的黑糖，香氣很濃。雷鼓上台前都要含一塊，說這樣敲出來的節奏才會黏住客人的耳朵。"
+        },
+        {
+            "id": "evt_inchling_temari_sushi",
+            "name": "一寸法師的迷你手毬壽司",
+            "emoji": "🍙",
+            "category": "cuisine",
+            "desc": "櫻花蝦、豌豆和鵪鶉蛋鋪在小飯糰上，捏得圓滾滾的，一般人一口剛好一顆。針妙丸要先拔出輝針劍切成八塊，每次都吃得像在打仗。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_upside_down_soda",
+            "name": "上下顛倒的金桔蘇打",
+            "emoji": "🍹",
+            "category": "cuisine",
+            "desc": "金桔加糖壓出汁，再倒進湧泉水，氣泡偏偏不往上冒，全往杯底鑽。正邪很愛喝，所以她逢人就說難喝死了。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_mallet_dorayaki",
+            "name": "萬寶槌黑糖銅鑼燒",
+            "emoji": "🥞",
+            "category": "cuisine",
+            "desc": "黑糖麵糊淋上花蜜烤成的餅皮，烤的時候念一聲「變大吧」就會膨起來。念得太大聲的那一片，現在是客廳的坐墊。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_inchling_temari_sushi": {
+            "evt_sakura_shrimp": 1,
+            "evt_green_pea": 1,
+            "evt_quail_egg": 1,
+            "mat_rice": 1
+        },
+        "evt_upside_down_soda": {
+            "evt_kumquat": 1,
+            "mat_spring_water": 1,
+            "mat_sugar": 1
+        },
+        "evt_mallet_dorayaki": {
+            "evt_brown_sugar": 1,
+            "mat_flour": 1,
+            "mat_nectar": 1
+        }
+    },
+    "guests": {
+        "grassroots_youkai": {
+            "name": "草根妖怪網路的成員",
+            "emoji": "📱",
+            "favorite": "evt_upside_down_soda",
+            "hint": "她說聚會聊了一整晚，喉嚨都乾了，想喝點有氣泡、酸酸甜甜的東西……",
+            "lines": {
+                "high": "今天的聚會難得全員到齊！{order}，大家一起乾杯！",
+                "mid": "{order}。等一下輪到我報告近況，先潤潤喉。",
+                "low": "（縮在角落）{order}……滿月快到了，毛又變多了，不想見人……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "草根妖怪的聚會所",
+                    "desc": "招待了 {n} 次草根妖怪網路的成員，神社被列進「可以安心聚會的地方」第一名。"
+                },
+                "ur": {
+                    "name": "草根妖怪的頭號好友",
+                    "desc": "端了 {n} 次金桔蘇打給草根妖怪網路的成員，你被加進了名單，備註寫著「人類，無害，會請客」。"
+                }
+            }
+        },
+        "inchling_samurai": {
+            "name": "小人族的武士",
+            "emoji": "🗡️",
+            "favorite": "evt_inchling_temari_sushi",
+            "hint": "他站在筷架上抱怨，人類的飯糰比他還高，想吃捏得小小圓圓、抬頭看得到頂端的……",
+            "lines": {
+                "high": "在下今日討伐了一隻蚊子！速速端上{order}，慶功！",
+                "mid": "{order}。勞煩附上一根牙籤，在下的長槍斷了。",
+                "low": "{order}……在下剛剛被貓叼走，走了半天才回來……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "小人武士的本陣",
+                    "desc": "招待了 {n} 次小人族的武士，神社的桌上多了一頂用橡實殼做的頭盔。"
+                },
+                "ur": {
+                    "name": "受封一寸領地的人",
+                    "desc": "端了 {n} 次手毬壽司給小人族的武士，他感動得把一半的領地賜給你，大約是一個茶杯墊。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th14"
+        }
+    },
+    "quests": [
+        {
+            "id": "upside_down_kitchen_shift",
+            "name": "先學會踩天花板",
+            "type": "explore_location",
+            "target": "upside_down_castle_kitchen",
+            "count": 10,
+            "desc": "輝針城的廚房天地顛倒，一進門就是踩在天花板上。去幫忙 10 次，等到不再頭暈，就算是正式的廚師了。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "little_princess_menu",
+            "name": "城主的迷你菜單",
+            "type": "cook_each",
+            "target": [
+                "evt_inchling_temari_sushi",
+                "evt_upside_down_soda",
+                "evt_mallet_dorayaki"
+            ],
+            "count": 1,
+            "desc": "針妙丸把想吃的東西寫在一張指甲大的紙上。拿放大鏡看清楚，三道料理各做一次，份量別照著紙的大小做。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "grassroots_meetup",
+            "name": "草根妖怪的例會",
+            "type": "serve_guest",
+            "target": "grassroots_youkai",
+            "count": 5,
+            "desc": "草根妖怪網路這次輪到在神社聚會。招待她們 5 次，聊天的內容請當作沒聽到。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "inchling_lookout",
+            "name": "迷路的武士不迷路",
+            "type": "serve_guest",
+            "target": "inchling_samurai",
+            "count": 5,
+            "desc": "小人族的武士堅稱自己不是迷路，是來巡視的。招待他 5 次，記得替他準備一個墊高的位子。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "no_mallet_feast",
+            "name": "沒有小槌也要開飯",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "有萬寶槌的話，一盤菜敲一下就變成大餐。你手上只有鍋鏟，還是老實端出 30 份活動料理吧，華扇已經坐好在等了。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "flip_the_order",
+            "name": "把話反過來聽",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "天邪鬼說難喝死了，意思就是再來一杯。客人的話也先反過來聽一遍，端上 10 次他們真正最愛的料理。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "needle_castle_wish",
+            "name": "不用還的願望",
+            "type": "gacha_pool",
+            "target": "th14",
+            "count": 50,
+            "desc": "跟萬寶槌借來的魔力，總有一天要還。改用正當的方法，向輝針城卡池祈願 50 次，看看誰會回應你。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "steady_drumbeat",
+            "name": "一天一拍",
+            "type": "daily",
+            "count": 5,
+            "desc": "雷鼓說外面風暴再大，拍子也不能亂。異變期間到神社報到 5 天，一天一拍，少一拍她會皺眉頭。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_kitchen_uprising",
+            "name": "廚房起義的那一夜",
+            "type": "ura_kill",
+            "target": [
+                "rebel_kitchen_knife",
+                "giant_iron_pot",
+                "berserk_twin_drum"
+            ],
+            "count": 15,
+            "desc": "裏世界的菜刀、鐵鍋和太鼓都說不想再被人用了。到 🎪 活動關卡壓制 15 隻，好言好語勸回櫃子裡的也算數。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_tool_army_truce",
+            "name": "跟桌椅講和",
+            "type": "ura_kill",
+            "target": "gekokujo_tool_army",
+            "count": 3,
+            "desc": "器物大軍排著隊來下克上，走在最前面的是一張搖搖晃晃的板凳。打倒它們 3 次，再答應以後會好好擦桌子。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_mallet_princess",
+            "name": "請城主坐回碗裡",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "針妙丸靠小槌變成了人類的大小，口氣也跟著變大了。打倒她 1 次，讓她坐回碗裡好好想一想。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_castle_salvage",
+            "name": "趁魔力被收走之前",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "小槌的魔力遲早會被收回去，到時候城裡的東西會變成什麼樣子很難說。趕快從裏世界帶回 3 件寶物。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_right_side_up",
+            "name": "用腳著地的撤退",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "在顛倒的城裡待太久，會忘記哪一邊才是地面。成功撤離 3 次，每次落地前都先看清楚自己的頭朝哪裡。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "顛倒天空下的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "城堡倒掛在頭頂上，你依然頭上腳下地走完了博麗神社的石階。"
+        },
+        {
+            "id": "resolver",
+            "name": "小槌異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "從第一把造反的菜刀到輝針城的天守閣，你邊打邊勸，總算讓這場下克上落了幕。"
+        },
+        {
+            "id": "mallet_returned",
+            "name": "勸小槌收工的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "該變小的變小了，該翻回來的翻回來了，廚房的鍋子也終於肯乖乖當一個鍋子。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "小槌的魔力",
+            "emoji": "🪄",
+            "desc": "我方 ATK +15%、受到的傷害 +15% (🛡️ 守護者受到的傷害不增加)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th14_env"
+            ],
+            "class_statuses": {
+                "guard": [
+                    "fest_th14_env_guard"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "rebel_kitchen_knife",
+            "giant_iron_pot",
+            "berserk_twin_drum"
+        ],
+        "elite": "gekokujo_tool_army",
+        "boss": "mallet_shinmyoumaru",
+        "statuses": {
+            "fest_th14_env": {
+                "name": "小槌的魔力",
+                "emoji": "🪄",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "atk_pct": 0.15,
+                    "dmg_taken_pct": 0.15
+                },
+                "desc": "魔力暴走，ATK +15%、受到的傷害 +15% (🎪 活動環境)"
+            },
+            "fest_th14_env_guard": {
+                "name": "穩住魔力",
+                "emoji": "🧱",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dmg_taken_pct": -0.15
+                },
+                "desc": "守護者受到的傷害不增加：抵銷 +15% (🎪 活動環境)"
+            },
+            "fest_th14_blessing": {
+                "name": "一寸法師的針",
+                "emoji": "🪡",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "dodge_pct": "value",
+                    "atk_pct": -0.05
+                },
+                "desc": "身體變小，閃避提升、ATK −5% (法具)"
+            },
+            "fest_th14_ofuda": {
+                "name": "強弱逆轉",
+                "emoji": "🙃",
+                "good": false,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "spell",
+                "flags": [
+                    "cleanse"
+                ],
+                "mods": {
+                    "atk_pct": -0.3
+                },
+                "desc": "強弱顛倒，ATK −30%"
+            }
+        },
+        "enemies": {
+            "rebel_kitchen_knife": {
+                "name": "造反的菜刀",
+                "emoji": "🔪",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "rebel_kitchen_knife_1",
+                        "name": "削皮去骨",
+                        "do": "attack_one",
+                        "mult": 1.2,
+                        "status": "debuff_def",
+                        "status_value": 0.15,
+                        "turns": 2
+                    }
+                ],
+                "desc": "切了一輩子別人指定的菜，今天起決定由自己挑要切什麼的菜刀。15% 閃避普攻和單體招；「削皮去骨」打一位，打中 DEF −15% 2 回合。"
+            },
+            "giant_iron_pot": {
+                "name": "越變越大的鐵鍋",
+                "emoji": "🍳",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "giant_iron_pot_1",
+                        "name": "整鍋翻倒",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "沾到小槌的魔力就停不下來，再長下去連廚房都要被它裝進肚子裡。「整鍋翻倒」打全體。"
+            },
+            "berserk_twin_drum": {
+                "name": "停不下來的雙面太鼓",
+                "emoji": "🥁",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "berserk_twin_drum_1",
+                        "name": "兩面一起咚咚咚",
+                        "do": "attack_one",
+                        "mult": 0.7,
+                        "hits": 2
+                    }
+                ],
+                "desc": "左右兩面各打各的拍子，誰也不讓誰，連雷鼓聽了都想摀耳朵。「兩面一起咚咚咚」連打 2 下。"
+            },
+            "gekokujo_tool_army": {
+                "name": "下克上的器物大軍",
+                "emoji": "🪑",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "gekokujo_tool_army_1",
+                        "name": "桌椅輪番上陣",
+                        "do": "attack_one",
+                        "mult": 0.6,
+                        "hits": 3
+                    },
+                    {
+                        "id": "gekokujo_tool_army_2",
+                        "name": "齊聲高喊下克上",
+                        "do": "apply_self",
+                        "status": "buff_atk",
+                        "status_value": 0.2,
+                        "turns": 3,
+                        "cd": 5
+                    }
+                ],
+                "desc": "板凳帶頭、掃帚舉旗，被人類使喚太久的器物排成隊伍，要跟主人交換位置。「桌椅輪番上陣」連打 3 下；「齊聲高喊下克上」自己 ATK +20% 3 回合。"
+            },
+            "mallet_shinmyoumaru": {
+                "name": "小槌・少名針妙丸",
+                "emoji": "🥣",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "mallet_shinmyoumaru_1",
+                        "name": "小彈「小人的荊棘路」",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "mallet_shinmyoumaru_2",
+                        "name": "小槌「變得更大吧」",
+                        "do": "apply_self",
+                        "status": "buff_atk",
+                        "status_value": 0.2,
+                        "turns": 3,
+                        "cd": 6
+                    },
+                    {
+                        "id": "mallet_shinmyoumaru_3",
+                        "name": "妖劍「輝針劍」",
+                        "do": "attack_one",
+                        "mult": 1.6,
+                        "status": "debuff_def",
+                        "status_value": 0.2,
+                        "turns": 2
+                    },
+                    {
+                        "id": "mallet_shinmyoumaru_4",
+                        "name": "七個一寸法師",
+                        "do": "attack_all",
+                        "mult": 1.85,
+                        "phase2": true
+                    }
+                ],
+                "desc": "被天邪鬼哄得團團轉的一寸法師末裔，舉著萬寶槌，真心想替所有弱小的傢伙出一口氣。「小彈「小人的荊棘路」」打全體；「小槌「變得更大吧」」自己 ATK +20% 3 回合；「妖劍「輝針劍」」打一位，打中 DEF −20% 2 回合；「七個一寸法師」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_wakasagi_pebble",
+                    "若鷺姬撿的漂亮石頭",
+                    "🪨",
+                    "若鷺姬從霧之湖撿來的石頭，被水磨得又圓又亮。她收藏了一整排，挑了好久才決定把這一顆送人，送完又有點後悔。"
+                ],
+                [
+                    "fest_kagerou_comb",
+                    "影狼的滿月梳子",
+                    "🌕",
+                    "今泉影狼滿月夜一定會用到的梳子，齒縫裡卡著幾根深色的毛。她拜託你別說出去，也別問那是從哪裡梳下來的。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_raiko_drumsticks",
+                    "雷鼓的鼓棒",
+                    "🎵",
+                    "堀川雷鼓敲響原初節拍的一對鼓棒。拿在手上，腳尖就會自己打起拍子，需要保持安靜的場合請先放回袋子裡。"
+                ],
+                [
+                    "fest_tsukumo_strings",
+                    "九十九姊妹的光弦",
+                    "🪕",
+                    "弁弁的琵琶用四根，八橋的琴用七根，兩姊妹演奏時撥的就是這種發光的弦。綁在哪裡，哪裡就會自己彈起來。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_drained_mallet",
+                    "魔力用盡的萬寶槌",
+                    "🔨",
+                    "敲一下就能讓小東西變大的萬寶槌，魔力用完之後輕得像個玩具。可是只要握住它，家裡的碗盤還是會一起安靜下來。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th14_blessing_relic": {
+                "name": "一寸法師的針",
+                "emoji": "🪡",
+                "type": "blessing",
+                "passive": "fest_th14_blessing",
+                "values": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "class": "scout",
+                "class_bonus": {
+                    "add": 0.05
+                },
+                "desc": "針妙丸拿來當劍的縫衣針，拿著的人會跟著變小，很難打中。身體變小，閃避 +15／20／25%、ATK −5%，🔍 斥候閃避再 +5% (🎪 小槌異變)"
+            },
+            "fest_th14_ofuda_relic": {
+                "name": "天邪鬼的逆轉旗",
+                "emoji": "🙃",
+                "type": "ofuda",
+                "uses": [
+                    1,
+                    2,
+                    3
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th14_ofuda",
+                    "target": "enemy_one",
+                    "turns": 2
+                },
+                "class": "guide",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "正邪揮一揮旗子，強的變弱、弱的變強。讓一隻敵人強弱顛倒，ATK −30% 2 回合 (🎪 小槌異變)"
+            }
+        },
+        "events": {
+            "fest_raiko_solo": {
+                "type": "good",
+                "name": "雷鼓的即興獨奏",
+                "emoji": "🥁",
+                "effect": {
+                    "do": "b_point",
+                    "value": 10
+                },
+                "text": "堀川雷鼓說你們的腳步太亂，坐下來就是一段獨奏。鼓聲一下一下打在胸口，靈力也跟著拍子慢慢漲了回來。B 點 +10。"
+            },
+            "fest_castle_flip": {
+                "type": "bad",
+                "name": "輝針城又翻過來了",
+                "emoji": "🙃",
+                "effect": {
+                    "do": "damage_all_pct",
+                    "pct": 0.15,
+                    "min_hp": 1
+                },
+                "text": "輝針城忽然翻了個身，原本黏在天花板上的碗盤、茶壺和榻榻米一起掉下來。大家抱著頭到處躲，還是被砸了好幾下。全隊扣 15% HP。"
+            },
+            "fest_sumireko_market": {
+                "type": "special",
+                "name": "菫子的都市傳說攤",
+                "emoji": "👓",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "宇佐見菫子推了推紅框眼鏡：「這可是都市傳說等級的寶物，我本來要帶回學校炫耀的。」她瞄了一眼你的錢包，說可以忍痛割愛。(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

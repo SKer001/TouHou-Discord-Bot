@@ -1,5 +1,5 @@
 """
-🧪 執行全部測試：python tests/run_all.py
+🧪 執行全部測試：python tests/run_all.py [同時跑幾支，預設 8；1 = 一支一支跑]
 
 - 每個 test_*.py 都在獨立的子行程中執行，資料庫一律使用暫存資料夾 (絕不碰真實的 Users.db / Item.db)
 - 測試用真實的 discord.py 物件 + 假的 Interaction，不會連上 Discord
@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TESTS_DIR)
@@ -31,9 +32,17 @@ def main() -> int:
     total_pass = total_fail = 0
     broken = []
 
-    for path in sorted(glob.glob(os.path.join(TESTS_DIR, "test_*.py"))):
+    def run(path: str):
+        return subprocess.run([sys.executable, path], cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8")
+
+    jobs = int(sys.argv[1]) if len(sys.argv) > 1 else min(8, os.cpu_count() or 1)
+    paths = sorted(glob.glob(os.path.join(TESTS_DIR, "test_*.py")))
+    with ThreadPoolExecutor(max(1, jobs)) as pool:   # 每支都是獨立子行程 + 暫存資料庫，可以同時跑 (2026-12-22：10 分鐘以上 ➔ 約 4 分鐘)
+        futures = {p: pool.submit(run, p) for p in sorted(paths, key=os.path.getsize, reverse=True)}   # 大的先跑；結果照檔名印
+
+    for path in paths:
         name = os.path.basename(path)
-        proc = subprocess.run([sys.executable, path], cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8")
+        proc = futures[path].result()
         output = proc.stdout + proc.stderr
         match = re.search(r"passed (\d+), failed (\d+)", output)
         if proc.returncode != 0 or not match:

@@ -1,0 +1,708 @@
+{
+    "id": "th16_four_seasons",
+    "name": "四季異變",
+    "emoji": "⭐",
+    "series": "TH16 東方天空璋",
+    "description": "春天、夏天、秋天、冬天同時擠進了幻想鄉，出門一趟得換四次衣服。後戶之國的食堂趁機推出四季定食，偏偏兩位店員只顧著在客人背後跳舞，菜一道也沒端出去。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "back_door_four_season_diner",
+        "name": "後戶之國的四季食堂",
+        "emoji": "🍽️",
+        "desc": "從自己背後的門走進去的食堂，沒有窗戶，四個季節的食材卻一次到齊。里乃負責點餐，舞負責打翻，隱岐奈負責坐在椅子上等開飯。",
+        "drops": [
+            "evt_clam",
+            "evt_watermelon",
+            "evt_saury",
+            "evt_black_bean",
+            "evt_green_bean"
+        ],
+        "good": {
+            "text": "坂田合歡扛著大菜刀走進廚房，把一堆秋刀魚和黑豆往你懷裡一塞，丟下一句「天冷，多吃點」就走了。里乃和舞到現在還躲在門後面。",
+            "effect": {
+                "add": {
+                    "evt_saury": 2,
+                    "evt_black_bean": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "舞說要教你跳一小段，轉到第三圈時籃子飛進了別的季節。她想了半天，還是想不起來剛才開的是哪一扇門。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "四季食堂的洗碗工",
+                "desc": "去後戶之國的四季食堂幫忙了 {n} 次，里乃把排班表交給你保管，因為交給舞的那三張都不見了。"
+            },
+            "ur": {
+                "name": "背後有門的店長",
+                "desc": "去後戶之國的四季食堂幫忙了 {n} 次，隱岐奈在你背上留了一扇專用的門，以後上班只要往後倒。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "別人找了一輩子都找不到後戶之國的入口，你卻天天進出。門一直都在你背上，只是你自己看不到。"
+    },
+    "recipe_title": {
+        "desc": "春天的貝、夏天的瓜、秋天的魚、冬天的豆都進過你的鍋子。隱岐奈敲了一下小鼓，宣布四季定食正式開賣。"
+    },
+    "bestiary_title": {
+        "desc": "怕熱的、長太快的、曬過頭的、停不下來的，通通被你送回了該待的季節，坐在椅子上看戲的那位也不例外。"
+    },
+    "items": [
+        {
+            "id": "evt_clam",
+            "name": "春天的蛤蜊",
+            "emoji": "🐚",
+            "category": "material",
+            "desc": "幻想鄉沒有海，這些蛤蜊卻帶著春天潮水的味道。里乃說是從某個人的背後撿來的，請不要問是誰。"
+        },
+        {
+            "id": "evt_watermelon",
+            "name": "夏天的西瓜",
+            "emoji": "🍉",
+            "category": "material",
+            "desc": "太陽花田旁邊長出來的大西瓜，拍一下聲音又脆又響。愛塔妮緹拉爾瓦總是趴在上面睡午覺，採之前得先把她請走。"
+        },
+        {
+            "id": "evt_saury",
+            "name": "秋天的秋刀魚",
+            "emoji": "🎣",
+            "category": "material",
+            "desc": "滿山紅葉的時候最肥的秋刀魚，一烤起來整座妖怪之山都聞得到。合歡跟天狗向來互不往來，只有烤魚的日子，天上飛過去的天狗特別多。"
+        },
+        {
+            "id": "evt_black_bean",
+            "name": "冬天的黑豆",
+            "emoji": "⚫",
+            "category": "material",
+            "desc": "在雪地底下睡過一覺的黑豆，煮過之後又亮又甜。成美的斗笠上常常積著幾顆，她一直以為是哪裡來的黑雪。"
+        },
+        {
+            "id": "evt_green_bean",
+            "name": "四季豆",
+            "emoji": "🫛",
+            "category": "material",
+            "desc": "隱岐奈最中意的豆子，理由只是名字裡有「四季」。舞一口氣採了一整籮筐回來，忘了問廚房放不放得下。"
+        },
+        {
+            "id": "evt_four_season_kamameshi",
+            "name": "四季一次吃完的釜飯",
+            "emoji": "🍚",
+            "category": "cuisine",
+            "desc": "蛤蜊、秋刀魚和四季豆全鋪在米上一起煮，鍋蓋一掀，春天和秋天同時冒出熱氣。舞喊著開飯，里乃喊著還要再燜一下。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_watermelon_slush",
+            "name": "盛夏的西瓜冰沙",
+            "emoji": "🍧",
+            "category": "cuisine",
+            "desc": "西瓜和冰塊打成的冰沙，要站在盛夏那一側喝才過癮。要是一步踩錯走進冬天，手上就只剩一杯紅色的雪。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_black_bean_jelly",
+            "name": "山姥的黑豆牛奶凍",
+            "emoji": "🍮",
+            "category": "cuisine",
+            "desc": "牛奶加糖熬成軟軟的凍，再鋪滿煮得發亮的黑豆。合歡明明一個人住在深山裡，每次卻都做一大鍋，堅持說是手滑放太多。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_four_season_kamameshi": {
+            "evt_clam": 1,
+            "evt_saury": 1,
+            "evt_green_bean": 1,
+            "mat_rice": 1
+        },
+        "evt_watermelon_slush": {
+            "evt_watermelon": 1,
+            "mat_ice": 1
+        },
+        "evt_black_bean_jelly": {
+            "evt_black_bean": 1,
+            "mat_milk": 1,
+            "mat_sugar": 1
+        }
+    },
+    "guests": {
+        "short_sleeve_snow_child": {
+            "name": "穿短袖的雪童子",
+            "emoji": "⛄",
+            "favorite": "evt_watermelon_slush",
+            "hint": "他說從小住在冬天裡，好想知道夏天吃起來是什麼味道，只要不是熱的就好……",
+            "lines": {
+                "high": "哇，原來太陽是圓的！我要{order}，快一點，我快融化了！",
+                "mid": "{order}。穿短袖不是因為不怕冷，是長袖忘在冬天那邊了。",
+                "low": "{order}……（袖口一直滴水）蟬好吵，影子好小，我想回雪堆裡……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "雪童子的避暑別墅",
+                    "desc": "招待了 {n} 次穿短袖的雪童子，神社走廊的水漬怎麼拖都拖不乾。"
+                },
+                "ur": {
+                    "name": "教雪童子過夏天的人",
+                    "desc": "端了 {n} 次西瓜冰沙給穿短袖的雪童子，他把西瓜籽帶回雪地裡種，說明年換他請你吃。"
+                }
+            }
+        },
+        "hungry_caterpillar": {
+            "name": "貪吃的毛毛蟲",
+            "emoji": "🐛",
+            "favorite": "evt_four_season_kamameshi",
+            "hint": "牠說葉子早就吃膩了，聽說有一鍋飯可以從春天一路吃到秋天……",
+            "lines": {
+                "high": "（整條扭來扭去）我的肚子有好多節，每一節都要{order}！",
+                "mid": "{order}。吃飽了才有力氣結蛹嘛，這是正事。",
+                "low": "{order}……四個季節一起來，害我不知道現在該不該結蛹……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "毛毛蟲的長期飯票",
+                    "desc": "招待了 {n} 次貪吃的毛毛蟲，院子裡那棵樹的葉子總算保住了。"
+                },
+                "ur": {
+                    "name": "第一個看見羽化的人",
+                    "desc": "端了 {n} 次四季釜飯給貪吃的毛毛蟲，愛塔妮緹拉爾瓦說牠長出翅膀那天，會先飛來給你看。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th16"
+        }
+    },
+    "quests": [
+        {
+            "id": "back_door_diner_shift",
+            "name": "後戶食堂徵店員",
+            "type": "explore_location",
+            "target": "back_door_four_season_diner",
+            "count": 10,
+            "desc": "回頭看一下，背後是不是多了一扇門？走進去就是四季食堂，幫忙 10 次，替忙著跳舞的二童子端端盤子。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "four_season_set_meal",
+            "name": "四季定食試賣中",
+            "type": "cook_each",
+            "target": [
+                "evt_four_season_kamameshi",
+                "evt_watermelon_slush",
+                "evt_black_bean_jelly"
+            ],
+            "count": 1,
+            "desc": "隱岐奈說菜單少了哪個季節都算粗魯，粗魯是要遭天譴的。釜飯、冰沙、牛奶凍各做一次，恭恭敬敬地端上去。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_short_sleeve_snow_child",
+            "name": "雪童子的暑假",
+            "type": "serve_guest",
+            "target": "short_sleeve_snow_child",
+            "count": 5,
+            "desc": "他第一次到夏天來玩，興奮得連長袖都忘了帶，走兩步就開始滴水。招待 5 次，陪他把這個暑假過完。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "serve_hungry_caterpillar",
+            "name": "離蝴蝶還差幾碗",
+            "type": "serve_guest",
+            "target": "hungry_caterpillar",
+            "count": 5,
+            "desc": "貪吃的毛毛蟲每次都說吃完這碗就去結蛹，然後又再加一碗。招待 5 次，看牠到底什麼時候才肯變身。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "open_all_four_seasons",
+            "name": "真正的四季無休",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "賣完春天賣夏天，秋天的客人還沒走，冬天的已經在門口跺腳。端出 30 份活動料理，把一整年的客人餵飽。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "aunn_nose_for_service",
+            "name": "狛犬的好眼力",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "哪裡有神佛，高麗野阿吽一找就中，客人想吃哪一盤也瞞不過她。跟她學兩招，端上客人最愛的料理 10 次。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "hidden_star_wish",
+            "name": "向藏起來的星星許願",
+            "type": "gacha_pool",
+            "target": "th16",
+            "count": 50,
+            "desc": "天空璋的星星藏在四季的背後，要很有耐心才找得到。向天空璋卡池祈願 50 次，看看哪一扇門會先打開。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "four_weather_checkin",
+            "name": "天天換季的簽到簿",
+            "type": "daily",
+            "count": 5,
+            "desc": "昨天賞櫻，今天鏟雪，明天大概要擦汗。不管早上推開門是哪個季節，到神社報到 5 天，衣服自己多帶幾件。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_wrong_season_crowd",
+            "name": "走錯季節的傢伙們",
+            "type": "ura_kill",
+            "target": [
+                "midsummer_snow_woman",
+                "overgrown_tree_spirit",
+                "sun_fed_mushroom"
+            ],
+            "count": 15,
+            "desc": "雪女在盛夏裡鬧脾氣，樹靈擠掉了整條小路，毒菇曬得油亮亮。在 🎪 活動關卡請走 15 隻，打跑或勸走都算。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_stop_the_backdance",
+            "name": "這首曲子太長了",
+            "type": "ura_kill",
+            "target": "nonstop_dancing_fairies",
+            "count": 3,
+            "desc": "背後的門忘了關，妖精群的舞步怎麼樣都停不下來。打倒她們 3 次，至少讓她們的鞋子休息一下。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_season_okina",
+            "name": "莫開啟，莫觀看",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "把四季攪成一團的是後戶之國的秘神，理由是怕大家忘了她。打倒摩多羅隱岐奈 1 次，這下誰都忘不掉了。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_back_door_lost_property",
+            "name": "門的另一邊有什麼",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "每扇門後面都有人掉了東西，隱岐奈坐在椅子上，完全沒有要撿的意思。從裏世界帶回 3 件這場異變的寶物，撿到菜刀的請小心拿。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_close_the_back_door",
+            "name": "最後一個走的要關門",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "後戶之國會被外人闖進來，就是因為舞忘了關上別人背後的門。成功撤離 3 次，離開前請互相檢查一下背後。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "四季錯亂中的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "石階才走到一半就換了三個季節，你撐著同一把傘擋過花瓣、烈日和雪，把賽錢投了進去。"
+        },
+        {
+            "id": "resolver",
+            "name": "四季異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "你走進了每個人都看不見的背後，見到了那位只是希望被大家記住的秘神。"
+        },
+        {
+            "id": "season_usher",
+            "name": "讓四季重新排隊的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "春天先走，夏天跟上，秋天別擠，冬天殿後。你站在後戶之國的門口，把四個季節一個一個送回家。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "四季錯亂",
+            "emoji": "🍃",
+            "desc": "我方 DEF +20%、ATK −15% (⚔️ 攻擊手 ATK 不下降)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th16_env"
+            ],
+            "class_statuses": {
+                "atk": [
+                    "fest_th16_env_atk"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "midsummer_snow_woman",
+            "overgrown_tree_spirit",
+            "sun_fed_mushroom"
+        ],
+        "elite": "nonstop_dancing_fairies",
+        "boss": "season_okina",
+        "statuses": {
+            "fest_th16_env": {
+                "name": "四季錯亂",
+                "emoji": "🍃",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "def_pct": 0.2,
+                    "atk_pct": -0.15
+                },
+                "desc": "衣服穿太多，DEF +20%、ATK −15% (🎪 活動環境)"
+            },
+            "fest_th16_env_atk": {
+                "name": "越熱越有勁",
+                "emoji": "🌞",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "atk_pct": 0.15
+                },
+                "desc": "攻擊手 ATK 不下降：抵銷 −15% (🎪 活動環境)"
+            },
+            "fest_th16_blessing": {
+                "name": "二童子的伴舞",
+                "emoji": "💃",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "on": {
+                    "round_end": [
+                        {
+                            "do": "auto_attack",
+                            "mult": "value"
+                        },
+                        {
+                            "do": "heal_lowest_pct",
+                            "value": "value*0.1"
+                        }
+                    ]
+                },
+                "desc": "每回合結束自動打一隻敵人，也幫血最少的隊友回一點 HP (法具)"
+            },
+            "fest_th16_ofuda": {
+                "name": "背後空虛",
+                "emoji": "🚪",
+                "good": false,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "spell",
+                "flags": [
+                    "cleanse"
+                ],
+                "mods": {
+                    "def_pct": -0.4
+                },
+                "desc": "背後開了一扇門，DEF −40%"
+            }
+        },
+        "enemies": {
+            "midsummer_snow_woman": {
+                "name": "迷路到盛夏的雪女",
+                "emoji": "☃️",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "midsummer_snow_woman_1",
+                        "name": "賭氣的寒風",
+                        "do": "attack_one",
+                        "mult": 1,
+                        "status": "freeze",
+                        "turns": 1,
+                        "cd": 3
+                    }
+                ],
+                "desc": "跟著錯亂的季節一路走到了盛夏，熱得脾氣很差，逢人就問冬天往哪個方向走。15% 閃避普攻和單體招；「賭氣的寒風」打一位，打中 ❄️ 凍住 1 回合。"
+            },
+            "overgrown_tree_spirit": {
+                "name": "長得太茂盛的樹靈",
+                "emoji": "🌳",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "overgrown_tree_spirit_1",
+                        "name": "一夜長滿的樹皮",
+                        "do": "apply_self",
+                        "status": "buff_def",
+                        "status_value": 0.3,
+                        "turns": 2,
+                        "cd": 4
+                    },
+                    {
+                        "id": "overgrown_tree_spirit_2",
+                        "name": "枝葉大爆滿",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "一次吸飽了四季的養分，長得連自己的根在哪裡都找不到，小路也被它擠沒了。「一夜長滿的樹皮」自己 DEF +30% 2 回合；「枝葉大爆滿」打全體。"
+            },
+            "sun_fed_mushroom": {
+                "name": "曬飽太陽的毒菇",
+                "emoji": "🍄",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "sun_fed_mushroom_1",
+                        "name": "忘我日光浴",
+                        "do": "heal_self",
+                        "value": 0.15,
+                        "when_hp_below": 0.7
+                    }
+                ],
+                "desc": "在魔法森林曬了太久的太陽，菇傘油亮亮的，看起來非常好吃，當然一口都不能吃。「忘我日光浴」HP 低於 70% 時回 15%。"
+            },
+            "nonstop_dancing_fairies": {
+                "name": "停不下舞步的妖精群",
+                "emoji": "🩰",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "nonstop_dancing_fairies_1",
+                        "name": "三拍子連環踢",
+                        "do": "attack_one",
+                        "mult": 0.6,
+                        "hits": 3
+                    },
+                    {
+                        "id": "nonstop_dancing_fairies_2",
+                        "name": "全員大合舞",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    }
+                ],
+                "desc": "被人從背後引出了用不完的生命力，只好一直跳下去。她們其實也很想下班。「三拍子連環踢」連打 3 下；「全員大合舞」打全體。"
+            },
+            "season_okina": {
+                "name": "四季・摩多羅隱岐奈",
+                "emoji": "🎭",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "season_okina_1",
+                        "name": "裏夏「異常酷暑之焦土」",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "season_okina_2",
+                        "name": "裏秋「異常枯死之餓鬼」",
+                        "do": "apply_party",
+                        "status": "debuff_atk",
+                        "status_value": 0.15,
+                        "turns": 2,
+                        "cd": 6
+                    },
+                    {
+                        "id": "season_okina_3",
+                        "name": "秘儀「彈幕玉繭」",
+                        "do": "heal_self",
+                        "value": 0.1,
+                        "when_hp_below": 0.5,
+                        "cd": 8
+                    },
+                    {
+                        "id": "season_okina_4",
+                        "name": "無秩序彈幕地獄",
+                        "do": "attack_all",
+                        "mult": 1.3,
+                        "phase2": true
+                    }
+                ],
+                "desc": "創建幻想鄉的賢者之一，坐在椅子上就能打開任何人背後的門。她怕大家忘了自己，乾脆把四季全部攪在一起。「裏夏「異常酷暑之焦土」」打全體；「裏秋「異常枯死之餓鬼」」全隊 ATK −15% 2 回合；「秘儀「彈幕玉繭」」HP 低於 50% 時回 10%；「無秩序彈幕地獄」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_eternity_scales",
+                    "鳳蝶妖精的鱗粉",
+                    "🦋",
+                    "愛塔妮緹拉爾瓦拍翅膀時撒下的鱗粉，裝進瓶子裡還會自己飛舞。沾到衣服很難洗掉，她說這是新世界的神給的祝福。"
+                ],
+                [
+                    "fest_narumi_kasa",
+                    "成美的遍路笠",
+                    "👒",
+                    "矢田寺成美戴的斗笠，上面寫滿了經文，雪積得再厚也壓不垮。戴上之後會忍不住合起手掌，在原地發呆一整個下午。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_myoga_and_bamboo",
+                    "二童子的茗荷與細竹",
+                    "🎋",
+                    "里乃拿茗荷，舞拿細竹，兩人在別人背後跳舞時從不離手。聽說茗荷吃多了會健忘，舞堅持自己一口都沒有吃。"
+                ],
+                [
+                    "fest_nemuno_cleaver",
+                    "合歡的鬼菜刀",
+                    "🔪",
+                    "坂田合歡磨得發亮的大菜刀，光是磨刀聲就能把闖進深山的人全部嚇跑。實際上只切過蘿蔔和西瓜，這件事她拜託你不要說出去。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_hidden_star",
+                    "藏在四季背後的星",
+                    "🌠",
+                    "四個季節同時盛開的那一天，藏在所有季節背後的那一顆星。白天看不見，陰天也看不見，可是只要願意回頭，它一直都在。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th16_blessing_relic": {
+                "name": "二童子的伴舞",
+                "emoji": "💃",
+                "type": "blessing",
+                "passive": "fest_th16_blessing",
+                "values": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "class": "sup",
+                "class_bonus": {
+                    "add": 0.05
+                },
+                "desc": "里乃和舞在背後跳舞，精神和生命力都被叫了出來。每回合結束自動打一隻敵人 (ATK × 0.1／0.15／0.2)，再幫血最少的隊友回 1／1.5／2% HP，💚 輔助再 +0.05 和 0.5% (🎪 四季異變)"
+            },
+            "fest_th16_ofuda_relic": {
+                "name": "背後的門",
+                "emoji": "🚪",
+                "type": "ofuda",
+                "uses": [
+                    1,
+                    2,
+                    3
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th16_ofuda",
+                    "target": "enemy_one",
+                    "turns": 2
+                },
+                "class": "atk",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "隱岐奈在誰的背後都開得了門，被開門的人整個背都空著。在一隻敵人背後開一扇門，DEF −40% 2 回合 (🎪 四季異變)"
+            }
+        },
+        "events": {
+            "fest_satono_backdance": {
+                "type": "good",
+                "name": "里乃的背後加油",
+                "emoji": "💃",
+                "effect": {
+                    "do": "b_point",
+                    "value": 10
+                },
+                "text": "爾子田里乃繞到你們背後，規規矩矩地跳了一小段，精神一下子全湧了上來。「請不要回頭看。」她很認真地提醒。B 點 +10。"
+            },
+            "fest_season_whiplash": {
+                "type": "bad",
+                "name": "一步一個季節",
+                "emoji": "🌡️",
+                "effect": {
+                    "do": "damage_all_pct",
+                    "pct": 0.15,
+                    "min_hp": 1
+                },
+                "text": "左腳踩進盛夏的烈日，右腳踩進暴風雪，頭上還落下一整棵樹的栗子殼。大家又燙又凍又痛，衣服都不知道該脫還是該穿。全隊扣 15% HP。"
+            },
+            "fest_nemuno_stall": {
+                "type": "special",
+                "name": "山姥的黑市攤位",
+                "emoji": "🧺",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "坂田合歡把大菜刀往攤位上一插：「要買，還是要被我吃掉？」看大家嚇得不敢動，她又小聲補了一句：「只看不買也沒關係啦。」(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

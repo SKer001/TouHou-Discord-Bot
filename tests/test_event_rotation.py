@@ -29,11 +29,11 @@ U = 4242
 
 # 假活動：a = 紅霧異變 (auto_start、th06)、b = 春雪異變 (th07)、c = 不排進輪換的測試活動、d / e = 之後才公開的活動 (th08 / th09)
 REAL = events.load_events()
-# 真的活動檔：輪換順序照代數 紅霧 ➔ 春雪 ➔ 永夜 ➔ 紅霧… (🌙 永夜異變 2026-12-17)
-check(f"real rotation order {rot_mod.rotation_order(REAL)}",
-      rot_mod.rotation_order(REAL) == ["th06_scarlet_mist", "th07_spring_snow", "th08_endless_night"])
-check("real rotation wraps", rot_mod.next_after(rot_mod.rotation_order(REAL), "th07_spring_snow", list(REAL)) == "th08_endless_night"
-      and rot_mod.next_after(rot_mod.rotation_order(REAL), "th08_endless_night", list(REAL)) == "th06_scarlet_mist")
+# 真的活動檔：輪換順序照代數 紅霧 ➔ 春雪 ➔ 永夜 ➔ 花映 ➔ … ➔ 獸王 ➔ 紅霧 (2026-12-22 起 TH06～TH19 共 14 個)
+ORDER = rot_mod.rotation_order(REAL)
+check(f"real rotation order {ORDER}", ORDER == sorted(REAL) and ORDER[:3] == ["th06_scarlet_mist", "th07_spring_snow", "th08_endless_night"]
+      and [e[:4] for e in ORDER] == [f"th{n:02d}" for n in range(6, 6 + len(ORDER))])
+check("real rotation wraps", all(rot_mod.next_after(ORDER, a, list(REAL)) == b for a, b in zip(ORDER, ORDER[1:] + ORDER[:1])))
 A_EV = dict(copy.deepcopy(REAL["th06_scarlet_mist"]), id="a")
 B_EV = dict(copy.deepcopy(REAL["th07_spring_snow"]), id="b")
 C_EV = {"id": "c", "name": "測試祭", "emoji": "🎉", "description": "", "items": [], "rotation": False}

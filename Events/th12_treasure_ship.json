@@ -1,0 +1,700 @@
+{
+    "id": "th12_treasure_ship",
+    "name": "寶船異變",
+    "emoji": "🛸",
+    "series": "TH12 東方星蓮船",
+    "description": "天上飛過一艘大船，人人都說那是寶船，旁邊還跟著一群忽圓忽扁的飛碟。船長村紗趕著開往魔界，船員忙著出去找飛倉的碎片，廚房只剩一鍋沒人顧的湯，誰上船誰就得先洗菜。",
+    "duration_days": 7,
+    "auto_start": false,
+    "order_event_chance": 0.5,
+    "event_dish_bonus": 1.2,
+    "location": {
+        "id": "palanquin_ship_galley",
+        "name": "聖輦船的廚房",
+        "emoji": "🚢",
+        "desc": "聖輦船船艙深處的廚房，鍋子全用繩子綁著，免得船一轉彎就飛出去。來幫忙的人能分到食材，也不用買船票，只是不保證會停在哪一站。",
+        "drops": [
+            "evt_tofu",
+            "evt_kelp",
+            "evt_pumpkin",
+            "evt_yuzu",
+            "evt_red_bean"
+        ],
+        "good": {
+            "text": "寅丸星來廚房巡了一圈，柚子和紅豆就自己從櫃子裡滾了出來。她說收集財寶的能力偶爾會這樣，請你當作沒看見。",
+            "effect": {
+                "add": {
+                    "evt_yuzu": 2,
+                    "evt_red_bean": 2
+                }
+            }
+        },
+        "bad": {
+            "text": "小傘從米缸裡跳出來大喊一聲，你愣著沒反應，她沮喪地蹲到牆角。等你把她哄好，籃子裡的東西已經被老鼠搬走幾樣了。",
+            "effect": {
+                "lose": 2
+            }
+        },
+        "titles": {
+            "sr": {
+                "name": "聖輦船的見習水手",
+                "desc": "去聖輦船的廚房幫忙了 {n} 次，村紗開始教你怎麼拋錨，還問你會不會游泳。"
+            },
+            "ur": {
+                "name": "聖輦船的掌廚",
+                "desc": "去聖輦船的廚房幫忙了 {n} 次，村紗說船要停哪一站聽她的，晚餐吃什麼全船都聽你的。"
+            }
+        }
+    },
+    "trek_title": {
+        "desc": "追著天上的飛碟一路爬進聖輦船的船艙，娜茲玲說你比她的老鼠還會找路。"
+    },
+    "recipe_title": {
+        "desc": "船上的三道料理你都做過了。一輪把你的名字寫進值班表，早中晚都有。"
+    },
+    "bestiary_title": {
+        "desc": "寶船周圍出沒的東西你全都打倒過了，連那個誰也說不清長相的傢伙也算在內。"
+    },
+    "items": [
+        {
+            "id": "evt_tofu",
+            "name": "豆腐",
+            "emoji": "⬜",
+            "category": "material",
+            "desc": "壓得紮紮實實的豆腐，船再怎麼晃也不會散。廚房每天都要搬好幾板上船，搬的人倒是晃得比豆腐還厲害。"
+        },
+        {
+            "id": "evt_kelp",
+            "name": "昆布",
+            "emoji": "🌊",
+            "category": "material",
+            "desc": "村紗拋錨時順手從水底勾上來的昆布，又厚又長。她說煮湯最香，就是不肯說那天船停在哪裡。"
+        },
+        {
+            "id": "evt_pumpkin",
+            "name": "南瓜",
+            "emoji": "🎃",
+            "category": "material",
+            "desc": "堆在船艙角落的圓南瓜，夜裡看很像蹲著的人。小傘在上面挖了兩個洞想嚇人，結果大家只稱讚她刻得好看。"
+        },
+        {
+            "id": "evt_yuzu",
+            "name": "柚子",
+            "emoji": "🍋",
+            "category": "material",
+            "desc": "一顆就能香滿整個船艙的柚子。娜茲玲的探寶棒老是指著它，她堅持是柚子有問題，不是棒子。"
+        },
+        {
+            "id": "evt_red_bean",
+            "name": "紅豆",
+            "emoji": "🔴",
+            "category": "material",
+            "desc": "顆粒飽滿的紅豆，袋口綁了三層。船上的老鼠比船員還多，晚一步綁，隔天就只剩袋子了。"
+        },
+        {
+            "id": "evt_shojin_set",
+            "name": "命蓮寺的精進料理御膳",
+            "emoji": "🍱",
+            "category": "cuisine",
+            "desc": "豆腐、昆布、南瓜配一碗白飯，從頭到尾沒有一點葷腥。一輪吃完雙手合十說很滿足，至於晚上的宴會，她另外有安排。",
+            "effect": {
+                "serve": "food"
+            }
+        },
+        {
+            "id": "evt_yuzu_tea",
+            "name": "船幽靈的熱柚子茶",
+            "emoji": "🍵",
+            "category": "cuisine",
+            "desc": "柚子皮拌花蜜，用熱水沖開，喝完連指尖都是暖的。村紗會親手用舀子幫你盛，放心，這一支現在只拿來裝茶。",
+            "effect": {
+                "serve": "drink"
+            }
+        },
+        {
+            "id": "evt_treasure_red_bean_soup",
+            "name": "寶船紅豆湯圓",
+            "emoji": "🥣",
+            "category": "cuisine",
+            "desc": "白玉湯圓浮在甜甜的紅豆湯上，像一排剛靠岸的小船。船長規定要趁它們浮著的時候吃，沉下去的話她會太興奮。",
+            "effect": {
+                "serve": "dessert"
+            }
+        }
+    ],
+    "recipes": {
+        "evt_shojin_set": {
+            "evt_tofu": 1,
+            "evt_kelp": 1,
+            "evt_pumpkin": 1,
+            "mat_rice": 1
+        },
+        "evt_yuzu_tea": {
+            "evt_yuzu": 1,
+            "mat_nectar": 1
+        },
+        "evt_treasure_red_bean_soup": {
+            "evt_red_bean": 1,
+            "mat_shiratama": 1,
+            "mat_sugar": 1
+        }
+    },
+    "guests": {
+        "treasure_hunting_mouse": {
+            "name": "尋寶的小老鼠",
+            "emoji": "🐭",
+            "favorite": "evt_treasure_red_bean_soup",
+            "hint": "牠說跟著娜茲玲找了一整天，寶物沒找到，現在只想吃圓圓的、浮在甜湯裡的東西……",
+            "lines": {
+                "high": "吱！今天挖到一顆亮晶晶的鈕扣！慶祝一下，{order}！",
+                "mid": "{order}。吃完還要上工，娜茲玲大人的棒子又在指東邊了。",
+                "low": "{order}……吱……今天只挖到上次自己埋的東西……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "小老鼠的補給站",
+                    "desc": "招待了 {n} 次尋寶的小老鼠，神社地板下多了一條直通廚房的小路。"
+                },
+                "ur": {
+                    "name": "藏寶圖上的廚房",
+                    "desc": "端了 {n} 次紅豆湯圓給尋寶的小老鼠，牠們開會決定在藏寶圖上替神社畫一個大叉叉。"
+                }
+            }
+        },
+        "myouren_disciple": {
+            "name": "命蓮寺的修行妖怪",
+            "emoji": "🪷",
+            "favorite": "evt_shojin_set",
+            "hint": "他雙手合十，說修行的人不能碰葷腥，可是肚子已經叫得比木魚還大聲了……",
+            "lines": {
+                "high": "今天的經文一次就背完了！請給我{order}，多添一碗飯也不算破戒！",
+                "mid": "合掌。麻煩一份{order}，我趕著回去掃院子。",
+                "low": "{order}……打坐打到睡著，被雲山的拳頭叫醒了……"
+            },
+            "titles": {
+                "sr": {
+                    "name": "修行妖怪的食堂",
+                    "desc": "招待了 {n} 次命蓮寺的修行妖怪，他們每次離開前都會順手把神社的落葉掃乾淨。"
+                },
+                "ur": {
+                    "name": "白蓮也來道謝的人",
+                    "desc": "端了 {n} 次精進料理給命蓮寺的修行妖怪，聖白蓮笑咪咪地來道謝，順便問你要不要出家。"
+                }
+            }
+        }
+    },
+    "gacha": {
+        "pool": {
+            "from": "th12"
+        }
+    },
+    "quests": [
+        {
+            "id": "galley_deckhand",
+            "name": "上船先洗菜",
+            "type": "explore_location",
+            "target": "palanquin_ship_galley",
+            "count": 10,
+            "desc": "船員忙著找飛倉的碎片，水槽裡的菜堆得比人還高。到聖輦船的廚房幫忙 10 次，當不成水手，也能當個稱職的廚房雜工。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "palanquin_menu",
+            "name": "開往魔界的菜單",
+            "type": "cook_each",
+            "target": [
+                "evt_shojin_set",
+                "evt_yuzu_tea",
+                "evt_treasure_red_bean_soup"
+            ],
+            "count": 1,
+            "desc": "到魔界的路很長，總不能讓大家餓著肚子。精進料理、柚子茶和湯圓各做一次，船長點頭才算過關。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "mouse_snack_break",
+            "name": "尋寶隊的點心時間",
+            "type": "serve_guest",
+            "target": "treasure_hunting_mouse",
+            "count": 5,
+            "desc": "娜茲玲的小老鼠找寶物找到神社來了。招待牠們 5 次，順便拜託牠們別再咬賽錢箱的角。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "temple_meal_call",
+            "name": "木魚敲完就開飯",
+            "type": "serve_guest",
+            "target": "myouren_disciple",
+            "count": 5,
+            "desc": "命蓮寺的修行妖怪一念完經就往神社跑。招待他們 5 次，把肚子裡的咕嚕聲也一起超渡掉。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "treasure_ship_feast",
+            "name": "寶船裝的是飯菜",
+            "type": "serve_event_dish",
+            "count": 30,
+            "desc": "傳說中的寶船沒有金銀財寶，倒是很適合裝便當。端出 30 份活動料理，別讓追船的人白跑一趟。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "dowsing_appetite",
+            "name": "比探寶棒還準",
+            "type": "serve_favorite",
+            "count": 10,
+            "desc": "娜茲玲要靠兩根棒子才找得到東西，你看一眼就知道客人想吃什麼。端上 10 次他們最愛的料理給她瞧瞧。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ufo_wish",
+            "name": "對著飛碟許願",
+            "type": "gacha_pool",
+            "target": "th12",
+            "count": 50,
+            "desc": "有人說那是流星，有人說那是鳥，連姬海棠果念寫的照片都糊成一團。先許願再說，向星蓮船卡池祈願 50 次。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "wait_for_boarding",
+            "name": "等船的日子",
+            "type": "daily",
+            "count": 5,
+            "desc": "寶船不照時刻表飛，想搭的人只能天天來等。異變期間到神社報到 5 天，總會等到它飛過屋頂。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_ship_stowaways",
+            "name": "船邊的不速之客",
+            "type": "ura_kill",
+            "target": [
+                "unidentified_saucer",
+                "wandering_anchor",
+                "greedy_rat_swarm"
+            ],
+            "count": 15,
+            "desc": "裏世界的天上飛碟亂竄、船錨亂撞，老鼠還在啃寶物。到 🎪 活動關卡打退 15 隻，用說的把牠們勸走也可以。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_phantom_crew",
+            "name": "舀子恕不外借",
+            "type": "ura_kill",
+            "target": "ship_phantom_crew",
+            "count": 3,
+            "desc": "船幽靈水手隊見人就借舀子，借出去船就準備沉了。打倒他們 3 次，叫他們學學村紗，用自己的。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        },
+        {
+            "id": "ura_ship_nue",
+            "name": "飛碟的真面目",
+            "type": "ura_fest_boss",
+            "count": 1,
+            "desc": "大家追了半天的飛碟，其實是封獸鵺在碎片上動的手腳。打倒她 1 次，換你看看她嚇一跳的樣子。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_ship_cargo",
+            "name": "寶船的卸貨單",
+            "type": "ura_fest_treasure",
+            "count": 3,
+            "desc": "探寶棒、長矛、經卷，船上的東西散得到處都是。從裏世界帶回 3 件，船長拿著單子，等著一件一件打勾。",
+            "reward": {
+                "money": 100000,
+                "exp": 500
+            }
+        },
+        {
+            "id": "ura_disembark",
+            "name": "過站就是魔界",
+            "type": "ura_evacuate",
+            "count": 3,
+            "desc": "聖輦船一飛起來就不太想停，坐過頭可是會直達魔界。成功撤離 3 次，每次都要記得在神社這站下船。",
+            "reward": {
+                "money": 50000,
+                "exp": 300
+            }
+        }
+    ],
+    "quest_titles": [
+        {
+            "id": "visitor",
+            "name": "寶船下的參拜者",
+            "rarity": "R",
+            "min_quests": 4,
+            "desc": "滿天飛碟亂飛的時候，還是規規矩矩走石階上來參拜。"
+        },
+        {
+            "id": "resolver",
+            "name": "寶船異變的解決者",
+            "rarity": "SSR",
+            "min_quests": 8,
+            "desc": "你追著飛碟登上聖輦船，把這場異變從頭看到了尾。"
+        },
+        {
+            "id": "saucer_unmasked",
+            "name": "看破飛碟的人",
+            "rarity": "UR",
+            "min_quests": 13,
+            "desc": "從神社的廚房追到魔界的天空，別人眼裡的飛碟，在你眼裡只是一塊會飛的碎片。"
+        }
+    ],
+    "ura": {
+        "_說明": "🌀 裏世界的活動內容 (格式見 Events/README.md「裏世界」；規則 docs/gameplay/ura.md「活動融入」)",
+        "environment": {
+            "name": "滿溢的法力",
+            "emoji": "✨",
+            "desc": "我方受到的傷害 +10%、打出的傷害 10% 回成 HP (💚 輔助受到的傷害不增加)、打倒敵人的錢 ×1.5",
+            "statuses": [
+                "fest_th12_env"
+            ],
+            "class_statuses": {
+                "sup": [
+                    "fest_th12_env_sup"
+                ]
+            },
+            "money_mult": 1.5
+        },
+        "normals": [
+            "unidentified_saucer",
+            "wandering_anchor",
+            "greedy_rat_swarm"
+        ],
+        "elite": "ship_phantom_crew",
+        "boss": "ship_nue",
+        "statuses": {
+            "fest_th12_env": {
+                "name": "滿溢的法力",
+                "emoji": "✨",
+                "good": false,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dmg_taken_pct": 0.1,
+                    "lifesteal_pct": 0.1
+                },
+                "desc": "受到的傷害 +10%，打出的傷害 10% 回成 HP (🎪 活動環境)"
+            },
+            "fest_th12_env_sup": {
+                "name": "法力護身",
+                "emoji": "📿",
+                "good": true,
+                "duration": "battle",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "env",
+                "mods": {
+                    "dmg_taken_pct": -0.1
+                },
+                "desc": "輔助受到的傷害不增加：抵銷 +10% (🎪 活動環境)"
+            },
+            "fest_th12_blessing": {
+                "name": "毘沙門天的寶塔",
+                "emoji": "🗼",
+                "good": true,
+                "duration": "run",
+                "default": 1,
+                "max_stacks": 1,
+                "group": "relic",
+                "mods": {
+                    "def_pct": "value"
+                },
+                "desc": "DEF 提升 (法具)"
+            },
+            "fest_th12_ofuda": {
+                "name": "雲山守護",
+                "emoji": "☁️",
+                "good": true,
+                "duration": "rounds",
+                "default": 2,
+                "max_stacks": 1,
+                "group": "relic",
+                "on": {
+                    "on_hit": [
+                        {
+                            "do": "reflect_pct",
+                            "value": "value"
+                        }
+                    ]
+                },
+                "desc": "被打時把一部分傷害彈回去"
+            }
+        },
+        "enemies": {
+            "unidentified_saucer": {
+                "name": "正體不明的飛碟",
+                "emoji": "👾",
+                "hp": 0.8,
+                "atk": 1,
+                "def": 0.8,
+                "dodge": 0.15,
+                "skills": [
+                    {
+                        "id": "unidentified_saucer_1",
+                        "name": "忽圓忽扁的怪光",
+                        "do": "attack_one",
+                        "mult": 1,
+                        "status": "debuff_atk",
+                        "status_value": 0.15,
+                        "turns": 2,
+                        "cd": 2
+                    }
+                ],
+                "desc": "一百個人看過就有一百種說法，靠近了還是沒有人說得清它長什麼樣子。15% 閃避普攻和單體招；「忽圓忽扁的怪光」打一位，打中 ATK −15% 2 回合。"
+            },
+            "wandering_anchor": {
+                "name": "到處亂撞的船錨",
+                "emoji": "⚓",
+                "hp": 0.9,
+                "atk": 0.9,
+                "def": 1.5,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "wandering_anchor_1",
+                        "name": "鐵鍊大橫掃",
+                        "do": "attack_all",
+                        "mult": 0.6
+                    }
+                ],
+                "desc": "船開走了，錨卻自己留了下來，拖著長長的鐵鍊到處找船撞。「鐵鍊大橫掃」打全體。"
+            },
+            "greedy_rat_swarm": {
+                "name": "啃寶物的老鼠群",
+                "emoji": "🐀",
+                "hp": 0.7,
+                "atk": 1.2,
+                "def": 0.8,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "greedy_rat_swarm_1",
+                        "name": "啃寶物補體力",
+                        "do": "heal_self",
+                        "value": 0.15,
+                        "when_hp_below": 0.7
+                    }
+                ],
+                "desc": "別的老鼠是找寶物，這一群是找到寶物就先咬一口再說。「啃寶物補體力」HP 低於 70% 時回 15%。"
+            },
+            "ship_phantom_crew": {
+                "name": "聖輦船的船幽靈水手隊",
+                "emoji": "🫗",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "ship_phantom_crew_1",
+                        "name": "潑你一身冷水",
+                        "do": "attack_one",
+                        "mult": 1.4,
+                        "status": "debuff_atk",
+                        "status_value": 0.15,
+                        "turns": 2
+                    },
+                    {
+                        "id": "ship_phantom_crew_2",
+                        "name": "灌滿整個船艙",
+                        "do": "attack_all",
+                        "mult": 0.8
+                    }
+                ],
+                "desc": "排成一列的船幽靈，見人就伸手借舀子，借到了就開始往你腳邊倒水。「潑你一身冷水」打一位，打中 ATK −15% 2 回合；「灌滿整個船艙」打全體。"
+            },
+            "ship_nue": {
+                "name": "寶船・封獸鵺",
+                "emoji": "🔱",
+                "hp": 1,
+                "atk": 1,
+                "def": 1,
+                "dodge": 0,
+                "skills": [
+                    {
+                        "id": "ship_nue_1",
+                        "name": "妖雲「平安時代的黑雲」",
+                        "do": "attack_all",
+                        "mult": 1.0
+                    },
+                    {
+                        "id": "ship_nue_2",
+                        "name": "鵺符「正體不明的黑暗」",
+                        "do": "apply_party",
+                        "status": "night_blind",
+                        "status_value": 0.2,
+                        "turns": 2,
+                        "cd": 6
+                    },
+                    {
+                        "id": "ship_nue_3",
+                        "name": "恨弓「源三位賴政之弓」",
+                        "do": "attack_one",
+                        "mult": 1.6,
+                        "status": "debuff_atk",
+                        "status_value": 0.2,
+                        "turns": 2
+                    },
+                    {
+                        "id": "ship_nue_4",
+                        "name": "平安京的惡夢",
+                        "do": "attack_all",
+                        "mult": 1.7,
+                        "phase2": true
+                    }
+                ],
+                "desc": "在飛倉碎片上放了正體不明之種，躲在暗處看大家追著飛碟跑、笑到肚子痛的真凶。「妖雲「平安時代的黑雲」」打全體；「鵺符「正體不明的黑暗」」全隊 🦉 夜盲 2 回合 (普攻、單體招 20% 打空)；「恨弓「源三位賴政之弓」」打一位，打中 ATK −20% 2 回合；「平安京的惡夢」打全體 (第二階段)。"
+            }
+        },
+        "treasures": {
+            "SSR": [
+                [
+                    "fest_nazrin_dowsing_rod",
+                    "娜茲玲的探寶棒",
+                    "📐",
+                    "娜茲玲找東西用的一對長棒，末端彎成代表方位的字母。拿在手上會自己轉向，只是多半指著別人口袋裡的零錢。"
+                ],
+                [
+                    "fest_ichirin_hood",
+                    "一輪的頭巾",
+                    "🧣",
+                    "雲居一輪誦經時戴得端端正正的頭巾，湊近聞有一點酒味。她說那是宴會上被別人潑到的，雲山在旁邊什麼也沒說。"
+                ]
+            ],
+            "UR": [
+                [
+                    "fest_shou_spear",
+                    "寅丸星的長矛",
+                    "🐯",
+                    "寅丸星代替毘沙門天接受供奉時握在手上的長矛。她私底下承認，拿著它主要是因為看起來比較有威嚴。"
+                ],
+                [
+                    "fest_byakuren_scroll",
+                    "聖白蓮的魔人經卷",
+                    "📜",
+                    "聖白蓮為了施展強化身體的魔法而做的捲軸。光是抱著就覺得手臂有力氣，連廚房裡轉不開的醬菜罐都能一次打開。"
+                ]
+            ],
+            "LR": [
+                [
+                    "fest_tobikura_fragment",
+                    "湊齊的飛倉碎片",
+                    "🧩",
+                    "被鵺動過手腳、在天上假扮成飛碟的飛倉碎片，終於一片不少地湊齊了。放在手心會輕輕往上浮，像是還記得自己要去接誰回家。"
+                ]
+            ]
+        },
+        "relics": {
+            "fest_th12_blessing_relic": {
+                "name": "毘沙門天的寶塔",
+                "emoji": "🗼",
+                "type": "blessing",
+                "passive": "fest_th12_blessing",
+                "values": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "class": "guard",
+                "class_bonus": {
+                    "add": 0.1
+                },
+                "desc": "星又弄丟、被娜茲玲找回來的寶塔，拿著就站得很穩。DEF +30／40／50%，🛡️ 守護者再 +10% (🎪 寶船異變)"
+            },
+            "fest_th12_ofuda_relic": {
+                "name": "雲山的守護",
+                "emoji": "☁️",
+                "type": "ofuda",
+                "uses": [
+                    2,
+                    2,
+                    2
+                ],
+                "values": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "active": {
+                    "do": "apply",
+                    "status": "fest_th12_ofuda",
+                    "target": "allies",
+                    "value": "value"
+                },
+                "class": "guard",
+                "class_bonus": {
+                    "uses": 1
+                },
+                "desc": "一輪請雲山出來站一下，打過來的拳頭全被大拳頭頂回去。全隊 2 回合內被打時反彈 30／40／50% 的傷害，可用 2 次 (🎪 寶船異變)"
+            }
+        },
+        "events": {
+            "fest_byakuren_chant": {
+                "type": "good",
+                "name": "尼公的加持",
+                "emoji": "🪷",
+                "effect": {
+                    "do": "b_point",
+                    "value": 10
+                },
+                "text": "聖白蓮展開捲軸，替你們念了一小段。靈力一口氣灌進身體裡，滿得快要溢出來，她看了看你們的臉色，先把剩下的經文收了起來。B 點 +10。"
+            },
+            "fest_palanquin_sharp_turn": {
+                "type": "bad",
+                "name": "聖輦船急轉彎",
+                "emoji": "🌀",
+                "effect": {
+                    "do": "cooldown_all",
+                    "value": 1
+                },
+                "text": "聖輦船毫無預警地急轉彎，大家手上的符卡撒了一整片甲板。趴著撿了半天，順序還是全亂了。全隊符卡冷卻 +1。"
+            },
+            "fest_nazrin_appraisal": {
+                "type": "special",
+                "name": "娜茲玲的現場估價",
+                "emoji": "🐭",
+                "choice": true,
+                "effect": {
+                    "do": "buy_fest_treasure",
+                    "cost": 3000,
+                    "per_zone": true
+                },
+                "text": "娜茲玲把一件寶物藏在背後，抬著下巴說：「這是我先找到的，本來不賣。不過你的眼睛都黏在上面了，付錢就讓給你。」(3,000 × 區域數賽錢換 1 個活動寶物)"
+            }
+        }
+    }
+}

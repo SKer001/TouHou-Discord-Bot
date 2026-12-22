@@ -145,7 +145,7 @@ class UraCog(commands.GroupCog, group_name="ura", group_description="🌀 裏世
     @app_commands.command(name="status", description="📖 裏世界的狀態表 (所有狀態的效果)")
     async def status(self, interaction: discord.Interaction):
         view = ui.LayoutView(timeout=None)
-        view.add_item(UC.build_status_table())
+        view.add_item(UC.build_status_table(await ura.live_fests()))
         await interaction.response.send_message(view=view, ephemeral=True)
 
     @app_commands.command(name="bestiary", description="👹 裏世界怪物圖鑑：打倒過的敵人、收集進度、全收獎勵")

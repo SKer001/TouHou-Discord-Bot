@@ -329,26 +329,36 @@ def rotation_line(rotation: dict | None, names: dict) -> str | None:
     return text
 
 
-def build_event_container(overview: list[dict], items: dict, recipes: dict, rotation: dict | None = None) -> ui.Container:
+def _event_when(o: dict) -> str:
+    """狀態後面那段時間：幾點結束 / 幾點輪到"""
+    if o["status"] == "active":
+        return f"　{ts(_iso(o['ends_at']))}結束" if o.get("ends_at") else "　（沒有結束時間）"
+    if o["status"] == "paused":   # 🗓️ 這週輪到、手動開的活動進行中
+        return "　（手動開的活動結束後接回）"
+    if o.get("next_at"):   # 🗓️ 輪換還沒輪到
+        return f"　{ts(_iso(o['next_at']), 'f')}輪到"
+    if o.get("scheduled") and o.get("started_at"):   # ⏳ 管理員排好了開始時間 (/admin-event start)
+        return f"　{ts(_iso(o['started_at']), 'f')}開始" + (f"，{ts(_iso(o['ends_at']), 'f')}結束" if o.get("ends_at") else "")
+    return ""
+
+
+EVENT_STATUS_TEXT = {"active": "🟢 進行中", "paused": "⏸️ 暫停中", "upcoming": "⏳ 尚未開始", "ended": "⚫ 已結束"}
+
+
+def build_event_container(overview: list[dict], items: dict, recipes: dict, rotation: dict | None = None,
+                          focus: str | None = None, picker: ui.ActionRow | None = None) -> ui.Container:
+    """focus = 只寫這個活動的內容，其他活動一行一個 (活動有十幾個，全部寫會超過 4,000 字)；picker = 換活動的選單"""
     container = ui.Container(accent_color=discord.Color.red())
     names = {o["event"]["id"]: f"{o['event'].get('emoji', '🎪')} {o['event'].get('name', o['event']['id'])}" for o in overview}
     head = rotation_line(rotation, names)
     title = "## 🎪 活動一覽" + (f"\n-# {head}" if head else "")
     container.add_item(ui.TextDisplay(title))
-    status_text = {"active": "🟢 進行中", "paused": "⏸️ 暫停中", "upcoming": "⏳ 尚未開始", "ended": "⚫ 已結束"}
+    status_text = EVENT_STATUS_TEXT
     if not overview:
         container.add_item(ui.TextDisplay("目前沒有活動。"))
-    for o in overview:
+    for o in [x for x in overview if focus is None or x["event"]["id"] == focus]:
         ev = o["event"]
-        when = ""
-        if o["status"] == "active":
-            when = f"　{ts(_iso(o['ends_at']))}結束" if o.get("ends_at") else "　（沒有結束時間）"
-        elif o["status"] == "paused":   # 🗓️ 這週輪到、手動開的活動進行中
-            when = "　（手動開的活動結束後接回）"
-        elif o.get("next_at"):   # 🗓️ 輪換還沒輪到
-            when = f"　{ts(_iso(o['next_at']), 'f')}輪到"
-        elif o.get("scheduled") and o.get("started_at"):   # ⏳ 管理員排好了開始時間 (/admin-event start)
-            when = f"　{ts(_iso(o['started_at']), 'f')}開始" + (f"，{ts(_iso(o['ends_at']), 'f')}結束" if o.get("ends_at") else "")
+        when = _event_when(o)
         lines = [f"### {ev['emoji']} {ev['name']}　{status_text[o['status']]}{when}",
                  f"-# {ev.get('series', '')} · 表定 {ev.get('duration_days', '?')} 天", ev.get("description", "")]
         loc = ev.get("location")
@@ -397,6 +407,13 @@ def build_event_container(overview: list[dict], items: dict, recipes: dict, rota
         lines.append("\n-# ⚠️ 活動結束時，所有活動素材與活動料理會從神社倉庫清除")
         container.add_item(ui.Separator())
         container.add_item(ui.TextDisplay("\n".join(lines)))
+    others = [x for x in overview if focus is not None and x["event"]["id"] != focus]
+    if others:
+        container.add_item(ui.Separator())
+        container.add_item(ui.TextDisplay("### 📋 其他活動\n" + "\n".join(
+            f"- {x['event'].get('emoji', '🎪')} **{x['event'].get('name', x['event']['id'])}**　{status_text[x['status']]}{_event_when(x)}" for x in others)))
+    if picker is not None:
+        container.add_item(picker)
     return container
 
 
