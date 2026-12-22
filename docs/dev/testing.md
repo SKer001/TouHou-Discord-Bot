@@ -20,7 +20,7 @@
   - `python tools/botcli.py --live 步驟…`：流程照樣在沙盒模擬，但每一步新增 / 更新的畫面都由機器人真的送到測試頻道（同一則會用編輯更新），讓 **Discord 驗證真實的 V2 內容**；Discord 拒絕時會印出錯誤欄位（例如 `components：Must be 40 or fewer`）並算成錯誤。鏡像訊息的按鈕全部停用、頂端加一行「🧪 botcli 鏡像」說明（元件已滿 40 時不加）。
   - `python tools/discord_peek.py [-n 5] [--bot-only] [--raw]`：讀測試頻道最新訊息（由舊到新），印出作者、時間、是否 V2、是哪位使用者的互動，以及畫面文字與元件數。使用者在 Discord 實機操作後，用它查看真正的結果。ephemeral 訊息 API 讀不到。
 - **活動檔**：`tests/test_event_files.py` 直接讀 `Events/`，每個活動的規模、數字、配方、任務目標、撞名、環境、法具（單獨一隻 BOSS 也要有效）、敵人的招、`/event info` 長度都檢查，新增活動不用改測試。
-- 最近一次 (2026-12-22，1.15.000)：全數通過，共 15,595 項，3 分 42 秒。
+- 最近一次 (2026-12-22，1.15.000)：全數通過，共 15,602 項，2 分 30 秒。
 - 之前 (2026-11-24)：`python tests/run_all.py` 全數通過，共 11,133 項 (1.00.001～005 拆大檔案後；含新的 `test_unreleased.py` 59 項：未公開卡池開關 `SHOW_UNRELEASED` 關 / 開兩種環境各跑一次，關的時候卡池、圖鑑、稱號、名片選單、裏世界角色、所有指令的卡池選項都不能出現未公開的那一代)。
 - 🙈 測試預設打開 `SHOW_UNRELEASED` (`run_all.py` 與碰到遊戲模組的 `test_*.py` 開頭都有 (`test_deploy.py` 不碰遊戲模組，沒有) `os.environ.setdefault("SHOW_UNRELEASED", "1")`；新測試檔照抄)，所以 TH07 也會被測到；要看正式機器人的樣子就設 `SHOW_UNRELEASED=0` 再跑 botcli。
 - 之前 (2026-11-22，0.36.000)：`python tests/run_all.py` 全數通過，共 10,253 項 (新的 `test_guide.py`：六本教學書的格式、每個玩家指令都有一章講到、每頁 ≤ 40 元件 / 4000 字、翻頁與 `/xxx help` 入口)；botcli `--live` 把六本書每一頁送到測試頻道，Discord 全部收下。
