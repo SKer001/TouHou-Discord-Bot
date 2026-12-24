@@ -45,6 +45,7 @@
 - **worktree 不要放系統暫存資料夾**：統整原本放在暫存資料夾，關機重開後被系統清掉 1,001 個檔案 (0.39.003)。還好都是 git 追蹤的、沒有沒推的內容，`git checkout -- .` 救回來。
 - 新 worktree 沒有 `.env` ➔ `test_v2`、`test_admin_gacha` 會失敗 (Logger 要讀 `LOG_CHANNEL_ID`)。從主資料夾複製 `.env` 過來。
 - 卡面需要 gitignore 的字型 (`HarukazeSolid.ttf`) 和本機的 `*_hd.png`，worktree 裡沒有 ➔ 卡面只能在主資料夾做。
+- **worktree 不簽出 `images/Original/`** (2026-12-24，每個省 3.7 GB；程式和測試都不讀它)：`printf '/*\n!/images/Original/\n' | git sparse-checkout set --no-cone --stdin` (用 `--stdin` 才不會被 Git Bash 改寫路徑)。`git status` 一樣乾淨、commit 不會刪到圖；要看原圖去主資料夾，或 `git sparse-checkout disable` 拿回來。
 
 ### 1.5 跟使用者合作
 - 一律繁體中文。最容易不小心切成英文的時候：背景工作跑完的回報、別的角色傳來訊息之後、很長的對話被壓縮後接續的第一則。
